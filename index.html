@@ -140,13 +140,19 @@
   .cmpside.left { flex: 0 0 50%; justify-content: flex-start; }
   /* `wide: true` drops the tree so two screenshots can be read side by side */
   #cmp.wide .cmpside.left { display: none; }
-  #cmp.wide .cmpstack { max-height: 74vh; }
+  #cmp.wide .cmpstack { max-height: 64vh; }
   .cmpnotesbar {
     position: absolute; left: 0; right: 0; bottom: 0; display: none;
     padding: 1.6vh 2.5vw 1.8vh;
     background: linear-gradient(to top, rgba(6,6,8,.96) 60%, rgba(6,6,8,0));
   }
   #cmp.wide .cmpnotesbar { display: block; }
+  /* in row layout cap by height too, or a wide capture overflows the screen */
+  .cmpstack.row .cmpitem { min-height: 0; }
+  .cmpstack.row .cmpitem img {
+    width: auto; height: auto; max-width: 100%; max-height: 60vh;
+    object-fit: contain; align-self: flex-start;
+  }
   .cmpnotesbar ul { margin: 0; padding-left: 1.1em; columns: 2; column-gap: 3vw; }
   .cmpnotesbar li { color: var(--ink-2); line-height: 1.4; margin-bottom: .5vh;
                     font-size: clamp(12px, 1.6vh, 16px); break-inside: avoid; }
@@ -461,6 +467,13 @@
           'being able to summon 8.',
         'That part is not a big deal. The real question is <b>how do you scale ' +
           'totem damage?</b>',
+        'They might also be making it so <b>spell totems use your own mana</b> ' +
+          'to cast.',
+        'They added a bunch of nodes to the tree that give <b>mana efficiency ' +
+          'to totems</b>. That was never a thing before - spell totems do not ' +
+          'use any mana, there is no cost for casting their spells.',
+        'So why add those nodes if it does not imply totems now have a mana ' +
+          'cost? We will see.',
       ],
       layout: 'row', wide: true,
       right: [
