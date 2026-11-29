@@ -26,8 +26,9 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 - Slides 2-10 - Altered Flesh, Beidat's Gaze, Beidat's Will, Beidat's Hand,
   Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
   Bringer of Flame, Pyromantic Pact.
-- Slides 11-14 - the in-game tree screenshot on the left with every notable numbered,
-  and a second screenshot on the right.
+- Slides 11 onward - the in-game tree screenshot on the left with every notable
+  numbered, and screenshots on the right. Driven entirely by COMPARE, so adding an
+  entry adds a slide.
 
 Tooltips are always on screen - no hovering. The three Beidat's nodes show two stacked
 tooltips, 1.0 on top and 0.5 dimmed underneath. A node whose only tooltip is a
@@ -41,7 +42,7 @@ derived positions put two markers on empty art. Eleven medallions, numbered top 
 
 | # | 1.0 identity |
 | --- | --- |
-| 1 | |
+| 1 | Infernal Covenant (choose Beidat / Ghorr / K'Tash) |
 | 2 | |
 | 3 | Pyromantic Pact |
 | 4 | Summon Infernal Hound (with 8) |
@@ -68,7 +69,7 @@ Top of the script block in index.html:
 A string in ORDER is one node on a slide; an array puts several on the same slide,
 zoomed to fit. VERSIONS gives a node two stacked tooltips - the first key renders
 highlighted, the rest dimmed; `null` falls back to the scraped 0.5 text, and
-`{ img: "..." }` shows a real screenshot instead. COMPARE drives slides 11-14:
+`{ img: "..." }` shows a real screenshot instead. COMPARE drives every slide from 11 on:
 `circle` is the list of numbers to ring in red, `right` is the screenshot beside it -
 either one path or a list of paths, which stack top to bottom.
 

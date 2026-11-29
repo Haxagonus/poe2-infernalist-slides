@@ -359,7 +359,11 @@
     { circle: [5], right: ['assets/reference/demon-magus-1.0.png',
                            'assets/reference/demon-magus-gems-1.0.png'] },
     { circle: [4, 8], right: 'assets/reference/summon-infernal-hound-1.0.png' },
-    { circle: [], right: null },
+    { circle: [1], right: 'assets/reference/infernal-covenant-1.0.png' },
+    // node 1 stays ringed for the three Covenant choices
+    { circle: [1], right: null },
+    { circle: [1], right: null },
+    { circle: [1], right: null },
   ];
 
   // Slide order. A string is one node on a slide; an array puts several on the
@@ -612,8 +616,8 @@
       ? '<div class="cmpstack">' +
           imgs.map(src => '<img src="' + esc(src) + '" alt="">').join('') +
         '</div>'
-      : '<div class="cmpph">Screenshot <b>' + (index + 1) + '</b> of 4 goes here.' +
-        '<br>Send it over and tell me which numbers to ring in red.</div>';
+      : '<div class="cmpph">Screenshot <b>' + (index + 1) + '</b> of ' +
+        COMPARE.length + ' goes here.<br>Send it over and I will drop it in.</div>';
   }
 
   const caption = document.getElementById('caption');
