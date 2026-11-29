@@ -1,0 +1,875 @@
+{
+ "ascendancy": "Infernalist",
+ "versions": [
+  {
+   "date": "2024-12-08",
+   "file": "data/versions/20241208.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20241208105227/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-01-01",
+   "file": "data/versions/20250101.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20250101162025/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-01-17",
+   "file": "data/versions/20250117.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20250117112525/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-03-18",
+   "file": "data/versions/20250318.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20250318124211/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-04-26",
+   "file": "data/versions/20250426.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20250426143841/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-04-29",
+   "file": "data/versions/20250429.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20250429084423/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-09-03",
+   "file": "data/versions/20250903.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20250903105027/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-09-15",
+   "file": "data/versions/20250915.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20250915074012/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-10-19",
+   "file": "data/versions/20251019.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20251019071400/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2025-12-11",
+   "file": "data/versions/20251211.json",
+   "node_count": 22,
+   "source": "https://web.archive.org/web/20251211030811/https://poe2db.tw/us/Infernalist"
+  },
+  {
+   "date": "2026-11-28",
+   "file": "data/versions/current.json",
+   "node_count": 22,
+   "source": "https://poe2db.tw/us/Infernalist"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "2024-12-08",
+   "to": "2025-01-01",
+   "from_file": "data/versions/20241208.json",
+   "to_file": "data/versions/20250101.json",
+   "change_count": 0,
+   "changes": []
+  },
+  {
+   "from": "2025-01-01",
+   "to": "2025-01-17",
+   "from_file": "data/versions/20250101.json",
+   "to_file": "data/versions/20250117.json",
+   "change_count": 0,
+   "changes": []
+  },
+  {
+   "from": "2025-01-17",
+   "to": "2025-03-18",
+   "from_file": "data/versions/20250117.json",
+   "to_file": "data/versions/20250318.json",
+   "change_count": 0,
+   "changes": []
+  },
+  {
+   "from": "2025-03-18",
+   "to": "2025-04-26",
+   "from_file": "data/versions/20250318.json",
+   "to_file": "data/versions/20250426.json",
+   "change_count": 10,
+   "changes": [
+    {
+     "id": "18158",
+     "name": "Bringer of Flame",
+     "old_name": "Bringer of Flame",
+     "new_name": "Bringer of Flame",
+     "renamed": false,
+     "kind": "notable",
+     "type": "rework",
+     "icon_file": "FuryManifest.webp",
+     "old_mods": [
+      "While not on Low Infernal Flame , all Damage from you and Allies in your Presence contributes to Ignite Chance and Magnitude"
+     ],
+     "new_mods": [
+      "All Damage from you and Allies in your Presence contributes to Ignite Chance and Magnitude"
+     ]
+    },
+    {
+     "id": "25239",
+     "name": "Demonic Possession",
+     "old_name": "Demonic Possession",
+     "new_name": "Demonic Possession",
+     "renamed": false,
+     "kind": "notable",
+     "type": "wording",
+     "icon_file": "InfernalistTransformIntoDemon1.webp",
+     "old_mods": [
+      "Grants Skill: Demon Form"
+     ],
+     "new_mods": [
+      "Grants Skill: Demon Form",
+      "max demon form stacks [10]"
+     ]
+    },
+    {
+     "id": "34419",
+     "name": "Grinning Immolation",
+     "old_name": "Grinning Immolation",
+     "new_name": "Grinning Immolation",
+     "renamed": false,
+     "kind": "notable",
+     "type": "wording",
+     "icon_file": "ScorchTheEarth.webp",
+     "old_mods": [
+      "Become Ignited when you deal a Critical Hit , taking 15 % of your Life and Energy Shield as Fire Damage per second",
+      "30 % more Critical Damage Bonus"
+     ],
+     "new_mods": [
+      "Become Ignited when you deal a Critical Hit , taking 15 % of your maximum Life and Energy Shield as Fire Damage per second",
+      "50 % more Critical Damage Bonus"
+     ]
+    },
+    {
+     "id": "17754",
+     "name": "Loyal Hellhound",
+     "old_name": "Loyal Hellhound",
+     "new_name": "Loyal Hellhound",
+     "renamed": false,
+     "kind": "notable",
+     "type": "wording",
+     "icon_file": "InfernalFamiliar.webp",
+     "old_mods": [
+      "Grants Skill: Summon Infernal Hound",
+      "20 % of Damage from Hits is taken from your Hellhound's Life before you",
+      "number of infernal familiars allowed [1]"
+     ],
+     "new_mods": [
+      "Grants Skill: Summon Infernal Hound",
+      "number of infernal familiars allowed [1]"
+     ]
+    },
+    {
+     "id": "61267",
+     "name": "Mastered Darkness",
+     "old_name": "Mastered Darkness",
+     "new_name": "Mastered Darkness",
+     "renamed": false,
+     "kind": "notable",
+     "type": "rework",
+     "icon_file": "InfernalistTransformIntoDemon2.webp",
+     "old_mods": [
+      "Maximum 10 Demonflame"
+     ],
+     "new_mods": [
+      "Demonflame has no maximum"
+     ]
+    },
+    {
+     "id": "13174",
+     "name": "Pyromantic Pact",
+     "old_name": "Pyromantic Pact",
+     "new_name": "Pyromantic Pact",
+     "renamed": false,
+     "kind": "notable",
+     "type": "numbers",
+     "icon_file": "Fireblood.webp",
+     "old_mods": [
+      "Maximum Mana is replaced by Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+      "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+      "Lose all Infernal Flame on reaching maximum Infernal Flame",
+      "10 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+     ],
+     "new_mods": [
+      "Maximum Mana is replaced by Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+      "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+      "Lose all Infernal Flame on reaching maximum Infernal Flame",
+      "50 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+     ]
+    },
+    {
+     "id": "10694",
+     "name": "Seething Body",
+     "old_name": "Seething Body",
+     "new_name": "Seething Body",
+     "renamed": false,
+     "kind": "notable",
+     "type": "numbers",
+     "icon_file": "InfernalistInfernalHeat.webp",
+     "old_mods": [
+      "While on High Infernal Flame , you and Allies in your Presence Gain 20 % of Damage as Fire Damage"
+     ],
+     "new_mods": [
+      "While on High Infernal Flame , you and Allies in your Presence Gain 50 % of Damage as Fire Damage"
+     ]
+    },
+    {
+     "id": "63484",
+     "name": "Ignite Chance",
+     "old_name": "Mana",
+     "new_name": "Ignite Chance",
+     "renamed": true,
+     "kind": "basic",
+     "type": "renamed+rework",
+     "icon_file": "InfernalistNode.webp",
+     "old_mods": [
+      "4 % increased maximum Mana"
+     ],
+     "new_mods": [
+      "20 % increased chance to Ignite"
+     ]
+    },
+    {
+     "id": "770",
+     "name": "Mana",
+     "old_name": "Mana",
+     "new_name": "Mana",
+     "renamed": false,
+     "kind": "basic",
+     "type": "numbers",
+     "icon_file": "InfernalistNode.webp",
+     "old_mods": [
+      "4 % increased maximum Mana"
+     ],
+     "new_mods": [
+      "3 % increased maximum Mana"
+     ]
+    },
+    {
+     "id": "23880",
+     "name": "Mana",
+     "old_name": "Mana",
+     "new_name": "Mana",
+     "renamed": false,
+     "kind": "basic",
+     "type": "numbers",
+     "icon_file": "InfernalistNode.webp",
+     "old_mods": [
+      "4 % increased maximum Mana"
+     ],
+     "new_mods": [
+      "3 % increased maximum Mana"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-04-26",
+   "to": "2025-04-29",
+   "from_file": "data/versions/20250426.json",
+   "to_file": "data/versions/20250429.json",
+   "change_count": 0,
+   "changes": []
+  },
+  {
+   "from": "2025-04-29",
+   "to": "2025-09-03",
+   "from_file": "data/versions/20250429.json",
+   "to_file": "data/versions/20250903.json",
+   "change_count": 3,
+   "changes": [
+    {
+     "id": "18158",
+     "name": "Bringer of Flame",
+     "old_name": "Bringer of Flame",
+     "new_name": "Bringer of Flame",
+     "renamed": false,
+     "kind": "notable",
+     "type": "rework",
+     "icon_file": "FuryManifest.webp",
+     "old_mods": [
+      "All Damage from you and Allies in your Presence contributes to Ignite Chance and Magnitude"
+     ],
+     "new_mods": [
+      "All Damage from you and Allies in your Presence contributes to Flammability and Ignite Magnitudes"
+     ]
+    },
+    {
+     "id": "13174",
+     "name": "Pyromantic Pact",
+     "old_name": "Pyromantic Pact",
+     "new_name": "Pyromantic Pact",
+     "renamed": false,
+     "kind": "notable",
+     "type": "wording",
+     "icon_file": "Fireblood.webp",
+     "old_mods": [
+      "Maximum Mana is replaced by Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+      "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+      "Lose all Infernal Flame on reaching maximum Infernal Flame",
+      "50 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+     ],
+     "new_mods": [
+      "Maximum Mana is replaced by twice as much Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+      "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+      "Lose all Infernal Flame on reaching maximum Infernal Flame",
+      "25 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+     ]
+    },
+    {
+     "id": "63484",
+     "name": "Flammability Magnitude",
+     "old_name": "Ignite Chance",
+     "new_name": "Flammability Magnitude",
+     "renamed": true,
+     "kind": "basic",
+     "type": "renamed+rework",
+     "icon_file": "InfernalistNode.webp",
+     "old_mods": [
+      "20 % increased chance to Ignite"
+     ],
+     "new_mods": [
+      "20 % increased Flammability Magnitude"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-09-03",
+   "to": "2025-09-15",
+   "from_file": "data/versions/20250903.json",
+   "to_file": "data/versions/20250915.json",
+   "change_count": 0,
+   "changes": []
+  },
+  {
+   "from": "2025-09-15",
+   "to": "2025-10-19",
+   "from_file": "data/versions/20250915.json",
+   "to_file": "data/versions/20251019.json",
+   "change_count": 0,
+   "changes": []
+  },
+  {
+   "from": "2025-10-19",
+   "to": "2025-12-11",
+   "from_file": "data/versions/20251019.json",
+   "to_file": "data/versions/20251211.json",
+   "change_count": 0,
+   "changes": []
+  },
+  {
+   "from": "2025-12-11",
+   "to": "2026-11-28",
+   "from_file": "data/versions/20251211.json",
+   "to_file": "data/versions/current.json",
+   "change_count": 2,
+   "changes": [
+    {
+     "id": "10694",
+     "name": "Seething Body",
+     "old_name": "Seething Body",
+     "new_name": "Seething Body",
+     "renamed": false,
+     "kind": "notable",
+     "type": "rework",
+     "icon_file": "InfernalistInfernalHeat.webp",
+     "old_mods": [
+      "While on High Infernal Flame , you and Allies in your Presence Gain 50 % of Damage as Fire Damage"
+     ],
+     "new_mods": [
+      "Gain Elemental Archon when you cast a Spell while on High Infernal Flame",
+      "Elemental Archon does not expire while on High Infernal Flame",
+      "Lose Elemental Archon on reaching maximum Infernal Flame"
+     ]
+    },
+    {
+     "id": "63484",
+     "name": "Flammability Magnitude",
+     "old_name": "Flammability Magnitude",
+     "new_name": "Flammability Magnitude",
+     "renamed": false,
+     "kind": "basic",
+     "type": "numbers",
+     "icon_file": "InfernalistNode.webp",
+     "old_mods": [
+      "20 % increased Flammability Magnitude"
+     ],
+     "new_mods": [
+      "40 % increased Flammability Magnitude"
+     ]
+    }
+   ]
+  }
+ ],
+ "history": {
+  "18348": {
+   "id": "18348",
+   "name": "Altered Flesh",
+   "kind": "notable",
+   "icon_file": "MoltenFury.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Altered Flesh",
+     "mods": [
+      "20 % of Cold Damage taken as Fire Damage",
+      "20 % of Lightning Damage taken as Fire Damage",
+      "20 % of Physical Damage taken as Chaos Damage"
+     ]
+    }
+   ]
+  },
+  "36564": {
+   "id": "36564",
+   "name": "Beidat's Gaze",
+   "kind": "notable",
+   "icon_file": "InfernalistConvertLifeToMana.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Beidat's Gaze",
+     "mods": [
+      "Reserves 25 % of Life",
+      "+1 to Maximum Mana per 6 Maximum Life"
+     ]
+    }
+   ]
+  },
+  "24039": {
+   "id": "24039",
+   "name": "Beidat's Hand",
+   "kind": "notable",
+   "icon_file": "InfernalistConvertLifeToEnergyShield.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Beidat's Hand",
+     "mods": [
+      "Reserves 25 % of Life",
+      "+1 to Maximum Energy Shield per 8 Maximum Life"
+     ]
+    }
+   ]
+  },
+  "46644": {
+   "id": "46644",
+   "name": "Beidat's Will",
+   "kind": "notable",
+   "icon_file": "InfernalistConvertLifeToSpirit.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Beidat's Will",
+     "mods": [
+      "Reserves 25 % of Life",
+      "+1 to Maximum Spirit per 25 Maximum Life"
+     ]
+    }
+   ]
+  },
+  "18158": {
+   "id": "18158",
+   "name": "Bringer of Flame",
+   "kind": "notable",
+   "icon_file": "FuryManifest.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Bringer of Flame",
+     "mods": [
+      "While not on Low Infernal Flame , all Damage from you and Allies in your Presence contributes to Ignite Chance and Magnitude"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Bringer of Flame",
+     "mods": [
+      "All Damage from you and Allies in your Presence contributes to Ignite Chance and Magnitude"
+     ]
+    },
+    {
+     "date": "2025-09-03",
+     "name": "Bringer of Flame",
+     "mods": [
+      "All Damage from you and Allies in your Presence contributes to Flammability and Ignite Magnitudes"
+     ]
+    }
+   ]
+  },
+  "25239": {
+   "id": "25239",
+   "name": "Demonic Possession",
+   "kind": "notable",
+   "icon_file": "InfernalistTransformIntoDemon1.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Demonic Possession",
+     "mods": [
+      "Grants Skill: Demon Form"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Demonic Possession",
+     "mods": [
+      "Grants Skill: Demon Form",
+      "max demon form stacks [10]"
+     ]
+    }
+   ]
+  },
+  "34419": {
+   "id": "34419",
+   "name": "Grinning Immolation",
+   "kind": "notable",
+   "icon_file": "ScorchTheEarth.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Grinning Immolation",
+     "mods": [
+      "Become Ignited when you deal a Critical Hit , taking 15 % of your Life and Energy Shield as Fire Damage per second",
+      "30 % more Critical Damage Bonus"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Grinning Immolation",
+     "mods": [
+      "Become Ignited when you deal a Critical Hit , taking 15 % of your maximum Life and Energy Shield as Fire Damage per second",
+      "50 % more Critical Damage Bonus"
+     ]
+    }
+   ]
+  },
+  "17754": {
+   "id": "17754",
+   "name": "Loyal Hellhound",
+   "kind": "notable",
+   "icon_file": "InfernalFamiliar.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Loyal Hellhound",
+     "mods": [
+      "Grants Skill: Summon Infernal Hound",
+      "20 % of Damage from Hits is taken from your Hellhound's Life before you",
+      "number of infernal familiars allowed [1]"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Loyal Hellhound",
+     "mods": [
+      "Grants Skill: Summon Infernal Hound",
+      "number of infernal familiars allowed [1]"
+     ]
+    }
+   ]
+  },
+  "61267": {
+   "id": "61267",
+   "name": "Mastered Darkness",
+   "kind": "notable",
+   "icon_file": "InfernalistTransformIntoDemon2.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Mastered Darkness",
+     "mods": [
+      "Maximum 10 Demonflame"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Mastered Darkness",
+     "mods": [
+      "Demonflame has no maximum"
+     ]
+    }
+   ]
+  },
+  "13174": {
+   "id": "13174",
+   "name": "Pyromantic Pact",
+   "kind": "notable",
+   "icon_file": "Fireblood.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Pyromantic Pact",
+     "mods": [
+      "Maximum Mana is replaced by Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+      "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+      "Lose all Infernal Flame on reaching maximum Infernal Flame",
+      "10 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Pyromantic Pact",
+     "mods": [
+      "Maximum Mana is replaced by Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+      "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+      "Lose all Infernal Flame on reaching maximum Infernal Flame",
+      "50 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+     ]
+    },
+    {
+     "date": "2025-09-03",
+     "name": "Pyromantic Pact",
+     "mods": [
+      "Maximum Mana is replaced by twice as much Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+      "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+      "Lose all Infernal Flame on reaching maximum Infernal Flame",
+      "25 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+     ]
+    }
+   ]
+  },
+  "10694": {
+   "id": "10694",
+   "name": "Seething Body",
+   "kind": "notable",
+   "icon_file": "InfernalistInfernalHeat.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Seething Body",
+     "mods": [
+      "While on High Infernal Flame , you and Allies in your Presence Gain 20 % of Damage as Fire Damage"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Seething Body",
+     "mods": [
+      "While on High Infernal Flame , you and Allies in your Presence Gain 50 % of Damage as Fire Damage"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "name": "Seething Body",
+     "mods": [
+      "Gain Elemental Archon when you cast a Spell while on High Infernal Flame",
+      "Elemental Archon does not expire while on High Infernal Flame",
+      "Lose Elemental Archon on reaching maximum Infernal Flame"
+     ]
+    }
+   ]
+  },
+  "24135": {
+   "id": "24135",
+   "name": "Critical Chance",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Critical Chance",
+     "mods": [
+      "12 % increased Critical Hit Chance"
+     ]
+    }
+   ]
+  },
+  "63484": {
+   "id": "63484",
+   "name": "Flammability Magnitude",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Mana",
+     "mods": [
+      "4 % increased maximum Mana"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Ignite Chance",
+     "mods": [
+      "20 % increased chance to Ignite"
+     ]
+    },
+    {
+     "date": "2025-09-03",
+     "name": "Flammability Magnitude",
+     "mods": [
+      "20 % increased Flammability Magnitude"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "name": "Flammability Magnitude",
+     "mods": [
+      "40 % increased Flammability Magnitude"
+     ]
+    }
+   ]
+  },
+  "19482": {
+   "id": "19482",
+   "name": "Life",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Life",
+     "mods": [
+      "3 % increased maximum Life"
+     ]
+    }
+   ]
+  },
+  "46016": {
+   "id": "46016",
+   "name": "Life",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Life",
+     "mods": [
+      "3 % increased maximum Life"
+     ]
+    }
+   ]
+  },
+  "8854": {
+   "id": "8854",
+   "name": "Life",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Life",
+     "mods": [
+      "3 % increased maximum Life"
+     ]
+    }
+   ]
+  },
+  "7793": {
+   "id": "7793",
+   "name": "Life",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Life",
+     "mods": [
+      "3 % increased maximum Life"
+     ]
+    }
+   ]
+  },
+  "770": {
+   "id": "770",
+   "name": "Mana",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Mana",
+     "mods": [
+      "4 % increased maximum Mana"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Mana",
+     "mods": [
+      "3 % increased maximum Mana"
+     ]
+    }
+   ]
+  },
+  "23880": {
+   "id": "23880",
+   "name": "Mana",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Mana",
+     "mods": [
+      "4 % increased maximum Mana"
+     ]
+    },
+    {
+     "date": "2025-04-26",
+     "name": "Mana",
+     "mods": [
+      "3 % increased maximum Mana"
+     ]
+    }
+   ]
+  },
+  "39470": {
+   "id": "39470",
+   "name": "Minion Life",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Minion Life",
+     "mods": [
+      "Minions have 12 % increased maximum Life"
+     ]
+    }
+   ]
+  },
+  "64379": {
+   "id": "64379",
+   "name": "Spell Damage",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Spell Damage",
+     "mods": [
+      "12 % increased Spell Damage"
+     ]
+    }
+   ]
+  },
+  "63894": {
+   "id": "63894",
+   "name": "Spell Damage",
+   "kind": "basic",
+   "icon_file": "InfernalistNode.webp",
+   "timeline": [
+    {
+     "date": "2024-12-08",
+     "name": "Spell Damage",
+     "mods": [
+      "12 % increased Spell Damage"
+     ]
+    }
+   ]
+  }
+ }
+}

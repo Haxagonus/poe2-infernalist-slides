@@ -1,0 +1,27 @@
+{
+ "_note": "Your talking points. Keyed by transition, then node id. Empty strings render nothing, so you can fill these in as you go.",
+ "_hint": "The slide already shows the old vs new wording. Put the WHY here - why it was changed, what it did to builds, what you want to say on camera.",
+ "notes": {
+  "2025-03-18->2025-04-26": {
+   "18158": "",
+   "25239": "",
+   "34419": "",
+   "17754": "",
+   "61267": "",
+   "13174": "",
+   "10694": "",
+   "63484": "",
+   "770": "",
+   "23880": ""
+  },
+  "2025-04-29->2025-09-03": {
+   "18158": "",
+   "13174": "",
+   "63484": ""
+  },
+  "2025-12-11->2026-11-28": {
+   "10694": "",
+   "63484": ""
+  }
+ }
+}

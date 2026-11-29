@@ -1,0 +1,846 @@
+{
+ "ascendancy": "Infernalist",
+ "source": "https://poe2db.tw/us/Infernalist",
+ "scraped_utc": "2026-11-29T01:18:26Z",
+ "viewbox": [
+  -1808.89,
+  -19113.28,
+  3000.0,
+  3000.0
+ ],
+ "background": "assets/tree/InfernalistAscendancy.webp",
+ "background_box": [
+  -1808.0,
+  -19113.0,
+  3000.0,
+  3000.0
+ ],
+ "connections": [
+  {
+   "kind": "path",
+   "d": "M -480.67 -18547.27 A 248 248 0 0 0 -650.13 -18383.91",
+   "id": "63484-18158",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -1249.39 -18162.28 A 662 662 0 0 0 -1633.59 -17677.08",
+   "id": "18348-19482",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -1249.39 -18162.28 A 1086 1086 0 0 0 -1394.89 -17619.28",
+   "id": "18348-8854",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -1249.39 -18162.28 A 1086 1086 0 0 0 -1394.89 -17619.28",
+   "id": "18348-8854",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -1249.39 -18162.28 A 1086 1086 0 0 0 -1154.89 -17619.28",
+   "id": "18348-46016",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -851.89 -18559.78 A 335 335 0 0 1 -852.69 -18267.38",
+   "id": "25239-63894",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -89.89 -18436.48 A 846 846 0 0 1 176.31 -18312.28",
+   "id": "13174-770",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -89.89 -18436.48 A 846 846 0 0 1 176.31 -18312.28",
+   "id": "13174-770",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -1633.59 -17677.08 A 1326 1326 0 0 0 -1554.89 -17165.78",
+   "id": "19482-36564",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -1633.59 -17677.08 A 1326 1326 0 0 0 -1554.89 -17165.78",
+   "id": "19482-36564",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -27.79 -18668.28 A 846 846 0 0 1 314.01 -18508.88",
+   "id": "39470-17754",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -27.79 -18668.28 A 846 846 0 0 1 314.01 -18508.88",
+   "id": "39470-17754",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M 176.31 -18312.28 A 248 248 0 0 1 261.77 -18041.21",
+   "id": "770-10694",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -1154.89 -17619.28 A 248 248 0 0 0 -948.29 -17447.98",
+   "id": "46016-24039",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -1394.89 -17619.28 A 1086 1086 0 0 0 -1249.39 -17076.28",
+   "id": "8854-46644",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -1394.89 -17619.28 A 1086 1086 0 0 0 -1249.39 -17076.28",
+   "id": "8854-46644",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -1069.49 -18705.48 A 846 846 0 0 0 -1249.39 -18162.28",
+   "id": "7793-18348",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -589.99 -18668.28 A 493 493 0 0 1 -851.89 -18559.78",
+   "id": "64379-25239",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -589.99 -18668.28 A 493 493 0 0 1 -851.89 -18559.78",
+   "id": "64379-25239",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -852.69 -18267.38 A 493 493 0 0 1 -1041.59 -18042.28",
+   "id": "63894-61267",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -852.69 -18267.38 A 493 493 0 0 1 -1041.59 -18042.28",
+   "id": "63894-61267",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18705.28 A 335 335 0 0 0 -89.89 -18436.48",
+   "id": "23880-13174",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M 34.31 -18900.08 A 1326 1326 0 0 1 354.11 -18767.58",
+   "id": "24135-34419",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M 34.31 -18900.08 A 1326 1326 0 0 1 354.11 -18767.58",
+   "id": "24135-34419",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18945.28 A 1326 1326 0 0 0 -1069.49 -18705.48",
+   "id": "32699-7793",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18945.28 A 1326 1326 0 0 0 -1069.49 -18705.48",
+   "id": "32699-7793",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18945.28 A 1326 1326 0 0 1 34.31 -18900.08",
+   "id": "32699-24135",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18945.28 A 1326 1326 0 0 1 34.31 -18900.08",
+   "id": "32699-24135",
+   "black": true
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18945.28 A 493 493 0 0 0 -27.79 -18668.28",
+   "id": "32699-39470",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18945.28 A 1326 1326 0 0 1 -589.99 -18668.28",
+   "id": "32699-64379",
+   "black": false
+  },
+  {
+   "kind": "path",
+   "d": "M -308.89 -18945.28 A 1326 1326 0 0 1 -480.67 -18547.27",
+   "id": "32699-63484",
+   "black": false
+  },
+  {
+   "kind": "line",
+   "id": "32699-23880",
+   "x1": -308.0,
+   "y1": -18945.0,
+   "x2": -308.0,
+   "y2": -18705.0,
+   "black": false
+  },
+  {
+   "kind": "line",
+   "id": "32699-23880",
+   "x1": -308.0,
+   "y1": -18945.0,
+   "x2": -308.0,
+   "y2": -18705.0,
+   "black": true
+  }
+ ],
+ "nodes": [
+  {
+   "order": 1,
+   "id": "18158",
+   "slug": "Bringer_of_Flame",
+   "name": "Bringer of Flame",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/FuryManifest.webp",
+   "icon_x": -723.0,
+   "icon_y": -18457.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -764.0,
+   "y": -18497.0,
+   "cx": -644.0,
+   "cy": -18377.0,
+   "mods": [
+    "All Damage from you and Allies in your Presence contributes to Flammability and Ignite Magnitudes"
+   ],
+   "mods_html": [
+    "All Damage from you and <span data-keyword=\"Allies\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/24e42f0669dcb7836f620b5e77da7aeef81c37911d392909ef02394d143ace42\">Allies</span> in your <span data-keyword=\"Presence\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FPresence\">Presence</span><br/><span data-keyword=\"Contributes\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FContributes\">contributes</span> to <span data-keyword=\"Flammability\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFlammability\">Flammability</span> and <span data-keyword=\"Ignite\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FIgnite\">Ignite</span> <span data-keyword=\"BuffMagnitude\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FBuffMagnitude\">Magnitudes</span>"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Bringer of Flame</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\">All Damage from you and <span data-keyword=\"Allies\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/24e42f0669dcb7836f620b5e77da7aeef81c37911d392909ef02394d143ace42\">Allies</span> in your <span data-keyword=\"Presence\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FPresence\">Presence</span><br/><span data-keyword=\"Contributes\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FContributes\">contributes</span> to <span data-keyword=\"Flammability\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFlammability\">Flammability</span> and <span data-keyword=\"Ignite\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FIgnite\">Ignite</span> <span data-keyword=\"BuffMagnitude\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FBuffMagnitude\">Magnitudes</span></div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/FuryManifest.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/fc097812eb0127784b61801e53698a7f75f37b81d4d9a54898e8d416862c77d8"
+  },
+  {
+   "order": 2,
+   "id": "63484",
+   "slug": "Flammability_Magnitude",
+   "name": "Flammability Magnitude",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -531.0,
+   "icon_y": -18598.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -557.0,
+   "y": -18623.0,
+   "cx": -482.0,
+   "cy": -18548.0,
+   "mods": [
+    "40 % increased Flammability Magnitude"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>40</span>% increased <span data-keyword=\"Flammability\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFlammability\">Flammability</span> <span data-keyword=\"BuffMagnitude\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FBuffMagnitude\">Magnitude</span>"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Flammability Magnitude</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>40</span>% increased <span data-keyword=\"Flammability\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFlammability\">Flammability</span> <span data-keyword=\"BuffMagnitude\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FBuffMagnitude\">Magnitude</span></div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/c22160d594c025f2cc9a68befa2f2870d016890b29d6c3c2f2f71389549462e5"
+  },
+  {
+   "order": 3,
+   "id": "36564",
+   "slug": "Beidats_Gaze",
+   "name": "Beidat's Gaze",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/InfernalistConvertLifeToMana.webp",
+   "icon_x": -1628.0,
+   "icon_y": -17239.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -1668.0,
+   "y": -17279.0,
+   "cx": -1548.0,
+   "cy": -17159.0,
+   "mods": [
+    "Reserves 25 % of Life",
+    "+1 to Maximum Mana per 6 Maximum Life"
+   ],
+   "mods_html": [
+    "<span data-keyword=\"Reservation\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FReservation\">Reserves</span> <span class='mod-value'>25</span>% of Life",
+    "+1 to Maximum Mana per <span class='mod-value'>6</span> Maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Beidat's Gaze</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span data-keyword=\"Reservation\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FReservation\">Reserves</span> <span class='mod-value'>25</span>% of Life</div><div class=\"implicitMod\">+1 to Maximum Mana per <span class='mod-value'>6</span> Maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistConvertLifeToMana.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/a7eb0ebb0268361397743b05356503253d6ab2a737eeacd338364da586d4c339"
+  },
+  {
+   "order": 4,
+   "id": "17754",
+   "slug": "Loyal_Hellhound",
+   "name": "Loyal Hellhound",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/InfernalFamiliar.webp",
+   "icon_x": 240.0,
+   "icon_y": -18582.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": 200.0,
+   "y": -18622.0,
+   "cx": 320.0,
+   "cy": -18502.0,
+   "mods": [
+    "Grants Skill: Summon Infernal Hound",
+    "number of infernal familiars allowed [1]"
+   ],
+   "mods_html": [
+    "<img src=\"assets/icons/WitchSummonInfernalFamiliar.webp\" class=\"grantsSkill\"/> Grants Skill: <span class=\"gemitem\" data-hover=\"?s=Data%5CGemEffects%2FAscendancySummonInfernalHound\">Summon Infernal Hound</span>",
+    "<span class=\"secondary\">number of infernal familiars allowed [1]</span>"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Loyal Hellhound</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><img src=\"assets/icons/WitchSummonInfernalFamiliar.webp\" class=\"grantsSkill\"/> Grants Skill: <span class=\"gemitem\" data-hover=\"?s=Data%5CGemEffects%2FAscendancySummonInfernalHound\">Summon Infernal Hound</span></div><div class=\"implicitMod\"><span class=\"secondary\">number of infernal familiars allowed [1]</span></div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalFamiliar.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/469107225d8b5beeb5825acdc40cc3183a159d56f1c1239fd29be1e08f93a838"
+  },
+  {
+   "order": 5,
+   "id": "24039",
+   "slug": "Beidats_Hand",
+   "name": "Beidat's Hand",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/InfernalistConvertLifeToEnergyShield.webp",
+   "icon_x": -1021.0,
+   "icon_y": -17521.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -1062.0,
+   "y": -17561.0,
+   "cx": -942.0,
+   "cy": -17441.0,
+   "mods": [
+    "Reserves 25 % of Life",
+    "+1 to Maximum Energy Shield per 8 Maximum Life"
+   ],
+   "mods_html": [
+    "<span data-keyword=\"Reservation\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FReservation\">Reserves</span> <span class='mod-value'>25</span>% of Life",
+    "+1 to Maximum <span data-keyword=\"EnergyShield\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FEnergyShield\">Energy Shield</span> per <span class='mod-value'>8</span> Maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Beidat's Hand</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span data-keyword=\"Reservation\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FReservation\">Reserves</span> <span class='mod-value'>25</span>% of Life</div><div class=\"implicitMod\">+1 to Maximum <span data-keyword=\"EnergyShield\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FEnergyShield\">Energy Shield</span> per <span class='mod-value'>8</span> Maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistConvertLifeToEnergyShield.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/256ea981ab2d64d8f28274565d2ffe6dc60a5681230fafe4c131199a081aa987"
+  },
+  {
+   "order": 6,
+   "id": "46644",
+   "slug": "Beidats_Will",
+   "name": "Beidat's Will",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/InfernalistConvertLifeToSpirit.webp",
+   "icon_x": -1322.0,
+   "icon_y": -17149.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -1363.0,
+   "y": -17190.0,
+   "cx": -1243.0,
+   "cy": -17070.0,
+   "mods": [
+    "Reserves 25 % of Life",
+    "+1 to Maximum Spirit per 25 Maximum Life"
+   ],
+   "mods_html": [
+    "<span data-keyword=\"Reservation\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FReservation\">Reserves</span> <span class='mod-value'>25</span>% of Life",
+    "+1 to Maximum <span data-keyword=\"Spirit\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpirit\">Spirit</span> per <span class='mod-value'>25</span> Maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Beidat's Will</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span data-keyword=\"Reservation\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FReservation\">Reserves</span> <span class='mod-value'>25</span>% of Life</div><div class=\"implicitMod\">+1 to Maximum <span data-keyword=\"Spirit\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpirit\">Spirit</span> per <span class='mod-value'>25</span> Maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistConvertLifeToSpirit.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/219527d950cadf5b2f31d2b88453e29a419a150b204a71987795615f85b8e8df"
+  },
+  {
+   "order": 7,
+   "id": "18348",
+   "slug": "Altered_Flesh",
+   "name": "Altered Flesh",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/MoltenFury.webp",
+   "icon_x": -1322.0,
+   "icon_y": -18235.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -1363.0,
+   "y": -18276.0,
+   "cx": -1243.0,
+   "cy": -18156.0,
+   "mods": [
+    "20 % of Physical Damage taken as Chaos Damage",
+    "20 % of Lightning Damage taken as Fire Damage",
+    "20 % of Cold Damage taken as Fire Damage"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>20</span>% of <span data-keyword=\"Physical\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FPhysical\">Physical Damage</span> taken as <span data-keyword=\"Chaos\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/c4d0a312c6392b99dc0957571efdf613cfd748d469dd7f570bc130fff5f9257d\">Chaos Damage</span>",
+    "<span class='mod-value'>20</span>% of <span data-keyword=\"Lightning\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FLightning\">Lightning Damage</span> taken as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire Damage</span>",
+    "<span class='mod-value'>20</span>% of <span data-keyword=\"Cold\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCold\">Cold Damage</span> taken as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire Damage</span>"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Altered Flesh</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>20</span>% of <span data-keyword=\"Physical\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FPhysical\">Physical Damage</span> taken as <span data-keyword=\"Chaos\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/c4d0a312c6392b99dc0957571efdf613cfd748d469dd7f570bc130fff5f9257d\">Chaos Damage</span></div><div class=\"implicitMod\"><span class='mod-value'>20</span>% of <span data-keyword=\"Lightning\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FLightning\">Lightning Damage</span> taken as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire Damage</span></div><div class=\"implicitMod\"><span class='mod-value'>20</span>% of <span data-keyword=\"Cold\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCold\">Cold Damage</span> taken as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire Damage</span></div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/MoltenFury.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/7609f2ef21d6fa79ad18df52678404f0012588b963eeafa0a6ecb7c5bc433875"
+  },
+  {
+   "order": 8,
+   "id": "25239",
+   "slug": "Demonic_Possession",
+   "name": "Demonic Possession",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/InfernalistTransformIntoDemon1.webp",
+   "icon_x": -925.0,
+   "icon_y": -18633.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -965.0,
+   "y": -18673.0,
+   "cx": -845.0,
+   "cy": -18553.0,
+   "mods": [
+    "Grants Skill: Demon Form",
+    "max demon form stacks [10]"
+   ],
+   "mods_html": [
+    "<img src=\"assets/icons/WitchTransformDemon.webp\" class=\"grantsSkill\"/> Grants Skill: <span class=\"gemitem\" data-hover=\"?s=Data%5CGemEffects%2FDemonForm\">Demon Form</span>",
+    "<span class=\"secondary\">max demon form stacks [10]</span>"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Demonic Possession</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><img src=\"assets/icons/WitchTransformDemon.webp\" class=\"grantsSkill\"/> Grants Skill: <span class=\"gemitem\" data-hover=\"?s=Data%5CGemEffects%2FDemonForm\">Demon Form</span></div><div class=\"implicitMod\"><span class=\"secondary\">max demon form stacks [10]</span></div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistTransformIntoDemon1.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/9d2a215e14421966f6156be709ccb1b89e8fb35f854333ac343da3be23b3c0db"
+  },
+  {
+   "order": 9,
+   "id": "61267",
+   "slug": "Mastered_Darkness",
+   "name": "Mastered Darkness",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/InfernalistTransformIntoDemon2.webp",
+   "icon_x": -1115.0,
+   "icon_y": -18115.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -1155.0,
+   "y": -18156.0,
+   "cx": -1035.0,
+   "cy": -18036.0,
+   "mods": [
+    "Demonflame has no maximum"
+   ],
+   "mods_html": [
+    "Demonflame has no maximum"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Mastered Darkness</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\">Demonflame has no maximum</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistTransformIntoDemon2.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/3dcf3addfb062518a35f01c87868a4496f52e6cdd13a38c058f9ce373bb0c5b8"
+  },
+  {
+   "order": 10,
+   "id": "13174",
+   "slug": "Pyromantic_Pact",
+   "name": "Pyromantic Pact",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/Fireblood.webp",
+   "icon_x": -163.0,
+   "icon_y": -18509.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": -203.0,
+   "y": -18550.0,
+   "cx": -83.0,
+   "cy": -18430.0,
+   "mods": [
+    "Maximum Mana is replaced by twice as much Maximum Infernal Flame Gain Infernal Flame instead of spending Mana for Skill costs",
+    "Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
+    "Lose all Infernal Flame on reaching maximum Infernal Flame",
+    "25 % of Infernal Flame lost per second if none was gained in the past 2 seconds"
+   ],
+   "mods_html": [
+    "Maximum Mana is replaced by twice as much Maximum Infernal Flame<br/>Gain Infernal Flame instead of spending Mana for Skill costs",
+    "Take maximum Life and Energy Shield as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire</span> Damage when Infernal Flame reaches maximum",
+    "Lose all Infernal Flame on reaching maximum Infernal Flame",
+    "<span class='mod-value'>25</span>% of Infernal Flame lost per second if none was gained in the past 2 seconds"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Pyromantic Pact</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\">Maximum Mana is replaced by twice as much Maximum Infernal Flame<br/>Gain Infernal Flame instead of spending Mana for Skill costs</div><div class=\"implicitMod\">Take maximum Life and Energy Shield as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire</span> Damage when Infernal Flame reaches maximum</div><div class=\"implicitMod\">Lose all Infernal Flame on reaching maximum Infernal Flame</div><div class=\"implicitMod\"><span class='mod-value'>25</span>% of Infernal Flame lost per second if none was gained in the past 2 seconds</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/Fireblood.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/d4026dbb5c20202c4e39b0ffcf7f9a3d71af5d32ee033fb68b71bff7c2f3435d"
+  },
+  {
+   "order": 11,
+   "id": "34419",
+   "slug": "Grinning_Immolation",
+   "name": "Grinning Immolation",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/ScorchTheEarth.webp",
+   "icon_x": 280.0,
+   "icon_y": -18841.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": 240.0,
+   "y": -18881.0,
+   "cx": 360.0,
+   "cy": -18761.0,
+   "mods": [
+    "Become Ignited when you deal a Critical Hit , taking 15 % of your maximum Life and Energy Shield as Fire Damage per second",
+    "50 % more Critical Damage Bonus"
+   ],
+   "mods_html": [
+    "Become <span data-keyword=\"Ignite\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FIgnite\">Ignited</span> when you deal a <span data-keyword=\"Critical\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCritical\">Critical Hit</span>, taking <span class='mod-value'>15</span>% of your maximum Life and <span data-keyword=\"EnergyShield\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FEnergyShield\">Energy Shield</span> as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire</span> Damage per second",
+    "<span class='mod-value'>50</span>% more <span data-keyword=\"CriticalDamageBonus\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCriticalDamageBonus\">Critical Damage Bonus</span>"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Grinning Immolation</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\">Become <span data-keyword=\"Ignite\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FIgnite\">Ignited</span> when you deal a <span data-keyword=\"Critical\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCritical\">Critical Hit</span>, taking <span class='mod-value'>15</span>% of your maximum Life and <span data-keyword=\"EnergyShield\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FEnergyShield\">Energy Shield</span> as <span data-keyword=\"Fire\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FFire\">Fire</span> Damage per second</div><div class=\"implicitMod\"><span class='mod-value'>50</span>% more <span data-keyword=\"CriticalDamageBonus\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCriticalDamageBonus\">Critical Damage Bonus</span></div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/ScorchTheEarth.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/90bdf82a2c193a4815334aaf6b4c9e4badb20f78f74e3b0dca9fedbe00c0675f"
+  },
+  {
+   "order": 12,
+   "id": "19482",
+   "slug": "Life",
+   "name": "Life",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -1684.0,
+   "icon_y": -17728.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -1710.0,
+   "y": -17753.0,
+   "cx": -1635.0,
+   "cy": -17678.0,
+   "mods": [
+    "3 % increased maximum Life"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>3</span>% increased maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Life</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>3</span>% increased maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/b3609bae16eac0ffd8ab32c6244a1ccc3a08bffad1d6aedaa4c2d0048ad9968c"
+  },
+  {
+   "order": 13,
+   "id": "39470",
+   "slug": "Minion_Life",
+   "name": "Minion Life",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -78.0,
+   "icon_y": -18719.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -104.0,
+   "y": -18744.0,
+   "cx": -29.0,
+   "cy": -18669.0,
+   "mods": [
+    "Minions have 12 % increased maximum Life"
+   ],
+   "mods_html": [
+    "<span data-keyword=\"Minion\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FMinion\">Minions</span> have <span class='mod-value'>12</span>% increased maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Minion Life</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span data-keyword=\"Minion\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FMinion\">Minions</span> have <span class='mod-value'>12</span>% increased maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/4716640518344d1f2dda1171008c14042b749feb8bb672a7e1579a210f8c31b4"
+  },
+  {
+   "order": 14,
+   "id": "770",
+   "slug": "Mana",
+   "name": "Mana",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": 125.0,
+   "icon_y": -18363.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": 99.0,
+   "y": -18388.0,
+   "cx": 174.0,
+   "cy": -18313.0,
+   "mods": [
+    "3 % increased maximum Mana"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>3</span>% increased maximum Mana"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Mana</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>3</span>% increased maximum Mana</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/c9db687600110b0ec7add90dd8838dba9153a68490adb1e781d5bf504dba8f5e"
+  },
+  {
+   "order": 15,
+   "id": "46016",
+   "slug": "Life",
+   "name": "Life",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -1205.0,
+   "icon_y": -17670.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -1231.0,
+   "y": -17695.0,
+   "cx": -1156.0,
+   "cy": -17620.0,
+   "mods": [
+    "3 % increased maximum Life"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>3</span>% increased maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Life</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>3</span>% increased maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/b3609bae16eac0ffd8ab32c6244a1ccc3a08bffad1d6aedaa4c2d0048ad9968c"
+  },
+  {
+   "order": 16,
+   "id": "8854",
+   "slug": "Life",
+   "name": "Life",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -1445.0,
+   "icon_y": -17670.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -1471.0,
+   "y": -17695.0,
+   "cx": -1396.0,
+   "cy": -17620.0,
+   "mods": [
+    "3 % increased maximum Life"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>3</span>% increased maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Life</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>3</span>% increased maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/b3609bae16eac0ffd8ab32c6244a1ccc3a08bffad1d6aedaa4c2d0048ad9968c"
+  },
+  {
+   "order": 17,
+   "id": "7793",
+   "slug": "Life",
+   "name": "Life",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -1120.0,
+   "icon_y": -18756.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -1145.0,
+   "y": -18781.0,
+   "cx": -1070.0,
+   "cy": -18706.0,
+   "mods": [
+    "3 % increased maximum Life"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>3</span>% increased maximum Life"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Life</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>3</span>% increased maximum Life</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/b3609bae16eac0ffd8ab32c6244a1ccc3a08bffad1d6aedaa4c2d0048ad9968c"
+  },
+  {
+   "order": 18,
+   "id": "64379",
+   "slug": "Spell_Damage",
+   "name": "Spell Damage",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -640.0,
+   "icon_y": -18719.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -666.0,
+   "y": -18744.0,
+   "cx": -591.0,
+   "cy": -18669.0,
+   "mods": [
+    "12 % increased Spell Damage"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>12</span>% increased <span data-keyword=\"Spell\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpell\">Spell</span> Damage"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Spell Damage</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>12</span>% increased <span data-keyword=\"Spell\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpell\">Spell</span> Damage</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/b90049b680078fc5c7c726648c0af8ef4b6d7c77cb1e3056a7c9768870d36a2c"
+  },
+  {
+   "order": 19,
+   "id": "63894",
+   "slug": "Spell_Damage",
+   "name": "Spell Damage",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -903.0,
+   "icon_y": -18318.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -929.0,
+   "y": -18343.0,
+   "cx": -854.0,
+   "cy": -18268.0,
+   "mods": [
+    "12 % increased Spell Damage"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>12</span>% increased <span data-keyword=\"Spell\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpell\">Spell</span> Damage"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Spell Damage</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>12</span>% increased <span data-keyword=\"Spell\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpell\">Spell</span> Damage</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/b90049b680078fc5c7c726648c0af8ef4b6d7c77cb1e3056a7c9768870d36a2c"
+  },
+  {
+   "order": 20,
+   "id": "23880",
+   "slug": "Mana",
+   "name": "Mana",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -359.0,
+   "icon_y": -18756.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -385.0,
+   "y": -18781.0,
+   "cx": -310.0,
+   "cy": -18706.0,
+   "mods": [
+    "3 % increased maximum Mana"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>3</span>% increased maximum Mana"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Mana</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>3</span>% increased maximum Mana</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/c9db687600110b0ec7add90dd8838dba9153a68490adb1e781d5bf504dba8f5e"
+  },
+  {
+   "order": 21,
+   "id": "24135",
+   "slug": "Critical_Chance",
+   "name": "Critical Chance",
+   "kind": "basic",
+   "frame": "basic2",
+   "frame_w": 150,
+   "frame_h": 150,
+   "icon": "assets/icons/InfernalistNode.webp",
+   "icon_x": -16.0,
+   "icon_y": -18951.0,
+   "icon_w": 102,
+   "icon_h": 102,
+   "x": -42.0,
+   "y": -18976.0,
+   "cx": 33.0,
+   "cy": -18901.0,
+   "mods": [
+    "12 % increased Critical Hit Chance"
+   ],
+   "mods_html": [
+    "<span class='mod-value'>12</span>% increased <span data-keyword=\"Critical\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCritical\">Critical Hit Chance</span>"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Critical Chance</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\"><span class='mod-value'>12</span>% increased <span data-keyword=\"Critical\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FCritical\">Critical Hit Chance</span></div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_basic \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistNode.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/dc8143d8d390c178aa236341393582ff32a9f280e640efb585610aa864e2eeff"
+  },
+  {
+   "order": 22,
+   "id": "10694",
+   "slug": "Seething_Body",
+   "name": "Seething Body",
+   "kind": "notable",
+   "frame": "notable2",
+   "frame_w": 240,
+   "frame_h": 240,
+   "icon": "assets/icons/InfernalistInfernalHeat.webp",
+   "icon_x": 188.0,
+   "icon_y": -18114.0,
+   "icon_w": 147,
+   "icon_h": 147,
+   "x": 147.0,
+   "y": -18155.0,
+   "cx": 267.0,
+   "cy": -18035.0,
+   "mods": [
+    "Gain Elemental Archon when you cast a Spell while on High Infernal Flame",
+    "Elemental Archon does not expire while on High Infernal Flame",
+    "Lose Elemental Archon on reaching maximum Infernal Flame"
+   ],
+   "mods_html": [
+    "Gain <span data-keyword=\"ElementalArchon\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FElementalArchon\">Elemental Archon</span> when you cast a <span data-keyword=\"Spell\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpell\">Spell</span> while on <span data-keyword=\"HighInfernalFlame\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/516d636cc121b0ad2d70bf2caacaabe2813a8649271ce02fd81e0aa6fd2f23c7\">High Infernal Flame</span>",
+    "<span data-keyword=\"ElementalArchon\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FElementalArchon\">Elemental Archon</span> does not expire while on <span data-keyword=\"HighInfernalFlame\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/516d636cc121b0ad2d70bf2caacaabe2813a8649271ce02fd81e0aa6fd2f23c7\">High Infernal Flame</span>",
+    "Lose <span data-keyword=\"ElementalArchon\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FElementalArchon\">Elemental Archon</span> on reaching maximum Infernal Flame"
+   ],
+   "tooltip_html": "<div class=\"d-flex flex-wrap\">\n<div class=\"newItemPopup ascendancyPassivePopup item-popup--poe2 \"\n>\n    <div class=\"itemHeader singleLine\">\n        <div class=\"itemName typeLine\">\n            <span class=\"lc\">Seething Body</span>\n        </div>\n    </div>\n    <div class=\"content\">\n        <div class=\"Stats\">\n            <div class=\"property\">Ascendancy: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CAscendancy%2FWitch1\">Infernalist</span></span></div><div class=\"property\">Character: <span class='colourDefault'><span class=\"Witch\" data-hover=\"?s=Data%5CCharacters%2FMetadata%2FCharacters%2FInt%2FIntFour\">Witch</span></span></div><div class=\"separator\"></div><div class=\"implicitMod\">Gain <span data-keyword=\"ElementalArchon\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FElementalArchon\">Elemental Archon</span> when you cast a <span data-keyword=\"Spell\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FSpell\">Spell</span> while on <span data-keyword=\"HighInfernalFlame\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/516d636cc121b0ad2d70bf2caacaabe2813a8649271ce02fd81e0aa6fd2f23c7\">High Infernal Flame</span></div><div class=\"implicitMod\"><span data-keyword=\"ElementalArchon\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FElementalArchon\">Elemental Archon</span> does not expire while on <span data-keyword=\"HighInfernalFlame\" class=\"KeywordPopups\" data-hover=\"https://cdn.poe2db.tw/cache2/us/Poe_Data_KeywordPopups_hover/516d636cc121b0ad2d70bf2caacaabe2813a8649271ce02fd81e0aa6fd2f23c7\">High Infernal Flame</span></div><div class=\"implicitMod\">Lose <span data-keyword=\"ElementalArchon\" class=\"KeywordPopups\" data-hover=\"?s=Data%5CKeywordPopups%2FElementalArchon\">Elemental Archon</span> on reaching maximum Infernal Flame</div>\n        </div>\n        <div>\n        </div>\n    </div>\n</div>\n        <div class=\"itemboximage\">\n          <div class=\"passive-icon-container passive-icon-type__ascendancy_notable \">\n            <div class=\"passive-icon-frame\"></div>\n            <span>\n              <img src=\"assets/icons/InfernalistInfernalHeat.webp\">\n            </span>\n          </div>\n        </div>\n</div>\n<div class=\"newItemPopup text-start p-2 text-warning\"></div>",
+   "source_hover": "https://cdn.poe2db.tw/cache2/us/Poe_Data_PassiveSkills_hover/7c9e4ff53222949fb8dcae2944626be19051a1a32d51a792ee89b4125b511583"
+  }
+ ]
+}
