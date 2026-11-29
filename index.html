@@ -73,6 +73,17 @@
     opacity: 0; transition: opacity .35s;
   }
   .popup.show { opacity: 1; }
+  /* a paired slide can carry four tooltips, so give each node its own column */
+  .popup.cols {
+    flex-direction: row; align-items: center; gap: 22px;
+    width: auto; max-width: 56vw; margin-left: 56px;
+  }
+  .popup.cols .col { display: flex; flex-direction: column; gap: 16px; width: 330px; }
+  .popup.cols .hdr { height: 46px; font-size: 19px; }
+  .popup.cols .mod { font-size: 13px; }
+  .popup.cols .ver { font-size: 18px; margin-bottom: 3px; }
+  .popup.cols .icon { width: 74px; height: 74px; }
+  .popup.cols .icon.notable img { left: 12px; top: 12px; width: 50px; height: 50px; }
   .popup .ver {
     font-family: FontinSmallCaps, Verdana, sans-serif;
     font-size: 21px; letter-spacing: .06em; color: var(--ember);
@@ -115,6 +126,19 @@
   #ref.show { display: grid; }
   #ref img { max-width: 94vw; max-height: 94vh; object-fit: contain; }
 
+  /* in-game look, rebuilt from the real art + icons */
+  #remake {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    place-items: center; background: #05070b;
+  }
+  #remake.show { display: grid; }
+  #remake svg { width: 100%; height: 100%; display: block; }
+  #remake .ascIcon { filter: grayscale(.62) brightness(.52) contrast(1.12); }
+  #remake .flavour {
+    font-family: FontinRegular, Georgia, serif; font-style: italic;
+    fill: #c9a86f; opacity: .85;
+  }
+
   .nav {
     position: fixed; bottom: 2.2vh; right: 2.5vw; z-index: 40;
     display: flex; align-items: center; gap: 14px;
@@ -147,6 +171,7 @@
 <div id="caption"></div>
 <div class="popup" id="popup"></div>
 <div id="ref"><img src="" alt=""></div>
+<div id="remake"></div>
 <canvas id="laser"></canvas>
 
 <div class="hint">← → · <b>G</b> green screen · <b>L</b> laser</div>
@@ -193,6 +218,17 @@
               "+1 to Maximum Spirit per 25 Maximum Life"],
       "0.5": ["Reserves 25% of Life",
               "+1 to Maximum Spirit per 25 Maximum Life"],
+    },
+    "13174": {                                   // Pyromantic Pact - reworked
+      "1.0": ["Non-Channelling Spells Gain 4% of Damage as extra Fire damage " +
+              "for each 100 current Mana you have",
+              "Non-Channelling Spells cost an additional 6.8% of your maximum Mana",
+              "Effects are Doubled while you have High Mana"],
+      "0.5": null,                               // null = whatever poe2db has
+    },
+    "10694": {                                   // Seething Body - gone in 1.0
+      "1.0": ["Removed in 1.0"],
+      "0.5": null,
     },
   };
 
@@ -326,12 +362,21 @@
 
   function setPopup(ids) {
     if (!ids || !ids.length) { popup.classList.remove('show'); return; }
+    const multi = ids.length > 1;
+    popup.classList.toggle('cols', multi);
     popup.innerHTML = ids.map(id => {
       const n = byId[id], v = VERSIONS[id];
-      return v ? Object.keys(v).map((k, i) => tipHTML(n, v[k], k, i > 0)).join('')
-               : tipHTML(n, n.mods, null, false);
+      const inner = v
+        ? Object.keys(v).map((k, i) => tipHTML(n, v[k] || n.mods, k, i > 0)).join('')
+        : tipHTML(n, n.mods, null, false);
+      return multi ? '<div class="col">' + inner + '</div>' : inner;
     }).join('');
     popup.classList.add('show');
+
+    // last resort: if a node ever grows enough tooltips to overflow, shrink to fit
+    popup.style.transform = 'translateY(-50%)';
+    const k = Math.min(1, (innerHeight * 0.94) / popup.offsetHeight);
+    if (k < 1) popup.style.transform = 'translateY(-50%) scale(' + k.toFixed(3) + ')';
   }
 
   // -------------------------------------------------------------- camera ---
@@ -370,12 +415,147 @@
                       vb[3] / (maxY - minY + pad * 2), 2.0);
       // a group is wider than one node, so nudge it left of the tooltip column
       // (~165 screen px, converted back into viewBox units at this zoom)
-      bias = 550 / zoom;
+      bias = 760 / zoom;
     }
     camTo((minX + maxX) / 2 + bias, (minY + maxY) / 2, zoom);
   }
 
   camTo(cx0, cy0, 1);   // seed the transform before the first slide renders
+
+  // ------------------------------------------------------------- in-game ---
+  // The ascendancy wheel as the game draws it: same art and icons, but
+  // unallocated styling (dark rims, desaturated icons, black links) plus an
+  // ornate ring drawn here, since GGG's own frame art isn't downloadable.
+  function buildRemake() {
+    const R = 1500;                   // the art circle's radius, in tree units
+    const BAND = R * 1.082;           // centre line of the ornate ring
+    const half = R * 1.46;
+    const svgR = document.createElementNS(NS, 'svg');
+    svgR.setAttribute('viewBox',
+      (cx0 - half) + ' ' + (cy0 - half) + ' ' + (half * 2) + ' ' + (half * 2));
+    svgR.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+    const mk = (t, attrs, parent) => {
+      const e = document.createElementNS(NS, t);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      (parent || svgR).appendChild(e);
+      return e;
+    };
+
+    const defs = mk('defs', {});
+    defs.innerHTML =
+      '<radialGradient id="rmBg"><stop offset="0" stop-color="#0d1420"/>' +
+        '<stop offset="1" stop-color="#04060a"/></radialGradient>' +
+      '<linearGradient id="rmMetal" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#4a4435"/><stop offset=".45" stop-color="#20201c"/>' +
+        '<stop offset="1" stop-color="#3b3528"/></linearGradient>' +
+      '<clipPath id="rmClip"><circle cx="' + cx0 + '" cy="' + cy0 +
+        '" r="' + (R * 0.985) + '"/></clipPath>';
+
+    mk('rect', { x: cx0 - half, y: cy0 - half, width: half * 2, height: half * 2,
+                 fill: 'url(#rmBg)' });
+
+    // faint outer passive tree bleeding in from the edges
+    const outer = mk('g', { stroke: '#2b3b4d', fill: '#121a24', opacity: '.55' });
+    for (let i = 0; i < 26; i++) {
+      const a = (i / 26) * Math.PI * 2 + 0.12;
+      const r1 = BAND * 1.12, r2 = BAND * (1.2 + (i % 4) * 0.09);
+      const x1 = cx0 + Math.cos(a) * r1, y1 = cy0 + Math.sin(a) * r1;
+      const x2 = cx0 + Math.cos(a) * r2, y2 = cy0 + Math.sin(a) * r2;
+      mk('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'stroke-width': 6 }, outer);
+      mk('circle', { cx: x2, cy: y2, r: 34, 'stroke-width': 7 }, outer);
+      if (i % 3 === 0) {
+        const a2 = a + 0.12, r3 = r2 * 1.14;
+        const x3 = cx0 + Math.cos(a2) * r3, y3 = cy0 + Math.sin(a2) * r3;
+        mk('line', { x1: x2, y1: y2, x2: x3, y2: y3, 'stroke-width': 5 }, outer);
+        mk('circle', { cx: x3, cy: y3, r: 28, 'stroke-width': 6 }, outer);
+      }
+    }
+
+    mk('image', { href: tree.background, x: bb[0], y: bb[1],
+                  width: bb[2], height: bb[3], 'clip-path': 'url(#rmClip)' });
+
+    // links: black when unallocated, gold off the class start node
+    tree.connections.forEach(c => {
+      if (c.black) return;                 // poe2db draws every link twice
+      const fromStart = /^c32699-/.test(c.id);
+      const el = document.createElementNS(NS, c.kind === 'line' ? 'line' : 'path');
+      if (c.kind === 'line') {
+        el.setAttribute('x1', c.x1); el.setAttribute('y1', c.y1);
+        el.setAttribute('x2', c.x2); el.setAttribute('y2', c.y2);
+      } else el.setAttribute('d', c.d);
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', fromStart ? '#9a7f49' : '#0a0a0a');
+      el.setAttribute('stroke-width', fromStart ? 9 : 13);
+      el.setAttribute('opacity', fromStart ? '.9' : '.82');
+      svgR.appendChild(el);
+    });
+
+    // nodes, unallocated: desaturated icon inside a plain dark rim
+    tree.nodes.forEach(n => {
+      const r = n.icon_w / 2;
+      mk('circle', { cx: n.cx, cy: n.cy, r: r + 9, fill: '#07080a', opacity: '.75' });
+      const img = mk('image', { href: n.icon, x: n.icon_x, y: n.icon_y,
+                                width: n.icon_w, height: n.icon_h,
+                                'clip-path': 'circle(50%)' });
+      img.setAttribute('class', 'ascIcon');
+      mk('circle', { cx: n.cx, cy: n.cy, r: r + 5, fill: 'none',
+                     stroke: '#6d6450', 'stroke-width': 11 });
+      mk('circle', { cx: n.cx, cy: n.cy, r: r + 12, fill: 'none',
+                     stroke: '#15161a', 'stroke-width': 7 });
+    });
+
+    // the class start node sits at the top of the wheel
+    const sx = -308.89, sy = -18945.28, d = 62;
+    mk('path', { d: 'M ' + sx + ' ' + (sy - d) + ' L ' + (sx + d) + ' ' + sy +
+                     ' L ' + sx + ' ' + (sy + d) + ' L ' + (sx - d) + ' ' + sy + ' Z',
+                 fill: '#1b1a16', stroke: '#b99a5c', 'stroke-width': 10 });
+
+    // flavour line, as the game prints it over the art
+    [['You seek power at any cost... and there is no price', 0],
+     ['too high to pay.', 104]].forEach(function (pair) {
+      const t = mk('text', { x: cx0, y: cy0 + R * 0.60 + pair[1],
+                             'text-anchor': 'middle', 'font-size': 92 });
+      t.setAttribute('class', 'flavour');
+      t.textContent = pair[0];
+    });
+
+    // ---- the ornate ring ----
+    mk('circle', { cx: cx0, cy: cy0, r: BAND, fill: 'none',
+                   stroke: 'url(#rmMetal)', 'stroke-width': R * 0.105 });
+    mk('circle', { cx: cx0, cy: cy0, r: BAND - R * 0.052, fill: 'none',
+                   stroke: '#6f6145', 'stroke-width': 7 });
+    mk('circle', { cx: cx0, cy: cy0, r: BAND + R * 0.052, fill: 'none',
+                   stroke: '#6f6145', 'stroke-width': 7 });
+    mk('circle', { cx: cx0, cy: cy0, r: R * 0.995, fill: 'none',
+                   stroke: '#0b0c0e', 'stroke-width': 26 });
+
+    // quatrefoil ornaments on the band, studs between them
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+      const ox = cx0 + Math.cos(a) * BAND, oy = cy0 + Math.sin(a) * BAND;
+      const g = mk('g', { fill: '#23221c', stroke: '#8a7647', 'stroke-width': 8 });
+      [[0, -46], [46, 0], [0, 46], [-46, 0]].forEach(function (o) {
+        mk('circle', { cx: ox + o[0], cy: oy + o[1], r: 42 }, g);
+      });
+      mk('circle', { cx: ox, cy: oy, r: 26, fill: '#120f0b',
+                     stroke: '#b99a5c', 'stroke-width': 7 }, g);
+
+      const b = a + Math.PI / 8;
+      mk('circle', { cx: cx0 + Math.cos(b) * BAND, cy: cy0 + Math.sin(b) * BAND,
+                     r: 20, fill: '#17160f', stroke: '#6f6145', 'stroke-width': 6 });
+    }
+
+    // crown ornament at the top
+    const tx = cx0, ty = cy0 - BAND - R * 0.085;
+    const crown = mk('g', { fill: '#2a2518', stroke: '#c0a063', 'stroke-width': 9 });
+    [[0, -40], [40, 0], [0, 40], [-40, 0]].forEach(function (o) {
+      mk('circle', { cx: tx + o[0], cy: ty + o[1], r: 34 }, crown);
+    });
+    mk('circle', { cx: tx, cy: ty, r: 18, fill: '#d8bd84', stroke: 'none' }, crown);
+
+    return svgR;
+  }
 
   // --------------------------------------------------------------- slides ---
   // slide 0 is the wide shot, then one slide per ORDER entry.
@@ -388,6 +568,8 @@
 
   const slides = [{ ids: [] }].concat(walk.map(ids => ({ ids })));
   if (REFERENCE) slides.push({ ids: [], ref: REFERENCE });
+  slides.push({ ids: [], remake: true });
+  document.getElementById('remake').appendChild(buildRemake());
   const caption = document.getElementById('caption');
   document.getElementById('tot').textContent = slides.length;
   let cur = -1;
@@ -402,6 +584,7 @@
     const ref = document.getElementById('ref');
     ref.classList.toggle('show', !!s.ref);
     if (s.ref) ref.querySelector('img').src = s.ref;
+    document.getElementById('remake').classList.toggle('show', !!s.remake);
 
     setPopup(ids);
     show(ids);
