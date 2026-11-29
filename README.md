@@ -25,11 +25,12 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 - Slide 1 - the whole tree, no text.
 - Slides 2-10 - Altered Flesh, Beidat's Gaze, Beidat's Will, Beidat's Hand,
   Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
-  Bringer of Flame, Pyromantic Pact.
-- Slides 11-19 - the in-game tree screenshot on the left with every notable numbered,
+  Bringer of Flame, Pyromantic Pact. Four of them carry a status line from NOTES -
+  unchanged, changed or removed.
+- Slides 11-18 - the in-game tree screenshot on the left with every notable numbered,
   and screenshots on the right. Driven entirely by COMPARE, so adding an entry adds a
-  slide. Currently: 3 Pyromantic Pact, the same again with Archmage stacked under it,
-  5 Demon Magus (+ gem bar), 4 and 8 Summon Infernal Hound, then 1 Infernal Covenant
+  slide. Currently: 3 Pyromantic Pact with Archmage stacked under it,
+  5 Demon Magus (+ gem bar), 4 and 8 Summon Infernal Hound (+ Loyal Pack), then 1 Infernal Covenant
   followed by its three choices - Beidat, Ghorr and K'Tash - with 1 ringed throughout.
 
 Tooltips are always on screen - no hovering. The three Beidat's nodes show two stacked
