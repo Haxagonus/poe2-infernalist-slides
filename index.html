@@ -211,6 +211,12 @@
                        background: url('assets/ui/separator.webp') center no-repeat; }
   .gemtip .KeywordPopups { text-decoration: underline dotted;
                            text-underline-offset: .2em; color: inherit; }
+  /* poe2db unique items use the same markup with a different palette */
+  .gemtip .UniquePopup .itemName, .gemtip .uniquePopup .itemName { color: #af6025; }
+  .gemtip .UniquePopup .FlavourText, .gemtip .uniquePopup .FlavourText {
+    color: #af6025; font-style: italic;
+  }
+
   /* `dense: true` for a tooltip with too many lines to fit at normal size */
   .gemtip.dense .content { line-height: 1.16; padding: .3em .7em .45em; }
   .gemtip.dense .property, .gemtip.dense .explicitMod, .gemtip.dense .implicitMod,
@@ -345,6 +351,12 @@
                        background: url('assets/ui/separator.webp') center no-repeat; }
   .gemtip .KeywordPopups { text-decoration: underline dotted;
                            text-underline-offset: .2em; color: inherit; }
+  /* poe2db unique items use the same markup with a different palette */
+  .gemtip .UniquePopup .itemName, .gemtip .uniquePopup .itemName { color: #af6025; }
+  .gemtip .UniquePopup .FlavourText, .gemtip .uniquePopup .FlavourText {
+    color: #af6025; font-style: italic;
+  }
+
   /* `dense: true` for a tooltip with too many lines to fit at normal size */
   .gemtip.dense .content { line-height: 1.16; padding: .3em .7em .45em; }
   .gemtip.dense .property, .gemtip.dense .explicitMod, .gemtip.dense .implicitMod,
@@ -420,7 +432,37 @@
   // Tell me what goes on a slide and I'll fill it in here.
   // =========================================================================
   const NOTES = {
-    "25239+61267": ["Seems unchanged"],     // Demonic Possession + Mastered Darkness
+    // Beidat's Gaze - the framing for all three
+    "36564": [
+      "At 33% it now only takes <b>two</b> of these to put you in low life. " +
+        "That part is a buff.",
+      "Taking all three is a nerf - you have no health whatsoever, you are at " +
+        "<b>1% life</b>.",
+      "It is very easy to enter low life as an Infernalist with three points. " +
+        "But all three with all your ascendancy points is a big nerf, so it is " +
+        "not a buff per se. It is just different now.",
+    ],
+    // Beidat's Will and Hand - the pair most people will take
+    "46644": [
+      "What I like now: you can take the two most common ones - <b>Spirit</b> " +
+        "and <b>Energy Shield</b>, Beidat's Will and Hand - and you are " +
+        "<b>not</b> in low life.",
+      "No other fancy requirement to work around.",
+    ],
+    "24039": [
+      "The other half of the common pair. Will and Hand together keep you " +
+        "<b>out</b> of low life.",
+    ],
+    // Demonic Possession + Mastered Darkness
+    "25239+61267": [
+      "The node text seems unchanged.",
+      "But it is essentially heavily nerfed, because the old Pyromantic Pact " +
+        "recoup engine is gone.",
+      "That engine let you recoup into really high Infernal Flame, which is " +
+        "where all the spell damage came from.",
+      "Without it you have to find another way to recoup. Reverie is the only " +
+        "one I can think of, and it looks bad.",
+    ],
     "17754": ["This was changed"],          // Loyal Hellhound
     "34419": ["This was removed"],          // Grinning Immolation
     "18158": ["This was removed"],          // Bringer of Flame
@@ -493,9 +535,32 @@
         { label: 'Raging Spirits - poe2db', before: true,
           htmlFile: 'assets/reference/raging-spirits-0.5.html' },
       ] },
+    { circle: [5], right: 'assets/reference/demon-magus-1.0.png',
+      notes: [
+        "<b>How does the Demon Magus scale?</b> With your own spell damage, " +
+          "with minion damage, or both?",
+        "It has the <b>Companion</b> tag, so it definitely scales with companion " +
+          "damage, and there is some of that on the tree.",
+        "<b>Inspiring Ally</b> is an option.",
+        "Do you scale gem levels, or minion levels? It is definitely a minion - " +
+          "it has the <b>Minion</b> tag.",
+      ] },
     { circle: [4, 8], right: ['assets/reference/summon-infernal-hound-1.0.png',
-                              'assets/reference/loyal-pack-1.0.png'] },
-    { circle: [1], right: 'assets/reference/infernal-covenant-1.0.png' },
+                              'assets/reference/loyal-pack-1.0.png'],
+      notes: [
+        "It does <b>a lot of fire damage</b>.",
+        "You can basically have the Hellhound sacrifice itself, and it seems " +
+          "really good.",
+        "It looks like a lot of damage, but I do not think many builds are going " +
+          "to use this. Maybe it will be good - we will see.",
+      ] },
+    { circle: [1], right: 'assets/reference/infernal-covenant-1.0.png',
+      notes: [
+        "Each covenant has a <b>hefty cost</b>, but gives you a pile of bonuses " +
+          "as long as you stay inside the radius.",
+        "Big bonuses, big costs.",
+        "I will go over each of the covenants and say what I think of them.",
+      ] },
     // node 1 stays ringed for the three Covenant choices
     { circle: [1], right: 'assets/reference/covenant-of-beidat-1.0.png' },
     { circle: [1], right: 'assets/reference/covenant-of-ghorr-1.0.png' },
@@ -519,6 +584,11 @@
       ] },
   ];
 
+  // Extra panels shown under a node's own tooltip on its slide.
+  const EXTRAS = {
+    "25239": [{ label: 'Reverie', htmlFile: 'assets/reference/reverie-0.5.html' }],
+  };
+
   // Slide order. A string is one node on a slide; an array puts several on the
   // same slide, zoomed to fit them both.
   const ORDER = [
@@ -539,8 +609,10 @@
   const SNIPPETS = {};          // htmlFile -> markup, loaded once up front
   try {
     tree = await (await fetch('data/nodes.json', { cache: 'no-store' })).json();
-    const files = [...new Set(COMPARE.flatMap(c => [].concat(c.right || [])
-      .map(it => it && it.htmlFile).filter(Boolean)))];
+    const files = [...new Set([
+      ...COMPARE.flatMap(c => [].concat(c.right || [])),
+      ...Object.values(EXTRAS).flat(),
+    ].map(it => it && it.htmlFile).filter(Boolean))];
     await Promise.all(files.map(async f => {
       SNIPPETS[f] = await (await fetch(f, { cache: 'no-store' })).text();
     }));
@@ -668,9 +740,16 @@
     popup.classList.toggle('bigshot', !multi && loneShot(ids[0]));
     popup.innerHTML = ids.map(id => {
       const n = byId[id], v = VERSIONS[id];
-      const inner = v
+      const own = v
         ? Object.keys(v).map((k, i) => tipHTML(n, v[k] || n.mods, k, i > 0)).join('')
         : tipHTML(n, n.mods, null, false);
+      const extra = (EXTRAS[id] || []).map(e =>
+        '<div class="tipwrap">' +
+          (e.label ? '<div class="ver">' + esc(e.label) + '</div>' : '') +
+          '<div class="gemtip' + (e.dense ? ' dense' : '') + '">' +
+            (SNIPPETS[e.htmlFile] || '') + '</div>' +
+        '</div>').join('');
+      const inner = own + extra;
       return multi ? '<div class="col">' + inner + '</div>' : inner;
     }).join('');
     popup.classList.add('show');

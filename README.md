@@ -27,7 +27,7 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
   Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
   Bringer of Flame, Pyromantic Pact. Four of them carry a status line from NOTES -
   unchanged, changed or removed.
-- Slides 11-19 - the in-game tree screenshot on the left with every notable numbered,
+- Slides 11-20 - the in-game tree screenshot on the left with every notable numbered,
   and screenshots on the right. Driven entirely by COMPARE, so adding an entry adds a
   slide. Currently: 3 Pyromantic Pact with Archmage stacked under it,
   5 Demon Magus (+ gem bar), 4 and 8 Summon Infernal Hound (+ Loyal Pack), then 1 Infernal Covenant
@@ -83,7 +83,9 @@ path, or a list, stacked top to bottom. A list entry can also be an object:
 `htmlFile` inlines a gem tooltip scraped from poe2db (0.5 data) and styles it to sit
 next to a game capture; `dense` shrinks it when it has too many lines to fit; `before`
 dims the label. `notes` is a list of bullet points shown under the tree - plain HTML, so
-`<b>` works. An optional `note` labels a slide that has no screenshot yet.
+`<b>` works. On the node slides the same thing comes from `NOTES`, keyed by node id
+(or `id+id` for a paired slide), and `EXTRAS` hangs an extra tooltip panel off a node -
+Reverie sits under Demonic Possession that way. An optional `note` labels a slide that has no screenshot yet.
 
 Everything poe2db serves is 0.5 data (their page banner says 0.5.0), so any 1.0 line
 has to come from you.
