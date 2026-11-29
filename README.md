@@ -69,7 +69,8 @@ A string in ORDER is one node on a slide; an array puts several on the same slid
 zoomed to fit. VERSIONS gives a node two stacked tooltips - the first key renders
 highlighted, the rest dimmed; `null` falls back to the scraped 0.5 text, and
 `{ img: "..." }` shows a real screenshot instead. COMPARE drives slides 11-14:
-`circle` is the list of numbers to ring in red, `right` is the screenshot beside it.
+`circle` is the list of numbers to ring in red, `right` is the screenshot beside it -
+either one path or a list of paths, which stack top to bottom.
 
 Everything poe2db serves is 0.5 data (their page banner says 0.5.0), so any 1.0 line
 has to come from you.
