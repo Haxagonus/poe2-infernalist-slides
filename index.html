@@ -84,28 +84,28 @@
   /* always-on tooltips: parked right of the zoomed node, never follow the mouse */
   .popup {
     position: fixed; z-index: 60; pointer-events: none;
-    left: 50%; margin-left: 140px;
-    top: 50%; transform: translateY(-50%);
-    width: 420px; max-width: 34vw;
+    left: 50%; margin-left: 24px;
+    top: 50%; transform: translateY(-50%); transform-origin: left center;
+    width: 420px;
     display: flex; flex-direction: column; gap: 20px;
     opacity: 0; transition: opacity .35s;
   }
   .popup.show { opacity: 1; }
   /* a paired slide can carry four tooltips, so give each node its own column */
-  .popup.cols {
-    flex-direction: row; align-items: center; gap: 22px;
-    width: auto; max-width: 56vw; margin-left: 56px;
-  }
+  .popup.cols { gap: 14px; width: auto; }
+  .popup.cols .colrow { display: flex; align-items: flex-start; gap: 22px; }
   .popup.cols .col { display: flex; flex-direction: column; gap: 16px; width: 330px; }
+  .popup .xtra { width: 100%; }
   .popup.cols .hdr { height: 46px; font-size: 19px; }
   .popup.cols .mod { font-size: 13px; }
   .popup.cols .ver { font-size: 18px; margin-bottom: 3px; }
   .popup.cols .icon { width: 74px; height: 74px; }
   .popup.cols .icon.notable img { left: 12px; top: 12px; width: 50px; height: 50px; }
   .popup .ver {
-    font-family: FontinSmallCaps, Verdana, sans-serif;
+    display: inline-block; font-family: FontinSmallCaps, Verdana, sans-serif;
     font-size: 21px; letter-spacing: .06em; color: var(--ember);
-    margin-bottom: 5px; text-shadow: 0 2px 10px #000, 0 0 20px #000;
+    margin-bottom: 5px; text-shadow: 0 2px 10px #000;
+    background: rgba(0,0,0,.8); border-radius: 5px; padding: 0 11px;
   }
   .popup .tipwrap.old .ver { color: var(--muted); }
   .popup .tipwrap.old .tip { opacity: .72; }
@@ -158,7 +158,9 @@
   .cmpside.left { flex: 0 0 50%; justify-content: flex-start; }
   /* `wide: true` drops the tree so two screenshots can be read side by side */
   #cmp.wide .cmpside.left { display: none; }
-  #cmp.wide .cmpstack { max-height: 64vh; }
+  #cmp.wide { align-items: flex-start; padding-top: 3.5vh; }
+  #cmp.wide .cmpside.right { height: auto; align-items: flex-start; }
+  #cmp.wide .cmpstack { max-height: 70vh; }
   .cmpnotesbar {
     position: absolute; left: 0; right: 0; bottom: 0; display: none;
     padding: 1.6vh 2.5vw 1.8vh;
@@ -168,7 +170,7 @@
   /* in row layout cap by height too, or a wide capture overflows the screen */
   .cmpstack.row .cmpitem { min-height: 0; }
   .cmpstack.row .cmpitem img {
-    width: auto; height: auto; max-width: 100%; max-height: 60vh;
+    height: auto; max-height: 66vh;
     object-fit: contain; align-self: flex-start;
   }
   .cmpnotesbar ul { margin: 0; padding-left: 1.1em; columns: 2; column-gap: 3vw; }
@@ -191,6 +193,7 @@
                  text-shadow: 0 2px 8px #000; }
   .cmpnotes li::marker { color: var(--ember); }
   .cmpnotes li b { color: var(--ink); font-weight: 650; }
+  #caption .slot p b { color: var(--ink); font-weight: 650; }
   .cmpside.right { flex: 1 1 0; justify-content: center; }
   .shotbox { position: relative; display: inline-block; line-height: 0; }
   .shotbox img { max-width: 100%; max-height: 92vh; display: block; }
@@ -224,7 +227,7 @@
   .tipwrap > .cmpslot { padding: 4vh 1vw; }
   .cmpitem {
     display: flex; flex-direction: column; min-height: 0;
-    width: 100%; max-width: 620px;
+    width: 100%;
   }
   .cmpitem img { width: 100%; height: auto; }
   .cmpitem > .lbl {
@@ -437,14 +440,14 @@
     { circle: [3], right: ['assets/reference/pyromantic-pact-1.0.png',
                            'assets/reference/archmage.png'] },
     { circle: [5], right: ['assets/reference/demon-magus-1.0.png',
-                           'assets/reference/demon-magus-gems-1.0.png'],
+                           'assets/reference/demon-magus-gems-1.0.png'] },
+    { circle: [5], right: 'assets/reference/raging-spirits-1.0.png',
       notes: [
         'Confirmed in an interview - Jonathan said the Demon Magus ' +
           '<b>should be able to summon Raging Spirits</b>.',
         'Not clear yet how that works in practice, but it opens up a lot of ' +
           'possibilities.',
       ] },
-    { circle: [5], right: 'assets/reference/raging-spirits-1.0.png' },
     { circle: [5], right: 'assets/reference/demon-magus-1.0.png',
       notes: [
         "<b>How does the Demon Magus scale?</b> With your own spell damage, " +
@@ -656,12 +659,13 @@
     const multi = ids.length > 1;
     popup.classList.toggle('cols', multi);
     popup.classList.toggle('bigshot', !multi && loneShot(ids[0]));
-    popup.innerHTML = ids.map(id => {
+    const ownHTML = id => {
       const n = byId[id], v = VERSIONS[id];
-      const own = v
+      return v
         ? Object.keys(v).map((k, i) => tipHTML(n, v[k] || n.mods, k, i > 0)).join('')
         : tipHTML(n, n.mods, null, false);
-      const extra = (EXTRAS[id] || []).map(e => {
+    };
+    const extraHTML = id => (EXTRAS[id] || []).map(e => {
         const inner = e.img
           ? '<img class="shot" src="' + esc(e.img) + '" alt="">'
           : e.htmlFile
@@ -672,16 +676,35 @@
           (e.label ? '<div class="ver">' + esc(e.label) + '</div>' : '') +
           inner + '</div>';
       }).join('');
-      const inner = own + extra;
-      return multi ? '<div class="col">' + inner + '</div>' : inner;
-    }).join('');
-    popup.classList.add('show');
 
-    // last resort: if a node ever grows enough tooltips to overflow, shrink to fit
-    popup.style.transform = 'translateY(-50%)';
-    const k = Math.min(1, (innerHeight * 0.94) / popup.offsetHeight);
-    if (k < 1) popup.style.transform = 'translateY(-50%) scale(' + k.toFixed(3) + ')';
+    if (multi) {
+      // columns for the nodes, then any extra panel full width beneath them
+      const extras = ids.map(extraHTML).join('');
+      popup.innerHTML =
+        '<div class="colrow">' +
+          ids.map(id => '<div class="col">' + ownHTML(id) + '</div>').join('') +
+        '</div>' +
+        (extras ? '<div class="xtra">' + extras + '</div>' : '');
+    } else {
+      popup.innerHTML = ownHTML(ids[0]) + extraHTML(ids[0]);
+    }
+    popup.classList.add('show');
+    fitPopup();
   }
+
+  // Scale the whole panel to fill the space right of the node, so a rebuilt
+  // tooltip reads at the same size as a pasted screenshot. Measured unscaled -
+  // offsetWidth/Height are layout values, so the transform does not feed back.
+  function fitPopup() {
+    popup.style.transform = 'translateY(-50%)';
+    if (popup.classList.contains('bigshot')) return;   // already sized by the image
+    const w = popup.offsetWidth, h = popup.offsetHeight;
+    if (!w || !h) return;
+    const room = innerWidth / 2 - 24 - 20;              // popup left edge to gutter
+    const k = Math.min(room / w, (innerHeight * 0.88) / h, 2.2);
+    popup.style.transform = 'translateY(-50%) scale(' + k.toFixed(3) + ')';
+  }
+  addEventListener('resize', () => { if (popup.classList.contains('show')) fitPopup(); });
 
   // -------------------------------------------------------------- camera ---
   const cx0 = vb[0] + vb[2] / 2, cy0 = vb[1] + vb[3] / 2;
@@ -767,6 +790,18 @@
     });
   })();
 
+  const MAX_UPSCALE = 1.7;
+  function sizeShots(root) {
+    root.querySelectorAll('img').forEach(img => {
+      const fit = () => {
+        if (!img.naturalWidth) return;
+        img.style.maxWidth = Math.round(img.naturalWidth * MAX_UPSCALE) + 'px';
+        img.style.width = '100%';
+      };
+      img.complete ? fit() : img.addEventListener('load', fit, { once: true });
+    });
+  }
+
   function showCompare(c, index) {
     const lines = c.notes || [];
     const ul = lines.length
@@ -802,6 +837,7 @@
         (c.note ? '<b>' + esc(c.note) + '</b><br>' : '') +
         'Screenshot ' + (index + 1) + ' of ' + COMPARE.length +
         ' goes here.<br>Send it over and I will drop it in.</div>';
+    sizeShots(right);
   }
 
   const caption = document.getElementById('caption');
@@ -831,7 +867,7 @@
       caption.innerHTML =
         '<h2>' + esc(ids.map(id => byId[id].name).join(' & ')) + '</h2>' +
         (lines.length ? '<div class="slot">' +
-          lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>' : '');
+          lines.map(l => '<p>' + l + '</p>').join('') + '</div>' : '');
       caption.classList.add('show');
     }
 
