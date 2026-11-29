@@ -320,28 +320,29 @@
   // The in-game tree shot that sits on the left of every compare slide.
   const TREE_SHOT = 'assets/reference/ingame-ascendancy.png';
 
-  // Where each notable sits in that screenshot, solved by template-matching the
-  // real icons against it (within ~1px). n is the number drawn on the slide.
-  // Seething Body has no entry: it is gone in 1.0, so the shot has no medallion.
+  // Where each notable sits in the 1.0 screenshot. These are read off the
+  // screenshot itself, not derived from poe2db: 1.0 moved several notables and
+  // added one, so the old 0.5 layout no longer lines up. Numbered top to bottom.
   const NUMBERS = [
-    { n: 1, x: 705.8, y: 139.1, r: 22.8, lx: 723.0, ly: 109.5 },   // Grinning Immolation
-    { n: 2, x: 376.1, y: 196.1, r: 22.8, lx: 359.2, ly: 166.4 },   // Demonic Possession
-    { n: 3, x: 694.9, y: 210.0, r: 22.8, lx: 714.7, ly: 182.1 },   // Loyal Hellhound
-    { n: 4, x: 584.6, y: 229.7, r: 22.8, lx: 593.7, ly: 196.7 },   // Pyromantic Pact
-    { n: 5, x: 431.1, y: 244.2, r: 22.8, lx: 417.4, ly: 212.9 },   // Bringer of Flame
-    { n: 6, x: 267.2, y: 304.7, r: 22.8, lx: 237.6, ly: 287.5 },   // Altered Flesh
-    { n: 7, x: 324.2, y: 337.5, r: 22.8, lx: 294.6, ly: 320.3 },   // Mastered Darkness
-    { n: 8, x: 349.6, y: 500.3, r: 22.8, lx: 316.6, ly: 509.3 },   // Beidat's Hand
-    { n: 9, x: 183.8, y: 577.5, r: 22.8, lx: 151.7, ly: 589.3 },   // Beidat's Gaze
-    { n: 10, x: 267.2, y: 601.8, r: 22.8, lx: 237.6, ly: 619.0 },   // Beidat's Will
+    { n: 1, x: 705.0, y: 137.0, r: 22.8, lx: 722.1, ly: 107.4 },
+    { n: 2, x: 375.0, y: 196.0, r: 22.8, lx: 358.0, ly: 166.3 },
+    { n: 3, x: 672.0, y: 196.0, r: 22.8, lx: 689.2, ly: 166.4 },   // Pyromantic Pact in 1.0
+    { n: 4, x: 439.0, y: 232.0, r: 22.8, lx: 426.9, ly: 200.0 },
+    { n: 5, x: 602.0, y: 235.0, r: 22.8, lx: 613.7, ly: 202.9 },   // Demon Magus in 1.0
+    { n: 6, x: 267.0, y: 304.0, r: 22.8, lx: 237.5, ly: 286.8 },
+    { n: 7, x: 323.0, y: 337.0, r: 22.8, lx: 293.4, ly: 319.8 },
+    { n: 8, x: 390.0, y: 375.0, r: 22.8, lx: 360.5, ly: 357.6 },   // new in 1.0, not in poe2db 0.5 data
+    { n: 9, x: 349.0, y: 499.0, r: 22.8, lx: 315.9, ly: 507.7 },
+    { n: 10, x: 182.0, y: 576.0, r: 22.8, lx: 149.8, ly: 587.6 },
+    { n: 11, x: 267.0, y: 600.0, r: 22.8, lx: 237.3, ly: 617.0 },
   ];
 
   // The compare slides. `circle` lists the numbers to ring in red on the tree;
   // `right` is the screenshot shown beside it. Tell me the numbers and send the
   // screenshots and I fill these in.
   const COMPARE = [
-    { circle: [], right: null },
-    { circle: [], right: null },
+    { circle: [3], right: 'assets/reference/pyromantic-pact-1.0.png' },
+    { circle: [5], right: 'assets/reference/demon-magus-1.0.png' },
     { circle: [], right: null },
     { circle: [], right: null },
   ];

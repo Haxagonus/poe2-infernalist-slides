@@ -35,19 +35,26 @@ screenshot gets it full size instead (Pyromantic Pact).
 
 ## Node numbers on the screenshot
 
-Positions were solved by template-matching the real node icons against the screenshot,
-so they sit within about a pixel. Numbered top to bottom:
+Positions are read off the 1.0 screenshot itself, **not** derived from poe2db. 1.0 moved
+several notables and added one, so poe2db's 0.5 layout no longer lines up - the old
+derived positions put two markers on empty art. Eleven medallions, numbered top to bottom.
 
-| # | Node | # | Node |
-| --- | --- | --- | --- |
-| 1 | Grinning Immolation | 6 | Altered Flesh |
-| 2 | Demonic Possession | 7 | Mastered Darkness |
-| 3 | Loyal Hellhound | 8 | Beidat's Hand |
-| 4 | Pyromantic Pact | 9 | Beidat's Gaze |
-| 5 | Bringer of Flame | 10 | Beidat's Will |
+| # | 1.0 identity |
+| --- | --- |
+| 1 | |
+| 2 | |
+| 3 | Pyromantic Pact |
+| 4 | |
+| 5 | Demon Magus |
+| 6 | |
+| 7 | |
+| 8 | new in 1.0 - no counterpart in poe2db's 0.5 data |
+| 9 | |
+| 10 | |
+| 11 | |
 
-Seething Body has no number - it is gone in 1.0, and the screenshot has no medallion
-where it used to sit.
+Blank rows are nodes whose 1.0 identity has not been confirmed. Seething Body is not in
+the list: it is gone in 1.0 and the screenshot has no medallion where it used to sit.
 
 ## Adding content
 
