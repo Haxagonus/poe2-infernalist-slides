@@ -96,6 +96,10 @@
     text-align: center; font-family: FontinRegular, Verdana, sans-serif;
     box-shadow: 0 10px 40px rgba(0,0,0,.8);
   }
+  .popup .shot {
+    width: 100%; display: block; border: 1px solid #2b2b2b;
+    box-shadow: 0 10px 40px rgba(0,0,0,.8);
+  }
   .popup .hdr {
     height: 54px; display: flex; align-items: center; justify-content: center;
     color: var(--title); font-family: FontinSmallCaps, Verdana, sans-serif;
@@ -124,7 +128,25 @@
     place-items: center; background: var(--page); padding: 3vh 3vw;
   }
   #ref.show { display: grid; }
-  #ref img { max-width: 94vw; max-height: 94vh; object-fit: contain; }
+  .refbox { position: relative; display: inline-block; line-height: 0; }
+  .refbox img { max-width: 94vw; max-height: 94vh; display: block; }
+  svg.hot { position: absolute; inset: 0; width: 100%; height: 100%; }
+  svg.hot circle {
+    fill: transparent; stroke: transparent; stroke-width: 3;
+    cursor: pointer; transition: stroke .15s;
+  }
+  svg.hot circle:hover { stroke: #ffc46b; }
+  /* ?hot=1 reveals where the hotspots sit */
+  body.showhot svg.hot circle { stroke: rgba(255,196,107,.9); }
+
+  /* cursor-following tooltip used on the screenshot slide */
+  #hotTip {
+    left: 0; top: 0; margin-left: 0; transform: none;
+    width: 360px; max-width: 32vw;
+  }
+  #hotTip .ph { color: var(--ember); font-size: 13px; letter-spacing: .08em;
+                text-transform: uppercase; }
+  #hotTip .shot { width: 100%; display: block; }
 
   /* in-game look, rebuilt from the real art + icons */
   #remake {
@@ -170,7 +192,8 @@
 <div id="stage"></div>
 <div id="caption"></div>
 <div class="popup" id="popup"></div>
-<div id="ref"><img src="" alt=""></div>
+<div id="ref"><div class="refbox"><img src="" alt=""><svg class="hot" viewBox="0 0 1020 898" preserveAspectRatio="none"></svg></div></div>
+<div class="popup" id="hotTip"></div>
 <div id="remake"></div>
 <canvas id="laser"></canvas>
 
@@ -220,16 +243,37 @@
               "+1 to Maximum Spirit per 25 Maximum Life"],
     },
     "13174": {                                   // Pyromantic Pact - reworked
-      "1.0": ["Non-Channelling Spells Gain 4% of Damage as extra Fire damage " +
-              "for each 100 current Mana you have",
-              "Non-Channelling Spells cost an additional 6.8% of your maximum Mana",
-              "Effects are Doubled while you have High Mana"],
+      "1.0": { img: "assets/reference/pyromantic-pact-1.0.png" },
       "0.5": null,                               // null = whatever poe2db has
     },
     "10694": {                                   // Seething Body - gone in 1.0
       "1.0": ["Removed in 1.0"],
       "0.5": null,
     },
+  };
+
+  // Hotspots over the in-game screenshot. Geometry was solved by matching the
+  // real node icons against the shot (max error ~1px), so these line up exactly.
+  // Seething Body is absent - it is gone in 1.0, and sure enough the shot has
+  // no medallion where it used to sit.
+  const HOTSPOTS = [
+    { id: "18158", x: 431.1, y: 244.2, r: 22.8 },   // Bringer of Flame
+    { id: "36564", x: 183.8, y: 577.5, r: 22.8 },   // Beidat's Gaze
+    { id: "17754", x: 694.9, y: 210.0, r: 22.8 },   // Loyal Hellhound
+    { id: "24039", x: 349.6, y: 500.3, r: 22.8 },   // Beidat's Hand
+    { id: "46644", x: 267.2, y: 601.8, r: 22.8 },   // Beidat's Will
+    { id: "18348", x: 267.2, y: 304.7, r: 22.8 },   // Altered Flesh
+    { id: "25239", x: 376.1, y: 196.1, r: 22.8 },   // Demonic Possession
+    { id: "61267", x: 324.2, y: 337.5, r: 22.8 },   // Mastered Darkness
+    { id: "13174", x: 584.6, y: 229.7, r: 22.8 },   // Pyromantic Pact
+    { id: "34419", x: 705.8, y: 139.1, r: 22.8 },   // Grinning Immolation
+  ];
+
+  // What each hotspot shows on hover. Placeholder text for now - give me a
+  // screenshot per node and it becomes { img: "assets/reference/<file>.png" }.
+  const HOT_CONTENT = {
+    // "18348": { img: "assets/reference/altered-flesh.png" },
+    // "18348": { text: ["any lines you want here"] },
   };
 
   // In-game screenshot you sent, parked on the last slide for now. Say where it
@@ -346,6 +390,11 @@
 
   function tipHTML(n, mods, ver, old) {
     const kind = n.kind === 'notable' ? 'notable' : 'basic';
+    if (mods && mods.img) {                 // a real screenshot, shown as-is
+      return '<div class="tipwrap' + (old ? ' old' : '') + '">' +
+        (ver ? '<div class="ver">' + esc(ver) + '</div>' : '') +
+        '<img class="shot" src="' + esc(mods.img) + '" alt=""></div>';
+    }
     const lines = (mods && mods.length ? mods : ['—'])
       .map(m => '<div class="mod">' + esc(m) + '</div>').join('');
     return '<div class="tipwrap' + (old ? ' old' : '') + '">' +
@@ -569,6 +618,76 @@
   const slides = [{ ids: [] }].concat(walk.map(ids => ({ ids })));
   if (REFERENCE) slides.push({ ids: [], ref: REFERENCE });
   slides.push({ ids: [], remake: true });
+
+  // ---- screenshot hotspots ----
+  (function () {
+    const hotSvg = document.querySelector('svg.hot');
+    const hotTip = document.getElementById('hotTip');
+    HOTSPOTS.forEach(sp => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', sp.x); c.setAttribute('cy', sp.y);
+      c.setAttribute('r', sp.r);
+      c.dataset.id = sp.id;
+      hotSvg.appendChild(c);
+    });
+
+    function place(ev) {
+      const pad = 18, w = hotTip.offsetWidth, h = hotTip.offsetHeight;
+      let x = ev.clientX + pad, y = ev.clientY + pad;
+      if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+      if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - h - 8);
+      hotTip.style.left = x + 'px';
+      hotTip.style.top = y + 'px';
+    }
+
+    function render(id) {
+      const n = byId[id];
+      const content = HOT_CONTENT[id];
+      let body;
+      if (content && content.img) {
+        body = '<img class="shot" src="' + esc(content.img) + '" alt="">';
+      } else {
+        const lines = (content && content.text) ||
+          ['Placeholder - tell me what to show here.',
+           'A screenshot, the 1.0 tooltip, notes, anything.'];
+        body = '<div class="tip"><div class="hdr">' + esc(n.name) + '</div>' +
+               '<div class="body"><div class="ph">hover works</div>' +
+               '<div class="sep"></div>' +
+               lines.map(l => '<div class="mod">' + esc(l) + '</div>').join('') +
+               '</div></div>';
+      }
+      hotTip.innerHTML = body;
+      hotTip.classList.add('show');
+    }
+
+    hotSvg.addEventListener('mouseover', ev => {
+      const c = ev.target.closest('circle');
+      if (!c) return;
+      render(c.dataset.id);
+      place(ev);
+    });
+
+    // ?hover=<node id> opens one hotspot on load, handy for checking content
+    const peek = new URLSearchParams(location.search).get('hover');
+    if (peek && byId[peek]) {
+      const sp = HOTSPOTS.find(h => h.id === peek);
+      // the page has already loaded by the time this async block runs, so just
+      // wait for the screenshot to lay out rather than listening for 'load'
+      setTimeout(() => {
+        render(peek);
+        const box = document.querySelector('svg.hot').getBoundingClientRect();
+        place({ clientX: box.left + (sp.x / 1020) * box.width,
+                clientY: box.top + (sp.y / 898) * box.height });
+      }, 150);
+    }
+    hotSvg.addEventListener('mousemove', ev => {
+      if (hotTip.classList.contains('show')) place(ev);
+    });
+    hotSvg.addEventListener('mouseout', ev => {
+      if (!ev.relatedTarget || !ev.relatedTarget.closest ||
+          !ev.relatedTarget.closest('svg.hot circle')) hotTip.classList.remove('show');
+    });
+  })();
   document.getElementById('remake').appendChild(buildRemake());
   const caption = document.getElementById('caption');
   document.getElementById('tot').textContent = slides.length;
@@ -585,6 +704,7 @@
     ref.classList.toggle('show', !!s.ref);
     if (s.ref) ref.querySelector('img').src = s.ref;
     document.getElementById('remake').classList.toggle('show', !!s.remake);
+    document.getElementById('hotTip').classList.remove('show');
 
     setPopup(ids);
     show(ids);
@@ -607,6 +727,9 @@
     document.getElementById('prev').disabled = cur === 0;
     document.getElementById('next').disabled = cur === slides.length - 1;
   }
+
+  if (new URLSearchParams(location.search).has('hot'))
+    document.body.classList.add('showhot');
 
   const h = parseInt(location.hash.slice(1), 10);
   go(h >= 1 && h <= slides.length ? h - 1 : 0);
