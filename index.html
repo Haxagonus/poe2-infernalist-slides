@@ -100,6 +100,13 @@
     width: 100%; display: block; border: 1px solid #2b2b2b;
     box-shadow: 0 10px 40px rgba(0,0,0,.8);
   }
+  /* when a slide's only tooltip is a screenshot, make it big enough to read */
+  .popup.bigshot { width: auto; max-width: 58vw; margin-left: 24px; }
+  .popup.bigshot .shot { width: auto; max-width: 100%; max-height: 82vh; }
+  .popup.bigshot .ver {
+    font-size: 25px; align-self: flex-start;
+    background: rgba(0,0,0,.8); border-radius: 5px; padding: 1px 12px;
+  }
   .popup .hdr {
     height: 54px; display: flex; align-items: center; justify-content: center;
     color: var(--title); font-family: FontinSmallCaps, Verdana, sans-serif;
@@ -123,43 +130,101 @@
   .popup .icon.basic   img { left: 10px; top: 10px; width: 40px; height: 40px; }
 
   /* parked reference shot - lives on the last slide until you say where it goes */
-  #ref {
+  /* tree screenshot on the left, the slide's own screenshot on the right */
+  #cmp {
     position: fixed; inset: 0; z-index: 50; display: none;
-    place-items: center; background: var(--page); padding: 3vh 3vw;
+    align-items: center; gap: 1.5vw; padding: 2vh 1.5vw; background: var(--page);
   }
-  #ref.show { display: grid; }
-  .refbox { position: relative; display: inline-block; line-height: 0; }
-  .refbox img { max-width: 94vw; max-height: 94vh; display: block; }
-  svg.hot { position: absolute; inset: 0; width: 100%; height: 100%; }
-  svg.hot circle {
-    fill: transparent; stroke: transparent; stroke-width: 3;
-    cursor: pointer; transition: stroke .15s;
+  #cmp.show { display: flex; }
+  .cmpside { min-width: 0; height: 100%; display: flex; align-items: center; }
+  .cmpside.left { flex: 0 0 50%; justify-content: flex-start; }
+  .cmpside.right { flex: 1 1 0; justify-content: center; }
+  .shotbox { position: relative; display: inline-block; line-height: 0; }
+  .shotbox img { max-width: 100%; max-height: 92vh; display: block; }
+  #cmpNums { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .numdot { fill: #0d0d0b; stroke: #c6a463; stroke-width: 3; }
+  .numtxt {
+    fill: #f6e3bd; font-family: FontinSmallCaps, Verdana, sans-serif;
+    font-size: 25px; font-weight: 600; text-anchor: middle; dominant-baseline: central;
   }
-  svg.hot circle:hover { stroke: #ffc46b; }
-  /* ?hot=1 reveals where the hotspots sit */
-  body.showhot svg.hot circle { stroke: rgba(255,196,107,.9); }
+  .redring {
+    fill: none; stroke: #ff2d20; stroke-width: 5;
+    filter: drop-shadow(0 0 7px rgba(255,45,32,.95));
+  }
+  .cmpside.right img { max-width: 100%; max-height: 92vh; display: block; }
+  .cmpph {
+    border: 2px dashed #39393a; border-radius: 12px; color: var(--muted);
+    padding: 5vh 3vw; text-align: center; line-height: 1.7;
+    font-size: clamp(13px, 1.9vh, 17px);
+  }
+  .cmpph b { color: var(--ember); font-weight: 600; }
+  .popup .tip {
+    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
+    text-align: center; font-family: FontinRegular, Verdana, sans-serif;
+    box-shadow: 0 10px 40px rgba(0,0,0,.8);
+  }
+  .popup .shot {
+    width: 100%; display: block; border: 1px solid #2b2b2b;
+    box-shadow: 0 10px 40px rgba(0,0,0,.8);
+  }
+  /* when a slide's only tooltip is a screenshot, make it big enough to read */
+  .popup.bigshot { width: auto; max-width: 58vw; margin-left: 24px; }
+  .popup.bigshot .shot { width: auto; max-width: 100%; max-height: 82vh; }
+  .popup.bigshot .ver {
+    font-size: 25px; align-self: flex-start;
+    background: rgba(0,0,0,.8); border-radius: 5px; padding: 1px 12px;
+  }
+  .popup .hdr {
+    height: 54px; display: flex; align-items: center; justify-content: center;
+    color: var(--title); font-family: FontinSmallCaps, Verdana, sans-serif;
+    font-size: 23px; line-height: 1;
+    background:
+      url('assets/ui/header-left.webp')   top left  no-repeat,
+      url('assets/ui/header-right.webp')  top right no-repeat,
+      url('assets/ui/header-middle.webp') top center repeat-x;
+    background-size: contain;
+  }
+  .popup .body { padding: .5em 1.1em .8em; line-height: 1.35; }
+  .popup .mod { color: var(--mod); font-size: 15px; margin: .18em 0; }
+  .popup .sep { height: 8px; margin: 6px 0; background: url('assets/ui/separator.webp') center no-repeat; }
+  .popup .icon { position: relative; width: 100px; height: 100px; margin: 2px auto 6px; }
+  .popup .icon.basic { width: 60px; height: 60px; }
+  .popup .icon .frame { position: absolute; inset: 0; background-size: 100% 100%; }
+  .popup .icon.notable .frame { background-image: url('assets/ui/frame-large.webp'); }
+  .popup .icon.basic   .frame { background-image: url('assets/ui/frame-small.webp'); }
+  .popup .icon img { position: absolute; border-radius: 50%; }
+  .popup .icon.notable img { left: 16px; top: 16px; width: 68px; height: 68px; }
+  .popup .icon.basic   img { left: 10px; top: 10px; width: 40px; height: 40px; }
 
-  /* cursor-following tooltip used on the screenshot slide */
-  #hotTip {
-    left: 0; top: 0; margin-left: 0; transform: none;
-    width: 360px; max-width: 32vw;
-  }
-  #hotTip .ph { color: var(--ember); font-size: 13px; letter-spacing: .08em;
-                text-transform: uppercase; }
-  #hotTip .shot { width: 100%; display: block; }
-
-  /* in-game look, rebuilt from the real art + icons */
-  #remake {
+  /* parked reference shot - lives on the last slide until you say where it goes */
+  /* tree screenshot on the left, the slide's own screenshot on the right */
+  #cmp {
     position: fixed; inset: 0; z-index: 50; display: none;
-    place-items: center; background: #05070b;
+    align-items: center; gap: 1.5vw; padding: 2vh 1.5vw; background: var(--page);
   }
-  #remake.show { display: grid; }
-  #remake svg { width: 100%; height: 100%; display: block; }
-  #remake .ascIcon { filter: grayscale(.62) brightness(.52) contrast(1.12); }
-  #remake .flavour {
-    font-family: FontinRegular, Georgia, serif; font-style: italic;
-    fill: #c9a86f; opacity: .85;
+  #cmp.show { display: flex; }
+  .cmpside { min-width: 0; height: 100%; display: flex; align-items: center; }
+  .cmpside.left { flex: 0 0 50%; justify-content: flex-start; }
+  .cmpside.right { flex: 1 1 0; justify-content: center; }
+  .shotbox { position: relative; display: inline-block; line-height: 0; }
+  .shotbox img { max-width: 100%; max-height: 92vh; display: block; }
+  #cmpNums { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .numdot { fill: #0d0d0b; stroke: #c6a463; stroke-width: 3; }
+  .numtxt {
+    fill: #f6e3bd; font-family: FontinSmallCaps, Verdana, sans-serif;
+    font-size: 25px; font-weight: 600; text-anchor: middle; dominant-baseline: central;
   }
+  .redring {
+    fill: none; stroke: #ff2d20; stroke-width: 5;
+    filter: drop-shadow(0 0 7px rgba(255,45,32,.95));
+  }
+  .cmpside.right img { max-width: 100%; max-height: 92vh; display: block; }
+  .cmpph {
+    border: 2px dashed #39393a; border-radius: 12px; color: var(--muted);
+    padding: 5vh 3vw; text-align: center; line-height: 1.7;
+    font-size: clamp(13px, 1.9vh, 17px);
+  }
+  .cmpph b { color: var(--ember); font-weight: 600; }
 
   .nav {
     position: fixed; bottom: 2.2vh; right: 2.5vw; z-index: 40;
@@ -192,9 +257,14 @@
 <div id="stage"></div>
 <div id="caption"></div>
 <div class="popup" id="popup"></div>
-<div id="ref"><div class="refbox"><img src="" alt=""><svg class="hot" viewBox="0 0 1020 898" preserveAspectRatio="none"></svg></div></div>
-<div class="popup" id="hotTip"></div>
-<div id="remake"></div>
+<div id="cmp">
+  <div class="cmpside left">
+    <div class="shotbox"><img id="cmpTree" src="" alt="">
+      <svg id="cmpNums" viewBox="0 0 1020 898" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+  <div class="cmpside right" id="cmpRight"></div>
+</div>
 <canvas id="laser"></canvas>
 
 <div class="hint">← → · <b>G</b> green screen · <b>L</b> laser</div>
@@ -244,41 +314,37 @@
     },
     "13174": {                                   // Pyromantic Pact - reworked
       "1.0": { img: "assets/reference/pyromantic-pact-1.0.png" },
-      "0.5": null,                               // null = whatever poe2db has
-    },
-    "10694": {                                   // Seething Body - gone in 1.0
-      "1.0": ["Removed in 1.0"],
-      "0.5": null,
     },
   };
 
-  // Hotspots over the in-game screenshot. Geometry was solved by matching the
-  // real node icons against the shot (max error ~1px), so these line up exactly.
-  // Seething Body is absent - it is gone in 1.0, and sure enough the shot has
-  // no medallion where it used to sit.
-  const HOTSPOTS = [
-    { id: "18158", x: 431.1, y: 244.2, r: 22.8 },   // Bringer of Flame
-    { id: "36564", x: 183.8, y: 577.5, r: 22.8 },   // Beidat's Gaze
-    { id: "17754", x: 694.9, y: 210.0, r: 22.8 },   // Loyal Hellhound
-    { id: "24039", x: 349.6, y: 500.3, r: 22.8 },   // Beidat's Hand
-    { id: "46644", x: 267.2, y: 601.8, r: 22.8 },   // Beidat's Will
-    { id: "18348", x: 267.2, y: 304.7, r: 22.8 },   // Altered Flesh
-    { id: "25239", x: 376.1, y: 196.1, r: 22.8 },   // Demonic Possession
-    { id: "61267", x: 324.2, y: 337.5, r: 22.8 },   // Mastered Darkness
-    { id: "13174", x: 584.6, y: 229.7, r: 22.8 },   // Pyromantic Pact
-    { id: "34419", x: 705.8, y: 139.1, r: 22.8 },   // Grinning Immolation
+  // The in-game tree shot that sits on the left of every compare slide.
+  const TREE_SHOT = 'assets/reference/ingame-ascendancy.png';
+
+  // Where each notable sits in that screenshot, solved by template-matching the
+  // real icons against it (within ~1px). n is the number drawn on the slide.
+  // Seething Body has no entry: it is gone in 1.0, so the shot has no medallion.
+  const NUMBERS = [
+    { n: 1, x: 705.8, y: 139.1, r: 22.8, lx: 723.0, ly: 109.5 },   // Grinning Immolation
+    { n: 2, x: 376.1, y: 196.1, r: 22.8, lx: 359.2, ly: 166.4 },   // Demonic Possession
+    { n: 3, x: 694.9, y: 210.0, r: 22.8, lx: 714.7, ly: 182.1 },   // Loyal Hellhound
+    { n: 4, x: 584.6, y: 229.7, r: 22.8, lx: 593.7, ly: 196.7 },   // Pyromantic Pact
+    { n: 5, x: 431.1, y: 244.2, r: 22.8, lx: 417.4, ly: 212.9 },   // Bringer of Flame
+    { n: 6, x: 267.2, y: 304.7, r: 22.8, lx: 237.6, ly: 287.5 },   // Altered Flesh
+    { n: 7, x: 324.2, y: 337.5, r: 22.8, lx: 294.6, ly: 320.3 },   // Mastered Darkness
+    { n: 8, x: 349.6, y: 500.3, r: 22.8, lx: 316.6, ly: 509.3 },   // Beidat's Hand
+    { n: 9, x: 183.8, y: 577.5, r: 22.8, lx: 151.7, ly: 589.3 },   // Beidat's Gaze
+    { n: 10, x: 267.2, y: 601.8, r: 22.8, lx: 237.6, ly: 619.0 },   // Beidat's Will
   ];
 
-  // What each hotspot shows on hover. Placeholder text for now - give me a
-  // screenshot per node and it becomes { img: "assets/reference/<file>.png" }.
-  const HOT_CONTENT = {
-    // "18348": { img: "assets/reference/altered-flesh.png" },
-    // "18348": { text: ["any lines you want here"] },
-  };
-
-  // In-game screenshot you sent, parked on the last slide for now. Say where it
-  // should live and I'll move it (own slide, or overlaid on one of the nodes).
-  const REFERENCE = 'assets/reference/ingame-ascendancy.png';
+  // The compare slides. `circle` lists the numbers to ring in red on the tree;
+  // `right` is the screenshot shown beside it. Tell me the numbers and send the
+  // screenshots and I fill these in.
+  const COMPARE = [
+    { circle: [], right: null },
+    { circle: [], right: null },
+    { circle: [], right: null },
+    { circle: [], right: null },
+  ];
 
   // Slide order. A string is one node on a slide; an array puts several on the
   // same slide, zoomed to fit them both.
@@ -291,7 +357,7 @@
     "17754",                 // Loyal Hellhound
     "34419",                 // Grinning Immolation
     "18158",                 // Bringer of Flame
-    ["13174", "10694"],      // Pyromantic Pact + Seething Body
+    "13174",                 // Pyromantic Pact
   ];
 
   // =========================================================================
@@ -409,10 +475,18 @@
       '</div></div>';
   }
 
+  // true when a node's only tooltip is a screenshot rather than rebuilt text
+  function loneShot(id) {
+    const v = VERSIONS[id];
+    const k = v && Object.keys(v);
+    return !!(k && k.length === 1 && v[k[0]] && v[k[0]].img);
+  }
+
   function setPopup(ids) {
     if (!ids || !ids.length) { popup.classList.remove('show'); return; }
     const multi = ids.length > 1;
     popup.classList.toggle('cols', multi);
+    popup.classList.toggle('bigshot', !multi && loneShot(ids[0]));
     popup.innerHTML = ids.map(id => {
       const n = byId[id], v = VERSIONS[id];
       const inner = v
@@ -458,6 +532,7 @@
     let zoom, bias = 0;
     if (ns.length === 1) {
       zoom = ns[0].kind === 'notable' ? 2.5 : 3.0;
+      if (loneShot(ids[0])) bias = 1050 / zoom;   // the big screenshot needs room
     } else {
       const pad = 520;
       zoom = Math.min(vb[2] / (maxX - minX + pad * 2),
@@ -471,141 +546,6 @@
 
   camTo(cx0, cy0, 1);   // seed the transform before the first slide renders
 
-  // ------------------------------------------------------------- in-game ---
-  // The ascendancy wheel as the game draws it: same art and icons, but
-  // unallocated styling (dark rims, desaturated icons, black links) plus an
-  // ornate ring drawn here, since GGG's own frame art isn't downloadable.
-  function buildRemake() {
-    const R = 1500;                   // the art circle's radius, in tree units
-    const BAND = R * 1.082;           // centre line of the ornate ring
-    const half = R * 1.46;
-    const svgR = document.createElementNS(NS, 'svg');
-    svgR.setAttribute('viewBox',
-      (cx0 - half) + ' ' + (cy0 - half) + ' ' + (half * 2) + ' ' + (half * 2));
-    svgR.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-
-    const mk = (t, attrs, parent) => {
-      const e = document.createElementNS(NS, t);
-      for (const k in attrs) e.setAttribute(k, attrs[k]);
-      (parent || svgR).appendChild(e);
-      return e;
-    };
-
-    const defs = mk('defs', {});
-    defs.innerHTML =
-      '<radialGradient id="rmBg"><stop offset="0" stop-color="#0d1420"/>' +
-        '<stop offset="1" stop-color="#04060a"/></radialGradient>' +
-      '<linearGradient id="rmMetal" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#4a4435"/><stop offset=".45" stop-color="#20201c"/>' +
-        '<stop offset="1" stop-color="#3b3528"/></linearGradient>' +
-      '<clipPath id="rmClip"><circle cx="' + cx0 + '" cy="' + cy0 +
-        '" r="' + (R * 0.985) + '"/></clipPath>';
-
-    mk('rect', { x: cx0 - half, y: cy0 - half, width: half * 2, height: half * 2,
-                 fill: 'url(#rmBg)' });
-
-    // faint outer passive tree bleeding in from the edges
-    const outer = mk('g', { stroke: '#2b3b4d', fill: '#121a24', opacity: '.55' });
-    for (let i = 0; i < 26; i++) {
-      const a = (i / 26) * Math.PI * 2 + 0.12;
-      const r1 = BAND * 1.12, r2 = BAND * (1.2 + (i % 4) * 0.09);
-      const x1 = cx0 + Math.cos(a) * r1, y1 = cy0 + Math.sin(a) * r1;
-      const x2 = cx0 + Math.cos(a) * r2, y2 = cy0 + Math.sin(a) * r2;
-      mk('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'stroke-width': 6 }, outer);
-      mk('circle', { cx: x2, cy: y2, r: 34, 'stroke-width': 7 }, outer);
-      if (i % 3 === 0) {
-        const a2 = a + 0.12, r3 = r2 * 1.14;
-        const x3 = cx0 + Math.cos(a2) * r3, y3 = cy0 + Math.sin(a2) * r3;
-        mk('line', { x1: x2, y1: y2, x2: x3, y2: y3, 'stroke-width': 5 }, outer);
-        mk('circle', { cx: x3, cy: y3, r: 28, 'stroke-width': 6 }, outer);
-      }
-    }
-
-    mk('image', { href: tree.background, x: bb[0], y: bb[1],
-                  width: bb[2], height: bb[3], 'clip-path': 'url(#rmClip)' });
-
-    // links: black when unallocated, gold off the class start node
-    tree.connections.forEach(c => {
-      if (c.black) return;                 // poe2db draws every link twice
-      const fromStart = /^c32699-/.test(c.id);
-      const el = document.createElementNS(NS, c.kind === 'line' ? 'line' : 'path');
-      if (c.kind === 'line') {
-        el.setAttribute('x1', c.x1); el.setAttribute('y1', c.y1);
-        el.setAttribute('x2', c.x2); el.setAttribute('y2', c.y2);
-      } else el.setAttribute('d', c.d);
-      el.setAttribute('fill', 'none');
-      el.setAttribute('stroke', fromStart ? '#9a7f49' : '#0a0a0a');
-      el.setAttribute('stroke-width', fromStart ? 9 : 13);
-      el.setAttribute('opacity', fromStart ? '.9' : '.82');
-      svgR.appendChild(el);
-    });
-
-    // nodes, unallocated: desaturated icon inside a plain dark rim
-    tree.nodes.forEach(n => {
-      const r = n.icon_w / 2;
-      mk('circle', { cx: n.cx, cy: n.cy, r: r + 9, fill: '#07080a', opacity: '.75' });
-      const img = mk('image', { href: n.icon, x: n.icon_x, y: n.icon_y,
-                                width: n.icon_w, height: n.icon_h,
-                                'clip-path': 'circle(50%)' });
-      img.setAttribute('class', 'ascIcon');
-      mk('circle', { cx: n.cx, cy: n.cy, r: r + 5, fill: 'none',
-                     stroke: '#6d6450', 'stroke-width': 11 });
-      mk('circle', { cx: n.cx, cy: n.cy, r: r + 12, fill: 'none',
-                     stroke: '#15161a', 'stroke-width': 7 });
-    });
-
-    // the class start node sits at the top of the wheel
-    const sx = -308.89, sy = -18945.28, d = 62;
-    mk('path', { d: 'M ' + sx + ' ' + (sy - d) + ' L ' + (sx + d) + ' ' + sy +
-                     ' L ' + sx + ' ' + (sy + d) + ' L ' + (sx - d) + ' ' + sy + ' Z',
-                 fill: '#1b1a16', stroke: '#b99a5c', 'stroke-width': 10 });
-
-    // flavour line, as the game prints it over the art
-    [['You seek power at any cost... and there is no price', 0],
-     ['too high to pay.', 104]].forEach(function (pair) {
-      const t = mk('text', { x: cx0, y: cy0 + R * 0.60 + pair[1],
-                             'text-anchor': 'middle', 'font-size': 92 });
-      t.setAttribute('class', 'flavour');
-      t.textContent = pair[0];
-    });
-
-    // ---- the ornate ring ----
-    mk('circle', { cx: cx0, cy: cy0, r: BAND, fill: 'none',
-                   stroke: 'url(#rmMetal)', 'stroke-width': R * 0.105 });
-    mk('circle', { cx: cx0, cy: cy0, r: BAND - R * 0.052, fill: 'none',
-                   stroke: '#6f6145', 'stroke-width': 7 });
-    mk('circle', { cx: cx0, cy: cy0, r: BAND + R * 0.052, fill: 'none',
-                   stroke: '#6f6145', 'stroke-width': 7 });
-    mk('circle', { cx: cx0, cy: cy0, r: R * 0.995, fill: 'none',
-                   stroke: '#0b0c0e', 'stroke-width': 26 });
-
-    // quatrefoil ornaments on the band, studs between them
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
-      const ox = cx0 + Math.cos(a) * BAND, oy = cy0 + Math.sin(a) * BAND;
-      const g = mk('g', { fill: '#23221c', stroke: '#8a7647', 'stroke-width': 8 });
-      [[0, -46], [46, 0], [0, 46], [-46, 0]].forEach(function (o) {
-        mk('circle', { cx: ox + o[0], cy: oy + o[1], r: 42 }, g);
-      });
-      mk('circle', { cx: ox, cy: oy, r: 26, fill: '#120f0b',
-                     stroke: '#b99a5c', 'stroke-width': 7 }, g);
-
-      const b = a + Math.PI / 8;
-      mk('circle', { cx: cx0 + Math.cos(b) * BAND, cy: cy0 + Math.sin(b) * BAND,
-                     r: 20, fill: '#17160f', stroke: '#6f6145', 'stroke-width': 6 });
-    }
-
-    // crown ornament at the top
-    const tx = cx0, ty = cy0 - BAND - R * 0.085;
-    const crown = mk('g', { fill: '#2a2518', stroke: '#c0a063', 'stroke-width': 9 });
-    [[0, -40], [40, 0], [0, 40], [-40, 0]].forEach(function (o) {
-      mk('circle', { cx: tx + o[0], cy: ty + o[1], r: 34 }, crown);
-    });
-    mk('circle', { cx: tx, cy: ty, r: 18, fill: '#d8bd84', stroke: 'none' }, crown);
-
-    return svgR;
-  }
-
   // --------------------------------------------------------------- slides ---
   // slide 0 is the wide shot, then one slide per ORDER entry.
   const walk = (ORDER && ORDER.length ? ORDER : tree.nodes
@@ -616,79 +556,46 @@
     .filter(ids => ids.length);
 
   const slides = [{ ids: [] }].concat(walk.map(ids => ({ ids })));
-  if (REFERENCE) slides.push({ ids: [], ref: REFERENCE });
-  slides.push({ ids: [], remake: true });
+  COMPARE.forEach((c, i) => slides.push({ ids: [], cmp: c, cmpIndex: i }));
 
-  // ---- screenshot hotspots ----
+  // numbers are drawn once; only the red rings change between compare slides
   (function () {
-    const hotSvg = document.querySelector('svg.hot');
-    const hotTip = document.getElementById('hotTip');
-    HOTSPOTS.forEach(sp => {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', sp.x); c.setAttribute('cy', sp.y);
-      c.setAttribute('r', sp.r);
-      c.dataset.id = sp.id;
-      hotSvg.appendChild(c);
-    });
+    const svgN = document.getElementById('cmpNums');
+    document.getElementById('cmpTree').src = TREE_SHOT;
+    NUMBERS.forEach(nb => {
+      const ring = document.createElementNS(NS, 'circle');
+      ring.setAttribute('class', 'redring');
+      ring.setAttribute('cx', nb.x); ring.setAttribute('cy', nb.y);
+      ring.setAttribute('r', nb.r + 5);
+      ring.dataset.n = nb.n;
+      ring.style.display = 'none';
+      svgN.appendChild(ring);
 
-    function place(ev) {
-      const pad = 18, w = hotTip.offsetWidth, h = hotTip.offsetHeight;
-      let x = ev.clientX + pad, y = ev.clientY + pad;
-      if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
-      if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - h - 8);
-      hotTip.style.left = x + 'px';
-      hotTip.style.top = y + 'px';
-    }
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('class', 'numdot');
+      dot.setAttribute('cx', nb.lx); dot.setAttribute('cy', nb.ly);
+      dot.setAttribute('r', 17);
+      svgN.appendChild(dot);
 
-    function render(id) {
-      const n = byId[id];
-      const content = HOT_CONTENT[id];
-      let body;
-      if (content && content.img) {
-        body = '<img class="shot" src="' + esc(content.img) + '" alt="">';
-      } else {
-        const lines = (content && content.text) ||
-          ['Placeholder - tell me what to show here.',
-           'A screenshot, the 1.0 tooltip, notes, anything.'];
-        body = '<div class="tip"><div class="hdr">' + esc(n.name) + '</div>' +
-               '<div class="body"><div class="ph">hover works</div>' +
-               '<div class="sep"></div>' +
-               lines.map(l => '<div class="mod">' + esc(l) + '</div>').join('') +
-               '</div></div>';
-      }
-      hotTip.innerHTML = body;
-      hotTip.classList.add('show');
-    }
-
-    hotSvg.addEventListener('mouseover', ev => {
-      const c = ev.target.closest('circle');
-      if (!c) return;
-      render(c.dataset.id);
-      place(ev);
-    });
-
-    // ?hover=<node id> opens one hotspot on load, handy for checking content
-    const peek = new URLSearchParams(location.search).get('hover');
-    if (peek && byId[peek]) {
-      const sp = HOTSPOTS.find(h => h.id === peek);
-      // the page has already loaded by the time this async block runs, so just
-      // wait for the screenshot to lay out rather than listening for 'load'
-      setTimeout(() => {
-        render(peek);
-        const box = document.querySelector('svg.hot').getBoundingClientRect();
-        place({ clientX: box.left + (sp.x / 1020) * box.width,
-                clientY: box.top + (sp.y / 898) * box.height });
-      }, 150);
-    }
-    hotSvg.addEventListener('mousemove', ev => {
-      if (hotTip.classList.contains('show')) place(ev);
-    });
-    hotSvg.addEventListener('mouseout', ev => {
-      if (!ev.relatedTarget || !ev.relatedTarget.closest ||
-          !ev.relatedTarget.closest('svg.hot circle')) hotTip.classList.remove('show');
+      const txt = document.createElementNS(NS, 'text');
+      txt.setAttribute('class', 'numtxt');
+      txt.setAttribute('x', nb.lx); txt.setAttribute('y', nb.ly + 1);
+      txt.textContent = nb.n;
+      svgN.appendChild(txt);
     });
   })();
-  document.getElementById('remake').appendChild(buildRemake());
+
+  function showCompare(c, index) {
+    document.querySelectorAll('#cmpNums .redring').forEach(r => {
+      r.style.display = (c.circle || []).indexOf(+r.dataset.n) >= 0 ? '' : 'none';
+    });
+    const right = document.getElementById('cmpRight');
+    right.innerHTML = c.right
+      ? '<img src="' + esc(c.right) + '" alt="">'
+      : '<div class="cmpph">Screenshot <b>' + (index + 1) + '</b> of 4 goes here.' +
+        '<br>Send it over and tell me which numbers to ring in red.</div>';
+  }
+
   const caption = document.getElementById('caption');
   document.getElementById('tot').textContent = slides.length;
   let cur = -1;
@@ -700,11 +607,8 @@
     const s = slides[cur];
     const ids = s.ids;
 
-    const ref = document.getElementById('ref');
-    ref.classList.toggle('show', !!s.ref);
-    if (s.ref) ref.querySelector('img').src = s.ref;
-    document.getElementById('remake').classList.toggle('show', !!s.remake);
-    document.getElementById('hotTip').classList.remove('show');
+    document.getElementById('cmp').classList.toggle('show', !!s.cmp);
+    if (s.cmp) showCompare(s.cmp, s.cmpIndex);
 
     setPopup(ids);
     show(ids);
@@ -727,9 +631,6 @@
     document.getElementById('prev').disabled = cur === 0;
     document.getElementById('next').disabled = cur === slides.length - 1;
   }
-
-  if (new URLSearchParams(location.search).has('hot'))
-    document.body.classList.add('showhot');
 
   const h = parseInt(location.hash.slice(1), 10);
   go(h >= 1 && h <= slides.length ? h - 1 : 0);
