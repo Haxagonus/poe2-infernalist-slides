@@ -44,11 +44,11 @@ derived positions put two markers on empty art. Eleven medallions, numbered top 
 | 1 | |
 | 2 | |
 | 3 | Pyromantic Pact |
-| 4 | |
+| 4 | Summon Infernal Hound (with 8) |
 | 5 | Demon Magus |
 | 6 | |
 | 7 | |
-| 8 | new in 1.0 - no counterpart in poe2db's 0.5 data |
+| 8 | Summon Infernal Hound (with 4) - new in 1.0, no counterpart in poe2db's 0.5 data |
 | 9 | |
 | 10 | |
 | 11 | |
