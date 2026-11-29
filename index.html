@@ -137,7 +137,19 @@
   }
   #cmp.show { display: flex; }
   .cmpside { min-width: 0; height: 100%; display: flex; align-items: center; }
-  .cmpside.left { flex: 0 0 50%; justify-content: flex-start; }
+  .cmpside.left {
+    flex: 0 0 50%; flex-direction: column;
+    justify-content: center; align-items: flex-start; gap: 1.4vh;
+  }
+  .cmpnotes { display: none; max-width: 100%; }
+  .cmpside.left.withnotes .cmpnotes { display: block; }
+  .cmpside.left.withnotes .shotbox img { max-height: 54vh; }
+  .cmpnotes ul { margin: 0; padding-left: 1.1em; display: flex;
+                 flex-direction: column; gap: .7vh; }
+  .cmpnotes li { color: var(--ink-2); line-height: 1.45;
+                 font-size: clamp(13px, 1.85vh, 17px); }
+  .cmpnotes li::marker { color: var(--ember); }
+  .cmpnotes li b { color: var(--ink); font-weight: 650; }
   .cmpside.right { flex: 1 1 0; justify-content: center; }
   .shotbox { position: relative; display: inline-block; line-height: 0; }
   .shotbox img { max-width: 100%; max-height: 92vh; display: block; }
@@ -153,12 +165,60 @@
   }
   .cmpstack {
     display: flex; flex-direction: column; align-items: center;
-    gap: 1.6vh; max-height: 92vh; width: 100%;
+    justify-content: center; gap: 1.4vh; max-height: 94vh; width: 100%;
   }
   .cmpstack img {
     max-width: 100%; min-height: 0; flex: 0 1 auto;
     object-fit: contain; display: block;
   }
+  .cmpitem {
+    display: flex; flex-direction: column; min-height: 0;
+    width: 100%; max-width: 620px;
+  }
+  .cmpitem img { width: 100%; height: auto; }
+  .cmpitem > .lbl {
+    font-family: FontinSmallCaps, Verdana, sans-serif; font-size: 19px;
+    color: var(--ember); margin-bottom: 4px; align-self: flex-start;
+    background: rgba(0,0,0,.75); border-radius: 5px; padding: 0 10px;
+  }
+  .cmpitem.before > .lbl { color: var(--muted); }
+
+  /* poe2db's own gem tooltip markup, restyled to sit next to a game capture */
+  .gemtip {
+    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
+    font-family: FontinRegular, Verdana, sans-serif; text-align: center;
+    min-height: 0; overflow: hidden;
+  }
+  .gemtip .itemHeader {
+    height: 46px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(#1d1d1d, #0c0c0c);
+    border-bottom: 1px solid #2b2b2b;
+  }
+  .gemtip .itemName { color: #1ba29b; font-family: FontinSmallCaps, Verdana, sans-serif;
+                      font-size: 19px; line-height: 1.1; }
+  .gemtip .itemName.typeLine { color: #6e9a97; font-size: 14px; }
+  .gemtip .content { padding: .4em .9em .6em; line-height: 1.26; }
+  .gemtip .property, .gemtip .propertyTag { color: #6e9a97; font-size: 12px; }
+  .gemtip .colourDefault { color: #d6d6d6; }
+  .gemtip .secDescrText, .gemtip .FlavourText {
+    color: #baad85; font-style: italic; font-size: 12px; padding: .2em .5em;
+  }
+  .gemtip .explicitMod, .gemtip .implicitMod, .gemtip .enchantMod {
+    color: var(--mod); font-size: 12px; margin: .08em 0;
+  }
+  .gemtip .separator { height: 8px; margin: 5px 0;
+                       background: url('assets/ui/separator.webp') center no-repeat; }
+  .gemtip .KeywordPopups { text-decoration: underline dotted;
+                           text-underline-offset: .2em; color: inherit; }
+  /* `dense: true` for a tooltip with too many lines to fit at normal size */
+  .gemtip.dense .content { line-height: 1.16; padding: .3em .7em .45em; }
+  .gemtip.dense .property, .gemtip.dense .explicitMod, .gemtip.dense .implicitMod,
+  .gemtip.dense .enchantMod, .gemtip.dense .secDescrText,
+  .gemtip.dense .FlavourText { font-size: 10.5px; }
+  .gemtip.dense .itemHeader { height: 38px; }
+  .gemtip.dense .itemName { font-size: 16px; }
+  .gemtip.dense .separator { height: 6px; margin: 3px 0; }
   .cmpph {
     border: 2px dashed #39393a; border-radius: 12px; color: var(--muted);
     padding: 5vh 3vw; text-align: center; line-height: 1.7;
@@ -211,7 +271,19 @@
   }
   #cmp.show { display: flex; }
   .cmpside { min-width: 0; height: 100%; display: flex; align-items: center; }
-  .cmpside.left { flex: 0 0 50%; justify-content: flex-start; }
+  .cmpside.left {
+    flex: 0 0 50%; flex-direction: column;
+    justify-content: center; align-items: flex-start; gap: 1.4vh;
+  }
+  .cmpnotes { display: none; max-width: 100%; }
+  .cmpside.left.withnotes .cmpnotes { display: block; }
+  .cmpside.left.withnotes .shotbox img { max-height: 54vh; }
+  .cmpnotes ul { margin: 0; padding-left: 1.1em; display: flex;
+                 flex-direction: column; gap: .7vh; }
+  .cmpnotes li { color: var(--ink-2); line-height: 1.45;
+                 font-size: clamp(13px, 1.85vh, 17px); }
+  .cmpnotes li::marker { color: var(--ember); }
+  .cmpnotes li b { color: var(--ink); font-weight: 650; }
   .cmpside.right { flex: 1 1 0; justify-content: center; }
   .shotbox { position: relative; display: inline-block; line-height: 0; }
   .shotbox img { max-width: 100%; max-height: 92vh; display: block; }
@@ -227,12 +299,60 @@
   }
   .cmpstack {
     display: flex; flex-direction: column; align-items: center;
-    gap: 1.6vh; max-height: 92vh; width: 100%;
+    justify-content: center; gap: 1.4vh; max-height: 94vh; width: 100%;
   }
   .cmpstack img {
     max-width: 100%; min-height: 0; flex: 0 1 auto;
     object-fit: contain; display: block;
   }
+  .cmpitem {
+    display: flex; flex-direction: column; min-height: 0;
+    width: 100%; max-width: 620px;
+  }
+  .cmpitem img { width: 100%; height: auto; }
+  .cmpitem > .lbl {
+    font-family: FontinSmallCaps, Verdana, sans-serif; font-size: 19px;
+    color: var(--ember); margin-bottom: 4px; align-self: flex-start;
+    background: rgba(0,0,0,.75); border-radius: 5px; padding: 0 10px;
+  }
+  .cmpitem.before > .lbl { color: var(--muted); }
+
+  /* poe2db's own gem tooltip markup, restyled to sit next to a game capture */
+  .gemtip {
+    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
+    font-family: FontinRegular, Verdana, sans-serif; text-align: center;
+    min-height: 0; overflow: hidden;
+  }
+  .gemtip .itemHeader {
+    height: 46px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(#1d1d1d, #0c0c0c);
+    border-bottom: 1px solid #2b2b2b;
+  }
+  .gemtip .itemName { color: #1ba29b; font-family: FontinSmallCaps, Verdana, sans-serif;
+                      font-size: 19px; line-height: 1.1; }
+  .gemtip .itemName.typeLine { color: #6e9a97; font-size: 14px; }
+  .gemtip .content { padding: .4em .9em .6em; line-height: 1.26; }
+  .gemtip .property, .gemtip .propertyTag { color: #6e9a97; font-size: 12px; }
+  .gemtip .colourDefault { color: #d6d6d6; }
+  .gemtip .secDescrText, .gemtip .FlavourText {
+    color: #baad85; font-style: italic; font-size: 12px; padding: .2em .5em;
+  }
+  .gemtip .explicitMod, .gemtip .implicitMod, .gemtip .enchantMod {
+    color: var(--mod); font-size: 12px; margin: .08em 0;
+  }
+  .gemtip .separator { height: 8px; margin: 5px 0;
+                       background: url('assets/ui/separator.webp') center no-repeat; }
+  .gemtip .KeywordPopups { text-decoration: underline dotted;
+                           text-underline-offset: .2em; color: inherit; }
+  /* `dense: true` for a tooltip with too many lines to fit at normal size */
+  .gemtip.dense .content { line-height: 1.16; padding: .3em .7em .45em; }
+  .gemtip.dense .property, .gemtip.dense .explicitMod, .gemtip.dense .implicitMod,
+  .gemtip.dense .enchantMod, .gemtip.dense .secDescrText,
+  .gemtip.dense .FlavourText { font-size: 10.5px; }
+  .gemtip.dense .itemHeader { height: 38px; }
+  .gemtip.dense .itemName { font-size: 16px; }
+  .gemtip.dense .separator { height: 6px; margin: 3px 0; }
   .cmpph {
     border: 2px dashed #39393a; border-radius: 12px; color: var(--muted);
     padding: 5vh 3vw; text-align: center; line-height: 1.7;
@@ -276,6 +396,7 @@
     <div class="shotbox"><img id="cmpTree" src="" alt="">
       <svg id="cmpNums" viewBox="0 0 1020 898" preserveAspectRatio="none"></svg>
     </div>
+    <div class="cmpnotes" id="cmpNotes"></div>
   </div>
   <div class="cmpside right" id="cmpRight"></div>
 </div>
@@ -361,7 +482,17 @@
     { circle: [3], right: ['assets/reference/pyromantic-pact-1.0.png',
                            'assets/reference/archmage.png'] },
     { circle: [5], right: ['assets/reference/demon-magus-1.0.png',
-                           'assets/reference/demon-magus-gems-1.0.png'] },
+                           'assets/reference/demon-magus-gems-1.0.png'],
+      notes: [
+        'Confirmed in an interview - Jonathan said the Demon Magus ' +
+          '<b>should be able to summon Raging Spirits</b>.',
+        'Not clear yet how that works in practice, but it opens up a lot of ' +
+          'possibilities.',
+      ] },
+    { circle: [5], right: [
+        { label: 'Raging Spirits - poe2db', before: true,
+          htmlFile: 'assets/reference/raging-spirits-0.5.html' },
+      ] },
     { circle: [4, 8], right: ['assets/reference/summon-infernal-hound-1.0.png',
                               'assets/reference/loyal-pack-1.0.png'] },
     { circle: [1], right: 'assets/reference/infernal-covenant-1.0.png' },
@@ -369,7 +500,23 @@
     { circle: [1], right: 'assets/reference/covenant-of-beidat-1.0.png' },
     { circle: [1], right: 'assets/reference/covenant-of-ghorr-1.0.png' },
     { circle: [1], right: 'assets/reference/covenant-of-ktash-1.0.png' },
-    { circle: [], right: null, note: 'Spell Totem changes' },
+    { circle: [], note: 'Spell Totem changes',
+      notes: [
+        'The limit is <b>not scalable any more</b>.',
+        'It used to be that at level 14 you got an extra totem. That is gone - ' +
+          'you have to find other ways to increase totem count.',
+        'Looks like <b>Overabundance support</b> is the way, and like <b>4 totems' +
+          '</b> is the cap.',
+        'With the Oracle ascendancy you get an extra one, so 6 total instead of ' +
+          'being able to summon 8.',
+        'That part is not a big deal. The real question is <b>how do you scale ' +
+          'totem damage?</b>',
+      ],
+      right: [
+        { label: '0.5 - before', before: true, dense: true,
+          htmlFile: 'assets/reference/spell-totem-0.5.html' },
+        { label: '1.0 - after', img: 'assets/reference/spell-totem-1.0.png' },
+      ] },
   ];
 
   // Slide order. A string is one node on a slide; an array puts several on the
@@ -389,8 +536,14 @@
   // =========================================================================
 
   let tree;
+  const SNIPPETS = {};          // htmlFile -> markup, loaded once up front
   try {
     tree = await (await fetch('data/nodes.json', { cache: 'no-store' })).json();
+    const files = [...new Set(COMPARE.flatMap(c => [].concat(c.right || [])
+      .map(it => it && it.htmlFile).filter(Boolean)))];
+    await Promise.all(files.map(async f => {
+      SNIPPETS[f] = await (await fetch(f, { cache: 'no-store' })).text();
+    }));
   } catch (err) {
     document.getElementById('boot').innerHTML =
       'Could not load <code>data/nodes.json</code>.<br><br>' +
@@ -612,16 +765,31 @@
   })();
 
   function showCompare(c, index) {
+    const notes = document.getElementById('cmpNotes');
+    const lines = c.notes || [];
+    notes.innerHTML = lines.length
+      ? '<ul>' + lines.map(l => '<li>' + l + '</li>').join('') + '</ul>' : '';
+    document.querySelector('.cmpside.left').classList.toggle('withnotes', !!lines.length);
+
     document.querySelectorAll('#cmpNums .redring').forEach(r => {
       r.style.display = (c.circle || []).indexOf(+r.dataset.n) >= 0 ? '' : 'none';
     });
     const right = document.getElementById('cmpRight');
-    // `right` takes one path or a list, stacked top to bottom
-    const imgs = c.right ? [].concat(c.right) : [];
-    right.innerHTML = imgs.length
-      ? '<div class="cmpstack">' +
-          imgs.map(src => '<img src="' + esc(src) + '" alt="">').join('') +
-        '</div>'
+    // `right` takes one entry or a list, stacked top to bottom. An entry is a
+    // path, or { img | html, label } when a panel needs a caption over it.
+    const items = c.right ? [].concat(c.right) : [];
+    right.innerHTML = items.length
+      ? '<div class="cmpstack">' + items.map(it => {
+          if (typeof it === 'string') return '<img src="' + esc(it) + '" alt="">';
+          const lbl = it.label
+            ? '<div class="lbl">' + esc(it.label) + '</div>' : '';
+          const markup = it.htmlFile ? SNIPPETS[it.htmlFile] : it.html;
+          const body = markup
+            ? '<div class="gemtip' + (it.dense ? ' dense' : '') + '">' + markup + '</div>'
+            : '<img src="' + esc(it.img) + '" alt="">';
+          return '<div class="cmpitem' + (it.before ? ' before' : '') + '">' +
+                 lbl + body + '</div>';
+        }).join('') + '</div>'
       : '<div class="cmpph">' +
         (c.note ? '<b>' + esc(c.note) + '</b><br>' : '') +
         'Screenshot ' + (index + 1) + ' of ' + COMPARE.length +
