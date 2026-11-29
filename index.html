@@ -137,17 +137,34 @@
   }
   #cmp.show { display: flex; }
   .cmpside { min-width: 0; height: 100%; display: flex; align-items: center; }
-  .cmpside.left {
-    flex: 0 0 50%; flex-direction: column;
-    justify-content: center; align-items: flex-start; gap: 1.4vh;
+  .cmpside.left { flex: 0 0 50%; justify-content: flex-start; }
+  /* `wide: true` drops the tree so two screenshots can be read side by side */
+  #cmp.wide .cmpside.left { display: none; }
+  #cmp.wide .cmpstack { max-height: 74vh; }
+  .cmpnotesbar {
+    position: absolute; left: 0; right: 0; bottom: 0; display: none;
+    padding: 1.6vh 2.5vw 1.8vh;
+    background: linear-gradient(to top, rgba(6,6,8,.96) 60%, rgba(6,6,8,0));
   }
-  .cmpnotes { display: none; max-width: 100%; }
+  #cmp.wide .cmpnotesbar { display: block; }
+  .cmpnotesbar ul { margin: 0; padding-left: 1.1em; columns: 2; column-gap: 3vw; }
+  .cmpnotesbar li { color: var(--ink-2); line-height: 1.4; margin-bottom: .5vh;
+                    font-size: clamp(12px, 1.6vh, 16px); break-inside: avoid; }
+  .cmpnotesbar li::marker { color: var(--ember); }
+  .cmpnotesbar li b { color: var(--ink); font-weight: 650; }
+  /* notes sit over the bottom of the tree so the tree stays full size */
+  .cmpnotes {
+    position: absolute; left: 0; right: 0; bottom: 0; display: none;
+    padding: 6vh 1.3vw 1.4vh; line-height: normal; text-align: left;
+    background: linear-gradient(to top,
+      rgba(6,6,8,.95) 0%, rgba(6,6,8,.88) 58%, rgba(6,6,8,0) 100%);
+  }
   .cmpside.left.withnotes .cmpnotes { display: block; }
-  .cmpside.left.withnotes .shotbox img { max-height: 54vh; }
   .cmpnotes ul { margin: 0; padding-left: 1.1em; display: flex;
-                 flex-direction: column; gap: .7vh; }
-  .cmpnotes li { color: var(--ink-2); line-height: 1.45;
-                 font-size: clamp(13px, 1.85vh, 17px); }
+                 flex-direction: column; gap: .55vh; }
+  .cmpnotes li { color: var(--ink-2); line-height: 1.38;
+                 font-size: clamp(12px, 1.65vh, 16px);
+                 text-shadow: 0 2px 8px #000; }
   .cmpnotes li::marker { color: var(--ember); }
   .cmpnotes li b { color: var(--ink); font-weight: 650; }
   .cmpside.right { flex: 1 1 0; justify-content: center; }
@@ -277,10 +294,11 @@
   <div class="cmpside left">
     <div class="shotbox"><img id="cmpTree" src="" alt="">
       <svg id="cmpNums" viewBox="0 0 1020 898" preserveAspectRatio="none"></svg>
+      <div class="cmpnotes" id="cmpNotes"></div>
     </div>
-    <div class="cmpnotes" id="cmpNotes"></div>
   </div>
   <div class="cmpside right" id="cmpRight"></div>
+  <div class="cmpnotesbar" id="cmpNotesBar"></div>
 </div>
 <canvas id="laser"></canvas>
 
@@ -401,10 +419,7 @@
         'Not clear yet how that works in practice, but it opens up a lot of ' +
           'possibilities.',
       ] },
-    { circle: [5], right: [
-        { label: 'Raging Spirits - poe2db', before: true,
-          htmlFile: 'assets/reference/raging-spirits-0.5.html' },
-      ] },
+    { circle: [5], right: 'assets/reference/raging-spirits-1.0.png' },
     { circle: [5], right: 'assets/reference/demon-magus-1.0.png',
       notes: [
         "<b>How does the Demon Magus scale?</b> With your own spell damage, " +
@@ -447,16 +462,17 @@
         'That part is not a big deal. The real question is <b>how do you scale ' +
           'totem damage?</b>',
       ],
-      layout: 'row',
+      layout: 'row', wide: true,
       right: [
-        { label: '0.5 - before', before: true },
-        { label: '1.0 - after' },
+        { label: '0.5 - before', before: true,
+          img: 'assets/reference/spell-totem-0.5.png' },
+        { label: '1.0 - after', img: 'assets/reference/spell-totem-1.0.png' },
       ] },
   ];
 
   // Extra panels shown under a node's own tooltip on its slide.
   const EXTRAS = {
-    "25239": [{ label: 'Reverie' }],      // screenshot to come
+    "25239": [{ label: 'Reverie', img: 'assets/reference/reverie-1.0.png' }],
   };
 
   // Slide order. A string is one node on a slide; an array puts several on the
@@ -719,10 +735,12 @@
   })();
 
   function showCompare(c, index) {
-    const notes = document.getElementById('cmpNotes');
     const lines = c.notes || [];
-    notes.innerHTML = lines.length
+    const ul = lines.length
       ? '<ul>' + lines.map(l => '<li>' + l + '</li>').join('') + '</ul>' : '';
+    document.getElementById('cmpNotes').innerHTML = ul;
+    document.getElementById('cmpNotesBar').innerHTML = ul;
+    document.getElementById('cmp').classList.toggle('wide', !!c.wide);
     document.querySelector('.cmpside.left').classList.toggle('withnotes', !!lines.length);
 
     document.querySelectorAll('#cmpNums .redring').forEach(r => {
