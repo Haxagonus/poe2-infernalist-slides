@@ -26,9 +26,11 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 - Slides 2-10 - Altered Flesh, Beidat's Gaze, Beidat's Will, Beidat's Hand,
   Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
   Bringer of Flame, Pyromantic Pact.
-- Slides 11 onward - the in-game tree screenshot on the left with every notable
-  numbered, and screenshots on the right. Driven entirely by COMPARE, so adding an
-  entry adds a slide.
+- Slides 11-17 - the in-game tree screenshot on the left with every notable numbered,
+  and screenshots on the right. Driven entirely by COMPARE, so adding an entry adds a
+  slide. Currently: 3 Pyromantic Pact, 5 Demon Magus (+ gem bar), 4 and 8 Summon
+  Infernal Hound, then 1 Infernal Covenant followed by its three choices - Beidat,
+  Ghorr and K'Tash - with 1 stayed ringed throughout.
 
 Tooltips are always on screen - no hovering. The three Beidat's nodes show two stacked
 tooltips, 1.0 on top and 0.5 dimmed underneath. A node whose only tooltip is a
