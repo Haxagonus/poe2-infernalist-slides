@@ -107,6 +107,14 @@
   .popup .icon.notable img { left: 16px; top: 16px; width: 68px; height: 68px; }
   .popup .icon.basic   img { left: 10px; top: 10px; width: 40px; height: 40px; }
 
+  /* parked reference shot - lives on the last slide until you say where it goes */
+  #ref {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    place-items: center; background: var(--page); padding: 3vh 3vw;
+  }
+  #ref.show { display: grid; }
+  #ref img { max-width: 94vw; max-height: 94vh; object-fit: contain; }
+
   .nav {
     position: fixed; bottom: 2.2vh; right: 2.5vw; z-index: 40;
     display: flex; align-items: center; gap: 14px;
@@ -138,6 +146,7 @@
 <div id="stage"></div>
 <div id="caption"></div>
 <div class="popup" id="popup"></div>
+<div id="ref"><img src="" alt=""></div>
 <canvas id="laser"></canvas>
 
 <div class="hint">← → · <b>G</b> green screen · <b>L</b> laser</div>
@@ -185,6 +194,10 @@
               "+1 to Maximum Spirit per 25 Maximum Life"],
     },
   };
+
+  // In-game screenshot you sent, parked on the last slide for now. Say where it
+  // should live and I'll move it (own slide, or overlaid on one of the nodes).
+  const REFERENCE = 'assets/reference/ingame-ascendancy.png';
 
   // Slide order. A string is one node on a slide; an array puts several on the
   // same slide, zoomed to fit them both.
@@ -373,6 +386,7 @@
     .filter(ids => ids.length);
 
   const slides = [{ ids: [] }].concat(walk.map(ids => ({ ids })));
+  if (REFERENCE) slides.push({ ids: [], ref: REFERENCE });
   const caption = document.getElementById('caption');
   document.getElementById('tot').textContent = slides.length;
   let cur = -1;
@@ -381,7 +395,13 @@
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur) return;
     cur = i;
-    const ids = slides[cur].ids;
+    const s = slides[cur];
+    const ids = s.ids;
+
+    const ref = document.getElementById('ref');
+    ref.classList.toggle('show', !!s.ref);
+    if (s.ref) ref.querySelector('img').src = s.ref;
+
     setPopup(ids);
     show(ids);
 

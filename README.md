@@ -27,6 +27,9 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
   Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
   Bringer of Flame, Pyromantic Pact + Seething Body.
 
+- Slide 11 - the in-game ascendancy screenshot, parked here for reference until you
+  say where it should go. Path is the REFERENCE const; set it to null to drop the slide.
+
 Tooltips are always on screen - no hovering. The three Beidat's nodes show two stacked
 tooltips, 1.0 on top and 0.5 dimmed underneath.
 
