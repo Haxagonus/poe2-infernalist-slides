@@ -23,18 +23,25 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 ## Slides
 
 - Slide 1 - the whole tree, no text.
-- Slides 2-12 - one per notable, zoomed in with the rest of the tree dimmed and the
-  tooltip always on screen. Ordered left to right across the tree. The 11 small nodes
-  are still drawn on the tree but are not walked.
+- Slides 2-10 - Altered Flesh, Beidat's Gaze, Beidat's Will, Beidat's Hand,
+  Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
+  Bringer of Flame, Pyromantic Pact + Seething Body.
+
+Tooltips are always on screen - no hovering. The three Beidat's nodes show two stacked
+tooltips, 1.0 on top and 0.5 dimmed underneath.
 
 ## Adding content
 
 Top of the script block in index.html:
 
-    const NOTES = {
-      "18348": ["first line", "second line"],
-    };
-    const ORDER = null;   // or ["18348", "36564", ...] to set your own slide order
+    const NOTES    = { "18348": ["first line", "second line"] };
+    const VERSIONS = { "36564": { "1.0": [...], "0.5": [...] } };
+    const ORDER    = ["18348", ["25239", "61267"], ...];
+
+A string in ORDER is one node on a slide; an array puts several on the same slide,
+zoomed to fit. VERSIONS gives a node two stacked tooltips - the first key renders
+highlighted, the rest dimmed. Everything poe2db serves is 0.5 data (their page banner
+says 0.5.0), so any 1.0 line has to come from you.
 
 Node ids are in data/nodes.json. Tell me what you want on a slide and I'll put it here.
 

@@ -63,18 +63,28 @@
   }
 
   /* poe2db-style hover popup */
-  /* always-on tooltip: parked right of the zoomed node, never follows the mouse */
+  /* always-on tooltips: parked right of the zoomed node, never follow the mouse */
   .popup {
     position: fixed; z-index: 60; pointer-events: none;
     left: 50%; margin-left: 140px;
     top: 50%; transform: translateY(-50%);
     width: 420px; max-width: 34vw;
-    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
-    text-align: center; font-family: FontinRegular, Verdana, sans-serif;
+    display: flex; flex-direction: column; gap: 20px;
     opacity: 0; transition: opacity .35s;
-    box-shadow: 0 10px 40px rgba(0,0,0,.8);
   }
   .popup.show { opacity: 1; }
+  .popup .ver {
+    font-family: FontinSmallCaps, Verdana, sans-serif;
+    font-size: 21px; letter-spacing: .06em; color: var(--ember);
+    margin-bottom: 5px; text-shadow: 0 2px 10px #000, 0 0 20px #000;
+  }
+  .popup .tipwrap.old .ver { color: var(--muted); }
+  .popup .tipwrap.old .tip { opacity: .72; }
+  .popup .tip {
+    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
+    text-align: center; font-family: FontinRegular, Verdana, sans-serif;
+    box-shadow: 0 10px 40px rgba(0,0,0,.8);
+  }
   .popup .hdr {
     height: 54px; display: flex; align-items: center; justify-content: center;
     color: var(--title); font-family: FontinSmallCaps, Verdana, sans-serif;
@@ -151,9 +161,44 @@
     // "18348": ["first line", "second line"],
   };
 
-  // Slide order. Default: the 11 notables, left to right across the tree.
-  // Put ids here to reorder, or to pull a small node into the walk.
-  const ORDER = null;   // or e.g. ["18348", "36564", "24039", ...]
+  // Nodes that should show two tooltips instead of one. First key is the current
+  // version and renders highlighted; the rest render dimmed underneath.
+  // Everything poe2db serves is 0.5 data (their own page banner says 0.5.0), so the
+  // 1.0 lines below only come from what you give me.
+  const VERSIONS = {
+    "36564": {                                   // Beidat's Gaze
+      "1.0": ["Reserves 33% of Life",
+              "+1 to Maximum Mana per 6 Maximum Life"],
+      "0.5": ["Reserves 25% of Life",
+              "+1 to Maximum Mana per 6 Maximum Life"],
+    },
+    "24039": {                                   // Beidat's Hand
+      "1.0": ["Reserves ??% of Life",
+              "+1 to Maximum Energy Shield per 8 Maximum Life"],
+      "0.5": ["Reserves 25% of Life",
+              "+1 to Maximum Energy Shield per 8 Maximum Life"],
+    },
+    "46644": {                                   // Beidat's Will
+      "1.0": ["Reserves ??% of Life",
+              "+1 to Maximum Spirit per 25 Maximum Life"],
+      "0.5": ["Reserves 25% of Life",
+              "+1 to Maximum Spirit per 25 Maximum Life"],
+    },
+  };
+
+  // Slide order. A string is one node on a slide; an array puts several on the
+  // same slide, zoomed to fit them both.
+  const ORDER = [
+    "18348",                 // Altered Flesh
+    "36564",                 // Beidat's Gaze
+    "46644",                 // Beidat's Will
+    "24039",                 // Beidat's Hand
+    ["25239", "61267"],      // Demonic Possession + Mastered Darkness
+    "17754",                 // Loyal Hellhound
+    "34419",                 // Grinning Immolation
+    "18158",                 // Bringer of Flame
+    ["13174", "10694"],      // Pyromantic Pact + Seething Body
+  ];
 
   // =========================================================================
 
@@ -249,51 +294,85 @@
   // --------------------------------------------------------------- popup ---
   const popup = document.getElementById('popup');
 
-  function popupHTML(id) {
-    const n = byId[id];
+  function tipHTML(n, mods, ver, old) {
     const kind = n.kind === 'notable' ? 'notable' : 'basic';
-    const mods = (n.mods || []).map(m => '<div class="mod">' + esc(m) + '</div>').join('');
-    return '<div class="hdr">' + esc(n.name) + '</div>' +
-           '<div class="body">' +
-             '<div class="icon ' + kind + '"><div class="frame"></div>' +
-             '<img src="' + esc(n.icon) + '" alt=""></div>' +
-             '<div class="sep"></div>' + (mods || '<div class="mod">—</div>') +
-           '</div>';
+    const lines = (mods && mods.length ? mods : ['—'])
+      .map(m => '<div class="mod">' + esc(m) + '</div>').join('');
+    return '<div class="tipwrap' + (old ? ' old' : '') + '">' +
+      (ver ? '<div class="ver">' + esc(ver) + '</div>' : '') +
+      '<div class="tip">' +
+        '<div class="hdr">' + esc(n.name) + '</div>' +
+        '<div class="body">' +
+          '<div class="icon ' + kind + '"><div class="frame"></div>' +
+          '<img src="' + esc(n.icon) + '" alt=""></div>' +
+          '<div class="sep"></div>' + lines +
+        '</div>' +
+      '</div></div>';
   }
 
-  function setPopup(id) {
-    if (!id) { popup.classList.remove('show'); return; }
-    popup.innerHTML = popupHTML(id);
+  function setPopup(ids) {
+    if (!ids || !ids.length) { popup.classList.remove('show'); return; }
+    popup.innerHTML = ids.map(id => {
+      const n = byId[id], v = VERSIONS[id];
+      return v ? Object.keys(v).map((k, i) => tipHTML(n, v[k], k, i > 0)).join('')
+               : tipHTML(n, n.mods, null, false);
+    }).join('');
     popup.classList.add('show');
   }
 
   // -------------------------------------------------------------- camera ---
   const cx0 = vb[0] + vb[2] / 2, cy0 = vb[1] + vb[3] / 2;
 
-  function show(id, zoom) {
+  // Always write the same three-function transform list, even for the wide shot.
+  // Dropping the attribute makes the browser interpolate between mismatched
+  // lists, which threw the whole tree out of frame on the way in.
+  function camTo(x, y, zoom) {
+    cam.setAttribute('transform',
+      'translate(' + cx0 + ' ' + cy0 + ') scale(' + zoom + ') translate(' +
+      (-x) + ' ' + (-y) + ')');
+  }
+
+  function show(ids) {
     Object.values(nodeEls).forEach(g => g.classList.remove('spot'));
-    if (!id) {
+    if (!ids || !ids.length) {
       svg.classList.remove('spotlighting');
-      cam.removeAttribute('transform');
+      camTo(cx0, cy0, 1);
       return;
     }
     svg.classList.add('spotlighting');
-    nodeEls[id].classList.add('spot');
-    const n = byId[id];
-    cam.setAttribute('transform',
-      'translate(' + cx0 + ' ' + cy0 + ') scale(' + zoom + ') translate(' +
-      (-n.cx) + ' ' + (-n.cy) + ')');
+    ids.forEach(id => nodeEls[id] && nodeEls[id].classList.add('spot'));
+
+    const ns = ids.map(id => byId[id]).filter(Boolean);
+    const xs = ns.map(n => n.cx), ys = ns.map(n => n.cy);
+    const minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    const minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+
+    let zoom, bias = 0;
+    if (ns.length === 1) {
+      zoom = ns[0].kind === 'notable' ? 2.5 : 3.0;
+    } else {
+      const pad = 520;
+      zoom = Math.min(vb[2] / (maxX - minX + pad * 2),
+                      vb[3] / (maxY - minY + pad * 2), 2.0);
+      // a group is wider than one node, so nudge it left of the tooltip column
+      // (~165 screen px, converted back into viewBox units at this zoom)
+      bias = 550 / zoom;
+    }
+    camTo((minX + maxX) / 2 + bias, (minY + maxY) / 2, zoom);
   }
 
+  camTo(cx0, cy0, 1);   // seed the transform before the first slide renders
+
   // --------------------------------------------------------------- slides ---
-  // slide 0 is the whole tree, then one slide per node.
-  // default walk: the notables only, left to right across the tree
-  const order = (ORDER && ORDER.length ? ORDER : tree.nodes
+  // slide 0 is the wide shot, then one slide per ORDER entry.
+  const walk = (ORDER && ORDER.length ? ORDER : tree.nodes
     .filter(n => n.kind === 'notable')
     .sort((a, b) => a.cx - b.cx)
-    .map(n => n.id)).filter(id => byId[id]);
+    .map(n => n.id))
+    .map(e => (Array.isArray(e) ? e : [e]).filter(id => byId[id]))
+    .filter(ids => ids.length);
 
-  const slides = [{ id: null }].concat(order.map(id => ({ id })));
+  const slides = [{ ids: [] }].concat(walk.map(ids => ({ ids })));
   const caption = document.getElementById('caption');
   document.getElementById('tot').textContent = slides.length;
   let cur = -1;
@@ -302,16 +381,18 @@
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur) return;
     cur = i;
-    const s = slides[cur];
-    setPopup(s.id);
-    show(s.id, s.id ? (byId[s.id].kind === 'notable' ? 2.5 : 3.0) : 1);
+    const ids = slides[cur].ids;
+    setPopup(ids);
+    show(ids);
 
-    if (!s.id) {
+    if (!ids.length) {
       caption.classList.remove('show');
       caption.innerHTML = '';
     } else {
-      const lines = NOTES[s.id] || [];
-      caption.innerHTML = '<h2>' + esc(byId[s.id].name) + '</h2>' +
+      // notes hang off the first node on the slide
+      const lines = NOTES[ids.join('+')] || NOTES[ids[0]] || [];
+      caption.innerHTML =
+        '<h2>' + esc(ids.map(id => byId[id].name).join(' & ')) + '</h2>' +
         (lines.length ? '<div class="slot">' +
           lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>' : '');
       caption.classList.add('show');
