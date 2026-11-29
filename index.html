@@ -43,6 +43,24 @@
   svg#tree.spotlighting #bg { opacity: .4; }
   g.node, .connections, #bg { transition: opacity .5s; }
 
+  /* opening title: white on red, yellow underneath, tree pushed right */
+  #title {
+    position: fixed; left: 5vw; top: 50%; transform: translateY(-50%);
+    z-index: 45; display: none; user-select: none;
+  }
+  #title.show { display: block; }
+  #title .t1 {
+    display: inline-block; background: #c0241f; color: #fff;
+    font-size: clamp(46px, 13.5vh, 132px); font-weight: 800;
+    line-height: 1.04; letter-spacing: .01em; padding: .05em .18em;
+    border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.65);
+  }
+  #title .t2 {
+    color: #f3c623; font-size: clamp(46px, 13.5vh, 132px); font-weight: 800;
+    line-height: 1.04; letter-spacing: .01em; margin-top: .08em;
+    text-shadow: 0 4px 18px #000;
+  }
+
   /* node name + an empty slot for whatever you tell me to put there */
   #caption {
     position: fixed; left: 4vw; bottom: 12vh; z-index: 30;
@@ -295,6 +313,7 @@
 <div id="boot">loading…</div>
 <div id="stage"></div>
 <div id="caption"></div>
+<div id="title"><div class="t1">MASSIVE</div><div class="t2">CHANGES</div></div>
 <div class="popup" id="popup"></div>
 <div id="cmp">
   <div class="cmpside left">
@@ -676,11 +695,12 @@
       (-x) + ' ' + (-y) + ')');
   }
 
-  function show(ids) {
+  function show(ids, titleShift) {
     Object.values(nodeEls).forEach(g => g.classList.remove('spot'));
     if (!ids || !ids.length) {
       svg.classList.remove('spotlighting');
-      camTo(cx0, cy0, 1);
+      // nudge the wheel right so the opening title has room on the left
+      camTo(cx0 - (titleShift ? 760 : 0), cy0, 1);
       return;
     }
     svg.classList.add('spotlighting');
@@ -799,7 +819,8 @@
     if (s.cmp) showCompare(s.cmp, s.cmpIndex);
 
     setPopup(ids);
-    show(ids);
+    show(ids, cur === 0);
+    document.getElementById('title').classList.toggle('show', cur === 0);
 
     if (!ids.length) {
       caption.classList.remove('show');
