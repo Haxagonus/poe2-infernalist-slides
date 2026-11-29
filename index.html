@@ -3,28 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Infernalist — What Changed</title>
+<title>Infernalist</title>
 <style>
   @font-face { font-family: FontinSmallCaps; src: url('assets/fonts/fontin-smallcaps.woff') format('woff'); font-display: swap; }
   @font-face { font-family: FontinRegular;   src: url('assets/fonts/fontin-regular.woff')   format('woff'); font-display: swap; }
-  @font-face { font-family: OptimusPrinceps; src: url('assets/fonts/optimus-princeps-semibold.ttf') format('truetype'); font-display: swap; }
 
   :root {
     --page: #0d0d0d;
-    --surface: #1a1a19;
-    --surface-2: #121211;
     --ink: #ffffff;
-    --ink-2: #c3c2b7;
     --muted: #898781;
-    --grid: #2c2c2a;
     --border: rgba(255,255,255,0.10);
-    --accent: #c98500;        /* amber — headings & marks */
-    --ember: #d95926;         /* infernalist orange */
-    --blue: #3987e5;
-    --good: #0ca30c;
-    --bad: #e66767;
-    --mod: #8888ff;           /* poe2 magic-blue mod text */
-    --title: #f9e6ca;         /* poe2 passive popup title */
+    --ember: #d95926;
+    --mod: #8888ff;
+    --title: #f9e6ca;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
@@ -35,63 +26,48 @@
     overflow: hidden;
   }
 
-  /* ---------- slide frame ---------- */
-  .slide {
-    position: absolute; inset: 0;
-    display: none;
-    padding: 4.5vh 5vw;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2vh;
-  }
-  .slide.active { display: flex; }
-  .slide.wide { padding: 3vh 3vw; }
-  .eyebrow {
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: clamp(11px, 1.3vh, 14px);
-    font-weight: 600;
-  }
-  h1 { font-size: clamp(34px, 6.5vh, 64px); font-weight: 750; line-height: 1.08; text-wrap: balance; }
-  h2 { font-size: clamp(22px, 4.2vh, 40px); font-weight: 700; line-height: 1.12; text-wrap: balance; max-width: 26ch; }
-  h3 { font-size: clamp(14px, 2vh, 18px); }
-  .sub  { color: var(--ink-2); font-size: clamp(15px, 2.1vh, 20px); max-width: 62ch; line-height: 1.5; }
-  .big  { font-size: clamp(16px, 2.3vh, 22px); color: var(--ink); max-width: 58ch; line-height: 1.55; }
-  .foot { color: var(--muted); font-size: clamp(12px, 1.6vh, 15px); max-width: 80ch; line-height: 1.45; }
-  strong { color: var(--accent); font-weight: 650; }
-
-  /* ---------- the tree ---------- */
-  .treewrap { position: relative; flex: 1; min-height: 0; display: flex; gap: 2vw; }
-  .treebox {
-    position: relative; flex: 1; min-width: 0;
-    background: radial-gradient(ellipse at 50% 45%, #241410 0%, #0d0d0d 70%);
-    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
-  }
+  /* one full-bleed stage; the tree lives here and never re-mounts */
+  #stage { position: absolute; inset: 0; }
   svg#tree { display: block; width: 100%; height: 100%; }
-  #cam { transition: transform 620ms cubic-bezier(.4,0,.2,1); }
+  #cam { transition: transform 700ms cubic-bezier(.4,0,.2,1); }
   .connections path, .connections line { fill: none; stroke: #6b6b6b; stroke-width: 12; }
   .connections .black { stroke: #000; stroke-width: 3; }
   image.circle-image { clip-path: circle(50%); }
   .hit { fill: transparent; cursor: pointer; }
-  .halo { fill: none; stroke: var(--ember); stroke-width: 0; opacity: 0; transition: opacity .3s, stroke-width .3s; }
+  .halo { fill: none; stroke: var(--ember); stroke-width: 0; opacity: 0;
+          transition: opacity .35s, stroke-width .35s; }
   g.node.spot .halo { opacity: 1; stroke-width: 14; filter: drop-shadow(0 0 22px var(--ember)); }
   g.node.hover .halo { opacity: .85; stroke-width: 9; }
-  /* when a slide spotlights one node, push the rest back */
-  svg#tree.spotlighting g.node:not(.spot) { opacity: .28; }
+  svg#tree.spotlighting g.node:not(.spot) { opacity: .25; }
   svg#tree.spotlighting .connections { opacity: .3; }
-  svg#tree.spotlighting #bg { opacity: .35; }
-  g.node, .connections, #bg { transition: opacity .45s; }
-  g.node.changed .ring { stroke: var(--ember); stroke-width: 10; fill: none; opacity: .9; }
+  svg#tree.spotlighting #bg { opacity: .4; }
+  g.node, .connections, #bg { transition: opacity .5s; }
 
-  /* ---------- poe2db-style popup ---------- */
+  /* node name + an empty slot for whatever you tell me to put there */
+  #caption {
+    position: fixed; left: 4vw; bottom: 12vh; z-index: 30;
+    max-width: 44vw; opacity: 0; transition: opacity .4s;
+  }
+  #caption.show { opacity: 1; }
+  #caption h2 {
+    font-family: FontinSmallCaps, Verdana, serif; color: var(--title);
+    font-size: clamp(26px, 5vh, 52px); line-height: 1.1; font-weight: 400;
+    text-shadow: 0 2px 14px #000, 0 0 30px #000;
+  }
+  #caption .slot {
+    margin-top: 1.4vh; display: flex; flex-direction: column; gap: .9vh;
+  }
+  #caption .slot p {
+    font-size: clamp(15px, 2.2vh, 21px); line-height: 1.5; color: var(--ink);
+    text-shadow: 0 2px 12px #000, 0 0 24px #000;
+  }
+
+  /* poe2db-style hover popup */
   .popup {
     position: fixed; z-index: 60; pointer-events: none;
     width: 420px; max-width: 46vw;
-    background: rgba(0,0,0,.92);
-    border: 1px solid #2b2b2b;
-    text-align: center;
-    font-family: FontinRegular, Verdana, sans-serif;
+    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
+    text-align: center; font-family: FontinRegular, Verdana, sans-serif;
     opacity: 0; transition: opacity .12s;
     box-shadow: 0 10px 40px rgba(0,0,0,.8);
   }
@@ -109,10 +85,7 @@
   .popup .body { padding: .5em 1.1em .8em; line-height: 1.35; }
   .popup .mod { color: var(--mod); font-size: 15px; margin: .18em 0; }
   .popup .sep { height: 8px; margin: 6px 0; background: url('assets/ui/separator.webp') center no-repeat; }
-  .popup .meta { color: var(--muted); font-size: 12.5px; letter-spacing: .04em; }
-  .popup .icon {
-    position: relative; width: 100px; height: 100px; margin: 2px auto 6px;
-  }
+  .popup .icon { position: relative; width: 100px; height: 100px; margin: 2px auto 6px; }
   .popup .icon.basic { width: 60px; height: 60px; }
   .popup .icon .frame { position: absolute; inset: 0; background-size: 100% 100%; }
   .popup .icon.notable .frame { background-image: url('assets/ui/frame-large.webp'); }
@@ -121,88 +94,6 @@
   .popup .icon.notable img { left: 16px; top: 16px; width: 68px; height: 68px; }
   .popup .icon.basic   img { left: 10px; top: 10px; width: 40px; height: 40px; }
 
-  /* ---------- side panels ---------- */
-  .panel {
-    width: 36vw; max-width: 620px; min-width: 300px;
-    display: flex; flex-direction: column; gap: 1.4vh;
-    /* "safe" keeps overflowing content from being clipped at the top */
-    justify-content: safe center;
-    overflow-y: auto; padding-right: .5vw;
-  }
-  .panel.top { justify-content: flex-start; }
-  .panel::-webkit-scrollbar { width: 6px; }
-  .panel::-webkit-scrollbar-thumb { background: #3a3a38; border-radius: 3px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; padding: 1.6vh 1.2vw;
-  }
-  .card.then { border-left: 3px solid var(--muted); }
-  .card.now  { border-left: 3px solid var(--ember); }
-  .card .lbl {
-    color: var(--muted); text-transform: uppercase; letter-spacing: .14em;
-    font-size: 11px; font-weight: 600; margin-bottom: .8vh;
-  }
-  .card.now .lbl { color: var(--ember); }
-  .modline {
-    font-family: FontinRegular, Verdana, sans-serif;
-    color: var(--mod); font-size: clamp(14px, 1.95vh, 18px);
-    line-height: 1.4; margin: .35em 0;
-  }
-  .modline.gone { color: #6a6a7a; text-decoration: line-through; text-decoration-color: #555; }
-  ins { background: rgba(217,89,38,.22); color: #ffb48a; text-decoration: none;
-        padding: 0 .22em; border-radius: 3px; font-weight: 700; }
-  del { color: #70707f; text-decoration: line-through; padding: 0 .18em; }
-  .note { color: var(--ink-2); font-size: clamp(14px, 1.9vh, 17px); line-height: 1.5; }
-
-  .pill {
-    display: inline-flex; align-items: center; gap: .45em;
-    background: rgba(217,89,38,.14); border: 1px solid rgba(217,89,38,.4);
-    color: #ffb48a; border-radius: 999px; padding: .25em .8em;
-    font-size: clamp(11px, 1.5vh, 13px); font-weight: 600;
-    text-transform: uppercase; letter-spacing: .1em;
-  }
-  .pill.grey { background: rgba(255,255,255,.05); border-color: var(--border); color: var(--muted); }
-
-  /* ---------- timeline ---------- */
-  .tl { display: flex; align-items: stretch; gap: 0; margin-top: 2vh; }
-  .tl .step { flex: 1; position: relative; padding: 0 .6vw; }
-  .tl .bar { height: 6px; border-radius: 3px; background: var(--grid); margin-bottom: 1.6vh; }
-  .tl .step.hot .bar { background: var(--ember); box-shadow: 0 0 16px rgba(217,89,38,.6); }
-  .tl .date { color: var(--muted); font-size: clamp(11px,1.5vh,13px); font-variant-numeric: tabular-nums; }
-  .tl .ver  { color: var(--ink); font-size: clamp(15px,2.2vh,21px); font-weight: 700; margin: .3vh 0; }
-  .tl .cnt  { color: var(--ember); font-size: clamp(12px,1.7vh,15px); font-weight: 600; }
-  .tl .step.cold .cnt { color: var(--muted); font-weight: 400; }
-
-  /* ---------- node grid ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1vh 1vw; }
-  .gnode {
-    display: flex; gap: .7vw; align-items: center;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; padding: .9vh .8vw; cursor: pointer;
-  }
-  .gnode:hover { border-color: var(--ember); }
-  .gnode .ic { position: relative; width: 56px; height: 56px; flex: 0 0 56px; }
-  .gnode .ic .frame { position: absolute; inset: 0; background-size: 100% 100%;
-                      background-image: url('assets/ui/frame-large.webp'); }
-  .gnode .ic.basic .frame { background-image: url('assets/ui/frame-small.webp'); }
-  .gnode .ic img { position: absolute; left: 9px; top: 9px; width: 38px; height: 38px; border-radius: 50%; }
-  .gnode .ic.basic img { left: 13px; top: 13px; width: 30px; height: 30px; }
-  .gnode .nm { font-family: FontinSmallCaps, Verdana, sans-serif; color: var(--title);
-               font-size: clamp(14px,1.95vh,17px); line-height: 1.15; }
-  .gnode .tag { color: var(--muted); font-size: 11.5px; letter-spacing: .06em; }
-  .gnode.touched .tag { color: var(--ember); }
-
-  /* ---------- version scrubber ---------- */
-  .scrub { display: flex; align-items: center; gap: .8vw; flex-wrap: wrap; }
-  .scrub button {
-    background: var(--surface); border: 1px solid var(--border); color: var(--ink-2);
-    border-radius: 6px; padding: .5vh .8vw; cursor: pointer;
-    font-size: clamp(12px,1.6vh,14px); font-variant-numeric: tabular-nums;
-  }
-  .scrub button:hover { border-color: var(--accent); color: var(--ink); }
-  .scrub button.on { background: rgba(217,89,38,.18); border-color: var(--ember); color: #ffb48a; font-weight: 650; }
-
-  /* ---------- nav / chrome ---------- */
   .nav {
     position: fixed; bottom: 2.2vh; right: 2.5vw; z-index: 40;
     display: flex; align-items: center; gap: 14px;
@@ -211,11 +102,11 @@
   }
   .nav button {
     width: 40px; height: 40px; border-radius: 50%;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--ink-2); font-size: 18px; cursor: pointer;
+    background: #1a1a19; border: 1px solid var(--border);
+    color: #c3c2b7; font-size: 18px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
-  .nav button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+  .nav button:hover:not(:disabled) { color: var(--ember); border-color: var(--ember); }
   .nav button:disabled { opacity: .35; cursor: default; }
   .hint { position: fixed; bottom: 2.2vh; left: 2.5vw; z-index: 40; color: var(--muted); font-size: 13px; }
   body.chroma { background: #00b140 !important; }
@@ -225,43 +116,51 @@
   body.laser-on, body.laser-on * { cursor: none !important; }
   #boot { position: fixed; inset: 0; display: grid; place-items: center;
           color: var(--muted); font-size: 15px; text-align: center; padding: 2rem; z-index: 90; }
-  #boot code { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
-  ul.tight { padding-left: 1.2em; display: flex; flex-direction: column; gap: 1.1vh; }
-  ul.tight li { color: var(--ink-2); font-size: clamp(14px, 2vh, 19px); line-height: 1.45; max-width: 62ch; }
-  ul.tight li::marker { color: var(--accent); }
+  #boot code { color: var(--ember); font-family: ui-monospace, Consolas, monospace; }
 </style>
 </head>
 <body>
 
-<div id="boot">loading tree data…</div>
-<main id="deck"></main>
-
+<div id="boot">loading…</div>
+<div id="stage"></div>
+<div id="caption"></div>
 <div class="popup" id="popup"></div>
 <canvas id="laser"></canvas>
 
-<div class="hint">← → slides · <b>T</b> tree · <b>G</b> green screen · <b>L</b> laser</div>
+<div class="hint">← → · <b>G</b> green screen · <b>L</b> laser</div>
 <div class="nav">
-  <button id="prev" aria-label="Previous slide">‹</button>
+  <button id="prev" aria-label="Previous">‹</button>
   <span><span id="cur">1</span> / <span id="tot">1</span></span>
-  <button id="next" aria-label="Next slide">›</button>
+  <button id="next" aria-label="Next">›</button>
 </div>
 
 <script>
 (async function () {
-  // ---------------------------------------------------------------- data ---
-  const J = async p => (await fetch(p, { cache: 'no-store' })).json();
-  let tree, changes, patches, commentary, versions = {};
+
+  // =========================================================================
+  // SLIDE CONTENT — the only thing you edit.
+  //
+  // Key is the node id. Each string becomes one paragraph under the node name.
+  // Leave an array empty and the slide shows just the name + the zoom.
+  // Tell me what goes on a slide and I'll fill it in here.
+  // =========================================================================
+  const NOTES = {
+    // "18348": ["first line", "second line"],
+  };
+
+  // Slide order. Default: the 11 notables left to right, then the 11 small nodes.
+  // Say the word and I'll reorder, drop the small nodes, or group them.
+  const ORDER = null;   // or e.g. ["18348", "36564", "24039", ...]
+
+  // =========================================================================
+
+  let tree;
   try {
-    [tree, changes, patches, commentary] = await Promise.all([
-      J('data/nodes.json'), J('data/changes.json'),
-      J('data/patches.json'), J('data/commentary.json'),
-    ]);
-    await Promise.all(changes.versions.map(async v => { versions[v.date] = await J(v.file); }));
+    tree = await (await fetch('data/nodes.json', { cache: 'no-store' })).json();
   } catch (err) {
     document.getElementById('boot').innerHTML =
-      'Could not load <code>data/*.json</code>.<br><br>' +
-      'This page needs a local server (file:// blocks fetch).<br>' +
-      'Run <code>python serve.py</code> in the project folder.<br><br>' +
+      'Could not load <code>data/nodes.json</code>.<br><br>' +
+      'Needs a local server. Run <code>python serve.py</code>.<br><br>' +
       '<span style="opacity:.6">' + String(err) + '</span>';
     return;
   }
@@ -270,58 +169,8 @@
   const esc = s => String(s).replace(/[&<>"]/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const byId = Object.fromEntries(tree.nodes.map(n => [n.id, n]));
-  const live = versions[changes.versions[changes.versions.length - 1].date];
-  const eraFor = date => (patches.eras || []).find(e => date >= e.from && date <= e.to);
-  const transKey = t => t.from + '->' + t.to;
-  const hot = changes.transitions.filter(t => t.change_count > 0);
 
-  // ------------------------------------------------------- word-level diff ---
-  // LCS over whitespace tokens, so "10 % lost" -> "50 % lost" marks just the 50.
-  function diffWords(a, b) {
-    const A = String(a).split(/(\s+)/), B = String(b).split(/(\s+)/);
-    const m = A.length, n = B.length;
-    const L = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
-    for (let i = m - 1; i >= 0; i--)
-      for (let j = n - 1; j >= 0; j--)
-        L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-    let i = 0, j = 0, out = '';
-    const wrap = (tag, buf) => buf.trim() ? '<' + tag + '>' + esc(buf) + '</' + tag + '>' : esc(buf);
-    let delBuf = '', insBuf = '';
-    const flush = () => {
-      if (delBuf) { out += wrap('del', delBuf); delBuf = ''; }
-      if (insBuf) { out += wrap('ins', insBuf); insBuf = ''; }
-    };
-    while (i < m && j < n) {
-      if (A[i] === B[j]) { flush(); out += esc(A[i]); i++; j++; }
-      else if (L[i + 1][j] >= L[i][j + 1]) { delBuf += A[i++]; }
-      else { insBuf += B[j++]; }
-    }
-    while (i < m) delBuf += A[i++];
-    while (j < n) insBuf += B[j++];
-    flush();
-    return out;
-  }
-
-  // Pair old/new mod lines by best token overlap so the diff lines up sensibly.
-  function pairMods(oldM, newM) {
-    const used = new Set(), pairs = [];
-    newM.forEach(nm => {
-      const nt = new Set(nm.toLowerCase().split(/\s+/));
-      let best = -1, bestScore = 0;
-      oldM.forEach((om, k) => {
-        if (used.has(k)) return;
-        const ot = om.toLowerCase().split(/\s+/);
-        const score = ot.filter(w => nt.has(w)).length / Math.max(ot.length, nt.size);
-        if (score > bestScore) { bestScore = score; best = k; }
-      });
-      if (best >= 0 && bestScore >= 0.34) { used.add(best); pairs.push([oldM[best], nm]); }
-      else pairs.push([null, nm]);
-    });
-    oldM.forEach((om, k) => { if (!used.has(k)) pairs.push([om, null]); });
-    return pairs;
-  }
-
-  // --------------------------------------------------------------- the tree ---
+  // ------------------------------------------------------------- the tree ---
   const NS = 'http://www.w3.org/2000/svg';
   const vb = tree.viewbox, bb = tree.background_box;
   const svg = document.createElementNS(NS, 'svg');
@@ -392,37 +241,22 @@
     nodeEls[n.id] = g;
   });
   cam.appendChild(gNodes);
+  document.getElementById('stage').appendChild(svg);
 
-  // ------------------------------------------------------------- the popup ---
+  // --------------------------------------------------------------- popup ---
   const popup = document.getElementById('popup');
-  let activeVersion = live.date;
-
-  function nodeAt(id, date) {
-    const v = versions[date] || live;
-    return (v.nodes || []).find(n => n.id === id);
-  }
-  function popupHTML(id, date) {
-    const geo = byId[id], rec = nodeAt(id, date) || {};
-    const kind = geo.kind === 'notable' ? 'notable' : 'basic';
-    const mods = (rec.mods || []).map(m => '<div class="mod">' + esc(m) + '</div>').join('');
-    const era = eraFor(date);
-    return '<div class="hdr">' + esc(rec.name || geo.name) + '</div>' +
-           '<div class="body">' +
-             '<div class="icon ' + kind + '"><div class="frame"></div>' +
-             '<img src="' + esc(geo.icon) + '" alt=""></div>' +
-             '<div class="sep"></div>' + (mods || '<div class="mod">—</div>') +
-             '<div class="sep"></div>' +
-             '<div class="meta">' + esc(date) + (era ? ' · ' + esc(era.label) : '') + '</div>' +
-           '</div>';
-  }
-  // A pinned popup survives mouse movement, so a tooltip can stay on screen
-  // while you talk over it. Click a node to pin, Esc / click-away to release.
   let pinned = null;
 
-  function showPopup(id, ev) {
-    popup.innerHTML = popupHTML(id, activeVersion);
-    popup.classList.add('show');
-    movePopup(ev);
+  function popupHTML(id) {
+    const n = byId[id];
+    const kind = n.kind === 'notable' ? 'notable' : 'basic';
+    const mods = (n.mods || []).map(m => '<div class="mod">' + esc(m) + '</div>').join('');
+    return '<div class="hdr">' + esc(n.name) + '</div>' +
+           '<div class="body">' +
+             '<div class="icon ' + kind + '"><div class="frame"></div>' +
+             '<img src="' + esc(n.icon) + '" alt=""></div>' +
+             '<div class="sep"></div>' + (mods || '<div class="mod">—</div>') +
+           '</div>';
   }
   function movePopup(ev) {
     const pad = 16, w = popup.offsetWidth, h = popup.offsetHeight;
@@ -434,26 +268,26 @@
   }
   function pinPopup(id) {
     pinned = id;
-    popup.innerHTML = popupHTML(id, activeVersion);
+    popup.innerHTML = popupHTML(id);
     popup.classList.add('show');
-    // park it beside the node rather than under the cursor
-    const g = nodeEls[id];
-    const r = g ? g.getBoundingClientRect() : null;
+    const r = nodeEls[id] ? nodeEls[id].getBoundingClientRect() : null;
     const w = popup.offsetWidth, h = popup.offsetHeight;
     let x = r ? r.right + 18 : innerWidth - w - 24;
-    let y = r ? r.top + r.height / 2 - h / 2 : 80;
     if (x + w > innerWidth - 8) x = Math.max(8, (r ? r.left : innerWidth) - w - 18);
     popup.style.left = x + 'px';
-    popup.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+    popup.style.top = Math.max(8, Math.min(r ? r.top + r.height / 2 - h / 2 : 80,
+                                           innerHeight - h - 8)) + 'px';
   }
-  function hidePopup() { if (!pinned) popup.classList.remove('show'); }
   function unpin() { pinned = null; popup.classList.remove('show'); }
 
   svg.addEventListener('mouseover', e => {
     const g = e.target.closest('g.node');
     if (!g) return;
     g.classList.add('hover');
-    if (!pinned) showPopup(g.dataset.id, e);
+    if (pinned) return;
+    popup.innerHTML = popupHTML(g.dataset.id);
+    popup.classList.add('show');
+    movePopup(e);
   });
   svg.addEventListener('mousemove', e => {
     if (!pinned && popup.classList.contains('show')) movePopup(e);
@@ -461,274 +295,79 @@
   svg.addEventListener('mouseout', e => {
     const g = e.target.closest('g.node');
     if (g) g.classList.remove('hover');
-    if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('g.node')) hidePopup();
+    if (!pinned && (!e.relatedTarget || !e.relatedTarget.closest ||
+        !e.relatedTarget.closest('g.node'))) popup.classList.remove('show');
   });
   svg.addEventListener('click', e => {
     const g = e.target.closest('g.node');
     if (!g) { unpin(); return; }
     if (pinned === g.dataset.id) unpin(); else pinPopup(g.dataset.id);
-    e.stopPropagation();
   });
 
-  // ------------------------------------------------------- camera / spotlight ---
+  // -------------------------------------------------------------- camera ---
   const cx0 = vb[0] + vb[2] / 2, cy0 = vb[1] + vb[3] / 2;
-  function camera(target, zoom) {
-    if (!target) { cam.removeAttribute('transform'); return; }
-    const t = 'translate(' + cx0 + ' ' + cy0 + ') scale(' + zoom + ') translate(' +
-              (-target.cx) + ' ' + (-target.cy) + ')';
-    cam.setAttribute('transform', t);
-  }
-  function spotlight(ids, zoom) {
+
+  function show(id, zoom) {
     Object.values(nodeEls).forEach(g => g.classList.remove('spot'));
-    if (!ids || !ids.length) {
+    if (!id) {
       svg.classList.remove('spotlighting');
-      camera(null, 1);
+      cam.removeAttribute('transform');
       return;
     }
     svg.classList.add('spotlighting');
-    ids.forEach(id => nodeEls[id] && nodeEls[id].classList.add('spot'));
-    const pts = ids.map(id => byId[id]).filter(Boolean);
-    const c = {
-      cx: pts.reduce((s, p) => s + p.cx, 0) / pts.length,
-      cy: pts.reduce((s, p) => s + p.cy, 0) / pts.length,
-    };
-    camera(c, zoom || 2.1);
-  }
-  function setVersion(date) {
-    activeVersion = date;
-    document.querySelectorAll('.scrub button').forEach(b =>
-      b.classList.toggle('on', b.dataset.date === date));
-    document.querySelectorAll('[data-version-label]').forEach(el => {
-      const era = eraFor(date);
-      const tag = era ? (era.label === 'live' ? era.name : era.label + ' — ' + era.name) : '';
-      el.textContent = date + (tag ? ' · ' + tag : '');
-    });
-    if (pinned) pinPopup(pinned);   // keep a pinned tooltip in sync with the scrubber
+    nodeEls[id].classList.add('spot');
+    const n = byId[id];
+    cam.setAttribute('transform',
+      'translate(' + cx0 + ' ' + cy0 + ') scale(' + zoom + ') translate(' +
+      (-n.cx) + ' ' + (-n.cy) + ')');
   }
 
-  // ------------------------------------------------------------- build deck ---
-  const deck = document.getElementById('deck');
-  const slideMeta = [];   // { el, nodes:[ids], zoom, version }
+  // --------------------------------------------------------------- slides ---
+  // slide 0 is the whole tree, then one slide per node.
+  // default walk: notables left to right, then the small nodes left to right
+  const order = (ORDER && ORDER.length ? ORDER : tree.nodes.slice()
+    .sort((a, b) => a.kind === b.kind ? a.cx - b.cx
+                                      : (a.kind === 'notable' ? -1 : 1))
+    .map(n => n.id)).filter(id => byId[id]);
 
-  function addSlide(html, meta) {
-    const s = document.createElement('section');
-    s.className = 'slide' + (meta && meta.wide ? ' wide' : '');
-    s.innerHTML = html;
-    deck.appendChild(s);
-    slideMeta.push(Object.assign({ el: s, nodes: null, zoom: 1, version: live.date }, meta || {}));
-    return s;
-  }
-
-  const notables = tree.nodes.filter(n => n.kind === 'notable');
-  const totalChanges = hot.reduce((s, t) => s + t.change_count, 0);
-  const firstDate = changes.versions[0].date;
-
-  // 1 — title
-  addSlide(
-    '<div class="eyebrow">Path of Exile 2 · Witch · Ascendancy</div>' +
-    '<h1 style="font-family:OptimusPrinceps,serif;color:var(--title)">Infernalist</h1>' +
-    '<div class="sub">Every balance change poe2db recorded for this ascendancy, ' +
-      'from the Early Access launch to today — pulled from ' +
-      changes.versions.length + ' archived captures between ' +
-      esc(firstDate) + ' and ' + esc(live.date) + '.</div>' +
-    '<div class="big" style="margin-top:1vh"><strong>' + totalChanges + ' real changes</strong> ' +
-      'across <strong>' + hot.length + '</strong> patch boundaries. ' +
-      'The other ' + (changes.transitions.length - hot.length) + ' captures were byte-identical.</div>' +
-    '<div class="foot" style="margin-top:2vh">Hover any node on the next slide for its full tooltip, ' +
-      'exactly as poe2db shows it.</div>');
-
-  // 2 — the full tree
-  addSlide(
-    '<div class="eyebrow">The tree</div>' +
-    '<div class="treewrap">' +
-      '<div class="treebox" data-tree></div>' +
-      '<div class="panel top">' +
-        '<h2 style="font-size:clamp(20px,3.4vh,32px)">All ' + tree.nodes.length + ' nodes</h2>' +
-        '<div class="sub" style="font-size:clamp(13px,1.8vh,16px)">' +
-          notables.length + ' notables, ' + (tree.nodes.length - notables.length) +
-          ' small nodes. Hover for the detailed tooltip.</div>' +
-        '<div class="card"><div class="lbl">Showing data from</div>' +
-          '<div class="note" data-version-label style="font-weight:600;color:var(--ink)"></div>' +
-          '<div class="scrub" style="margin-top:1.2vh">' +
-            changes.versions.map(v => {
-              const e = eraFor(v.date);
-              return '<button data-date="' + v.date + '">' + v.date.slice(2) +
-                     (e ? ' <span style="opacity:.6">' + esc(e.label) + '</span>' : '') + '</button>';
-            }).join('') +
-          '</div>' +
-          '<div class="foot" style="margin-top:1vh">Pick a capture — every tooltip on the ' +
-            'tree switches to how it read on that date.</div>' +
-        '</div>' +
-        '<div class="grid" style="margin-top:.5vh">' +
-          notables.map(n => '<div class="gnode" data-node="' + n.id + '">' +
-            '<div class="ic ' + n.kind + '"><div class="frame"></div>' +
-            '<img src="' + esc(n.icon) + '" alt=""></div>' +
-            '<div><div class="nm">' + esc(n.name) + '</div>' +
-            '<div class="tag">' + (changes.history[n.id] && changes.history[n.id].timeline.length > 1
-              ? (changes.history[n.id].timeline.length - 1) + ' change(s)' : 'never changed') +
-            '</div></div></div>').join('') +
-        '</div>' +
-      '</div>' +
-    '</div>',
-    { wide: true, tree: true });
-
-  // 3 — timeline
-  addSlide(
-    '<div class="eyebrow">Timeline</div>' +
-    '<h2>Three moments actually moved the needle</h2>' +
-    '<div class="tl">' +
-      changes.transitions.map(t => {
-        const era = eraFor(t.to);
-        const meta = patches.transitions[transKey(t)];
-        return '<div class="step ' + (t.change_count ? 'hot' : 'cold') + '">' +
-          '<div class="bar"></div>' +
-          '<div class="date">' + esc(t.to) + '</div>' +
-          '<div class="ver">' + esc(meta ? (meta.patch || meta.label) : (era ? era.label : '—')) + '</div>' +
-          '<div class="cnt">' + (t.change_count ? t.change_count + ' changed' : 'no change') + '</div>' +
-        '</div>';
-      }).join('') +
-    '</div>' +
-    '<div class="sub" style="margin-top:3vh">Between ' + esc(firstDate) + ' and ' + esc(live.date) +
-      ', poe2db\'s Infernalist page was captured ' + changes.versions.length + ' times. ' +
-      'Seven of those captures were identical to the one before — the tree genuinely sat still ' +
-      'for months at a stretch.</div>' +
-    '<ul class="tight" style="margin-top:1vh">' +
-      hot.map(t => {
-        const m = patches.transitions[transKey(t)] || {};
-        return '<li><strong>' + esc(m.patch ? m.patch + ' — ' + m.name : t.to) + '</strong> · ' +
-               t.change_count + ' node' + (t.change_count === 1 ? '' : 's') + ' — ' +
-               esc(m.headline || '') + '</li>';
-      }).join('') +
-    '</ul>');
-
-  // 4+ — a section per patch boundary, then a slide per changed node
-  hot.forEach(t => {
-    const key = transKey(t);
-    const meta = patches.transitions[key] || {};
-    const notes = (commentary.notes || {})[key] || {};
-    const ids = t.changes.map(c => c.id);
-
-    // section opener
-    addSlide(
-      '<div class="eyebrow">' + esc(meta.label || key) + '</div>' +
-      '<h1 style="font-size:clamp(28px,5.4vh,52px)">' +
-        esc(meta.patch ? meta.patch + ' — ' + meta.name : t.to) + '</h1>' +
-      '<div class="big">' + esc(meta.headline || '') + '</div>' +
-      '<div class="sub">' + esc(meta.blurb || '') + '</div>' +
-      '<div class="treewrap" style="margin-top:1vh">' +
-        '<div class="treebox" data-tree></div>' +
-        '<div class="panel top">' +
-          '<div class="pill" style="align-self:flex-start">' + t.change_count + ' nodes changed</div>' +
-          '<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1vh">' +
-            t.changes.map(c => '<div class="gnode touched" data-node="' + c.id + '">' +
-              '<div class="ic ' + ((byId[c.id] || {}).kind || 'notable') + '">' +
-              '<div class="frame"></div><img src="' +
-                esc((byId[c.id] || {}).icon || '') + '" alt=""></div>' +
-              '<div><div class="nm">' + esc(c.name) + '</div>' +
-              '<div class="tag">' + esc(c.type) + '</div></div></div>').join('') +
-          '</div>' +
-          '<div class="foot">Captured ' + esc(t.from) + ' → ' + esc(t.to) + '</div>' +
-        '</div>' +
-      '</div>',
-      { wide: true, tree: true, nodes: ids, zoom: 1.25, version: t.to });
-
-    // one slide per changed node
-    t.changes.forEach((c, i) => {
-      const geo = byId[c.id] || {};
-      const pairs = pairMods(c.old_mods, c.new_mods);
-      const thenHTML = c.old_mods.length
-        ? pairs.filter(p => p[0]).map(p => '<div class="modline' + (p[1] ? '' : ' gone') + '">' +
-            esc(p[0]) + '</div>').join('')
-        : '<div class="modline gone">did not exist</div>';
-      const nowHTML = c.new_mods.length
-        ? pairs.filter(p => p[1]).map(p => '<div class="modline">' +
-            (p[0] ? diffWords(p[0], p[1]) : '<ins>' + esc(p[1]) + '</ins>') + '</div>').join('')
-        : '<div class="modline gone">removed</div>';
-      const note = notes[c.id];
-
-      addSlide(
-        '<div class="eyebrow">' + esc(meta.label || key) + ' · ' + (i + 1) + ' of ' +
-          t.change_count + '</div>' +
-        '<div class="treewrap">' +
-          '<div class="treebox" data-tree></div>' +
-          '<div class="panel">' +
-            '<h2 style="font-family:FontinSmallCaps,serif;color:var(--title);font-size:clamp(22px,3.8vh,36px)">' +
-              esc(c.name) + '</h2>' +
-            '<div style="display:flex;gap:.6vw;flex-wrap:wrap">' +
-              '<span class="pill">' + esc(c.type) + '</span>' +
-              '<span class="pill grey">' + esc(c.kind) + '</span>' +
-              (c.renamed ? '<span class="pill">was “' + esc(c.old_name) + '”</span>' : '') +
-            '</div>' +
-            '<div class="card then"><div class="lbl">Before · ' + esc(t.from) + '</div>' +
-              thenHTML + '</div>' +
-            '<div class="card now"><div class="lbl">After · ' + esc(t.to) + '</div>' +
-              nowHTML + '</div>' +
-            (note ? '<div class="card"><div class="lbl">Notes</div>' +
-                    '<div class="note">' + esc(note) + '</div></div>' : '') +
-          '</div>' +
-        '</div>',
-        { wide: true, tree: true, nodes: [c.id], zoom: 2.6, version: t.to });
-    });
-  });
-
-  // last — never-touched nodes
-  const untouched = tree.nodes.filter(n =>
-    !changes.history[n.id] || changes.history[n.id].timeline.length <= 1);
-  addSlide(
-    '<div class="eyebrow">The other side</div>' +
-    '<h2>What never moved</h2>' +
-    '<div class="sub">' + untouched.length + ' of ' + tree.nodes.length +
-      ' nodes read exactly the same today as they did on ' + esc(firstDate) + '.</div>' +
-    '<div class="grid" style="margin-top:2vh">' +
-      untouched.map(n => '<div class="gnode" data-node="' + n.id + '">' +
-        '<div class="ic ' + n.kind + '"><div class="frame"></div>' +
-        '<img src="' + esc(n.icon) + '" alt=""></div>' +
-        '<div><div class="nm">' + esc(n.name) + '</div>' +
-        '<div class="tag">' + esc((n.mods || [])[0] || '') + '</div></div></div>').join('') +
-    '</div>');
-
-  // ------------------------------------------------------------- navigation ---
-  const slides = slideMeta;
+  const slides = [{ id: null }].concat(order.map(id => ({ id })));
+  const caption = document.getElementById('caption');
   document.getElementById('tot').textContent = slides.length;
   let cur = -1;
 
-  function go(n) {
-    n = Math.max(0, Math.min(slides.length - 1, n));
-    if (n === cur) return;
-    cur = n;
-    slides.forEach((s, i) => s.el.classList.toggle('active', i === cur));
-    const m = slides[cur];
-    // the single <svg> lives on whichever slide is showing
-    const host = m.el.querySelector('[data-tree]');
-    if (host && svg.parentNode !== host) host.appendChild(svg);
-    if (host) {
-      setVersion(m.version || live.date);
-      spotlight(m.nodes, m.zoom);
-    }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    cur = i;
+    const s = slides[cur];
     unpin();
+    show(s.id, s.id ? (byId[s.id].kind === 'notable' ? 2.5 : 3.0) : 1);
+
+    if (!s.id) {
+      caption.classList.remove('show');
+      caption.innerHTML = '';
+    } else {
+      const lines = NOTES[s.id] || [];
+      caption.innerHTML = '<h2>' + esc(byId[s.id].name) + '</h2>' +
+        (lines.length ? '<div class="slot">' +
+          lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>' : '');
+      caption.classList.add('show');
+    }
+
     document.getElementById('cur').textContent = cur + 1;
     history.replaceState(null, '', '#' + (cur + 1));
     document.getElementById('prev').disabled = cur === 0;
     document.getElementById('next').disabled = cur === slides.length - 1;
   }
 
-  const treeSlideIndex = slides.findIndex(s => s.tree);
   const h = parseInt(location.hash.slice(1), 10);
   go(h >= 1 && h <= slides.length ? h - 1 : 0);
-
-  // ?pin=<node id> deep-links straight to a node with its tooltip already open
-  const wanted = new URLSearchParams(location.search).get('pin');
-  if (wanted && byId[wanted]) {
-    if (!slides[cur].tree) go(treeSlideIndex);
-    requestAnimationFrame(() => { spotlight([wanted], 2.4); pinPopup(wanted); });
-  }
 
   addEventListener('keydown', e => {
     if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { go(cur + 1); e.preventDefault(); }
     if (['ArrowLeft', 'PageUp'].includes(e.key)) { go(cur - 1); e.preventDefault(); }
     if (e.key === 'Home') go(0);
     if (e.key === 'End') go(slides.length - 1);
-    if (e.key === 't' || e.key === 'T') go(treeSlideIndex);
     if (e.key === 'Escape') unpin();
     if (e.key === 'g' || e.key === 'G') document.body.classList.toggle('chroma');
     if (e.key === 'l' || e.key === 'L') toggleLaser();
@@ -736,22 +375,7 @@
   document.getElementById('prev').addEventListener('click', () => go(cur - 1));
   document.getElementById('next').addEventListener('click', () => go(cur + 1));
 
-  // click a node card -> jump to its change slide, or just spotlight it
-  addEventListener('click', e => {
-    const card = e.target.closest('[data-node]');
-    if (card) {
-      const id = card.dataset.node;
-      const target = slides.findIndex((s, i) =>
-        i > 0 && s.nodes && s.nodes.length === 1 && s.nodes[0] === id);
-      if (target >= 0) go(target);
-      else spotlight([id], 2.4);
-      return;
-    }
-    const vbtn = e.target.closest('.scrub button');
-    if (vbtn) setVersion(vbtn.dataset.date);
-  });
-
-  // ------------------------------------------------------------------ laser ---
+  // ---------------------------------------------------------------- laser ---
   const laser = document.getElementById('laser');
   const lctx = laser.getContext('2d');
   const TRAIL_MS = 420;

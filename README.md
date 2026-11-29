@@ -1,84 +1,46 @@
-# Infernalist — what changed
+# Infernalist slides
 
-A poe2db-style interactive ascendancy tree, wrapped in a slide deck about how the
-Infernalist's nodes changed patch to patch.
+A poe2db-style Infernalist ascendancy tree that you walk node by node, one slide at a
+time. Skeleton only - the slide text is empty until you say what goes on each one.
 
-Everything is local: the tree art, the node icons, the popup chrome and the Fontin
-fonts are all downloaded, so the deck works with no network.
+Everything is local (tree art, node icons, popup chrome, Fontin fonts), so it runs offline.
 
 ## Run it
 
-```
-python serve.py
-```
+    python serve.py
 
-Opens <http://localhost:8772/>. (Needs a server — the page fetches `data/*.json`,
-which `file://` blocks.)
+Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.json.
 
 ## Controls
 
 | Key | Does |
 | --- | --- |
-| `←` `→` / space | previous / next slide |
-| `T` | jump to the full tree |
-| click a node | pin its tooltip open (click again or `Esc` to release) |
-| `G` | green-screen background for OBS chroma key |
-| `L` | laser pointer |
-| `Home` / `End` | first / last slide |
+| left / right arrow, space | previous / next slide |
+| click a node | pin its tooltip open (click again or Esc to release) |
+| G | green-screen background for OBS chroma key |
+| L | laser pointer |
+| Home / End | first / last slide |
 
-`http://localhost:8772/?pin=13174#2` deep-links to a node with its tooltip already open.
+## Slides
 
-## What's in the deck
+- Slide 1 - the whole tree, no text.
+- Slides 2-23 - one per node, zoomed in with the rest of the tree dimmed. Ordered left to
+  right across the tree, so the Beidat's nodes and Altered Flesh come first.
 
-1. Title
-2. **The tree** — all 22 nodes, hover for the full poe2db tooltip. The version
-   scrubber rewrites every tooltip to how it read on that capture date.
-3. Timeline of all 11 captures
-4. A section per patch boundary that actually changed something, then one slide
-   per changed node with a before/after word-level diff
-5. The nodes that never moved
+## Adding content
 
-## Where the data comes from
+Top of the script block in index.html:
 
-poe2db renders each ascendancy as one inline `<svg id="passive_skill_tree">`: a
-3000×3000 background illustration, the connection geometry, and per node an icon
-plus a `data-hover` URL serving the tooltip HTML. History comes from the Wayback
-Machine's captures of the same page — node ids are stable across patches, which is
-what makes a real diff possible.
+    const NOTES = {
+      "18348": ["first line", "second line"],
+    };
+    const ORDER = null;   // or ["18348", "36564", ...] to set your own slide order
 
-```
-scrape/scrape_poe2db.py    live page -> assets/ + data/nodes.json (tooltips, geometry)
-scrape/scrape_history.py   every Wayback capture -> data/versions/*.json
-scrape/build_diff.py       versions -> data/changes.json
-```
+Node ids are in data/nodes.json. Tell me what you want on a slide and I'll put it here.
 
-Re-run in that order to refresh. `scrape/.cache/` holds the raw archived HTML so
-reruns don't re-hit the Wayback Machine.
+## Where the tree comes from
 
-Mods are compared as a multiset, so poe2db merely reordering a node's lines is
-reported as "reordered" and never as a balance change.
+python scrape/scrape_poe2db.py Infernalist
 
-### Another ascendancy
-
-```
-python scrape/scrape_poe2db.py Chronomancer
-python scrape/scrape_history.py Chronomancer
-python scrape/build_diff.py
-```
-
-## Files you edit by hand
-
-- **`data/commentary.json`** — your talking points, keyed by transition then node id.
-  Empty strings render nothing, so fill them in as you go. The slide already shows
-  the old vs new wording; this is for the *why*.
-- **`data/patches.json`** — patch labels and the blurb on each section opener.
-  Capture dates are when the Wayback Machine crawled poe2db, **not** when the patch
-  shipped, so the era labels are a best guess — check them before recording.
-
-## Caveats
-
-- Node positions come from the current tree for every version, so the layout stays
-  put while you scrub. Early captures had a slightly different viewbox (2836 vs
-  3000); names and mod text are per-version and exact.
-- Only what poe2db published is here. A change made and reverted between two
-  captures is invisible.
+pulls the live poe2db page: the background illustration, connection geometry, node icons
+and each node's tooltip. Pass another ascendancy name to do the same for it.
