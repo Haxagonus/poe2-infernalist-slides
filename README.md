@@ -24,7 +24,7 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 
 - Slide 1 - title card: white MASSIVE on a red block over yellow CHANGES, with the
   wheel pushed right for balance. Edit the words in the `#title` markup.
-- Slides 2-10 - Altered Flesh, Beidat's Gaze, Beidat's Will, Beidat's Hand,
+- Slides 2-10 - Beidat's Gaze, Beidat's Will, Beidat's Hand, Altered Flesh,
   Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
   Bringer of Flame, Pyromantic Pact. Four of them carry a status line from NOTES -
   unchanged, changed or removed.
