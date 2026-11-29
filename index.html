@@ -367,6 +367,7 @@
     { circle: [1], right: 'assets/reference/covenant-of-beidat-1.0.png' },
     { circle: [1], right: 'assets/reference/covenant-of-ghorr-1.0.png' },
     { circle: [1], right: 'assets/reference/covenant-of-ktash-1.0.png' },
+    { circle: [], right: null, note: 'Spell Totem changes' },
   ];
 
   // Slide order. A string is one node on a slide; an array puts several on the
@@ -619,8 +620,10 @@
       ? '<div class="cmpstack">' +
           imgs.map(src => '<img src="' + esc(src) + '" alt="">').join('') +
         '</div>'
-      : '<div class="cmpph">Screenshot <b>' + (index + 1) + '</b> of ' +
-        COMPARE.length + ' goes here.<br>Send it over and I will drop it in.</div>';
+      : '<div class="cmpph">' +
+        (c.note ? '<b>' + esc(c.note) + '</b><br>' : '') +
+        'Screenshot ' + (index + 1) + ' of ' + COMPARE.length +
+        ' goes here.<br>Send it over and I will drop it in.</div>';
   }
 
   const caption = document.getElementById('caption');

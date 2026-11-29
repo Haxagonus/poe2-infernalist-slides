@@ -26,7 +26,7 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 - Slides 2-10 - Altered Flesh, Beidat's Gaze, Beidat's Will, Beidat's Hand,
   Demonic Possession + Mastered Darkness, Loyal Hellhound, Grinning Immolation,
   Bringer of Flame, Pyromantic Pact.
-- Slides 11-18 - the in-game tree screenshot on the left with every notable numbered,
+- Slides 11-19 - the in-game tree screenshot on the left with every notable numbered,
   and screenshots on the right. Driven entirely by COMPARE, so adding an entry adds a
   slide. Currently: 3 Pyromantic Pact, the same again with Archmage stacked under it,
   5 Demon Magus (+ gem bar), 4 and 8 Summon Infernal Hound, then 1 Infernal Covenant
@@ -73,7 +73,8 @@ zoomed to fit. VERSIONS gives a node two stacked tooltips - the first key render
 highlighted, the rest dimmed; `null` falls back to the scraped 0.5 text, and
 `{ img: "..." }` shows a real screenshot instead. COMPARE drives every slide from 11 on:
 `circle` is the list of numbers to ring in red, `right` is the screenshot beside it -
-either one path or a list of paths, which stack top to bottom.
+either one path or a list of paths, which stack top to bottom. An optional `note`
+labels a slide that has no screenshot yet.
 
 Everything poe2db serves is 0.5 data (their page banner says 0.5.0), so any 1.0 line
 has to come from you.
