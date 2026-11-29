@@ -82,7 +82,8 @@ path, or a list, stacked top to bottom. A list entry can also be an object:
 
 `htmlFile` inlines a gem tooltip scraped from poe2db (0.5 data) and styles it to sit
 next to a game capture; `dense` shrinks it when it has too many lines to fit; `before`
-dims the label. `notes` is a list of bullet points shown under the tree - plain HTML, so
+dims the label. An entry with no `img` and no `htmlFile` renders a dashed placeholder.
+`layout: 'row'` puts the panels side by side instead of stacked. `notes` is a list of bullet points shown under the tree - plain HTML, so
 `<b>` works. On the node slides the same thing comes from `NOTES`, keyed by node id
 (or `id+id` for a paired slide), and `EXTRAS` hangs an extra tooltip panel off a node -
 Reverie sits under Demonic Possession that way. An optional `note` labels a slide that has no screenshot yet.

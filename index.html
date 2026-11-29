@@ -171,146 +171,16 @@
     max-width: 100%; min-height: 0; flex: 0 1 auto;
     object-fit: contain; display: block;
   }
-  .cmpitem {
-    display: flex; flex-direction: column; min-height: 0;
-    width: 100%; max-width: 620px;
+  .cmpstack.row { flex-direction: row; align-items: center; gap: 1.2vw; }
+  .cmpstack.row .cmpitem { flex: 1 1 0; max-width: none; }
+  .cmpslot {
+    border: 2px dashed #4a4a4c; border-radius: 10px; color: var(--muted);
+    background: rgba(0,0,0,.82);
+    padding: 7vh 1.5vw; text-align: center; line-height: 1.6;
+    font-size: clamp(12px, 1.7vh, 15px);
   }
-  .cmpitem img { width: 100%; height: auto; }
-  .cmpitem > .lbl {
-    font-family: FontinSmallCaps, Verdana, sans-serif; font-size: 19px;
-    color: var(--ember); margin-bottom: 4px; align-self: flex-start;
-    background: rgba(0,0,0,.75); border-radius: 5px; padding: 0 10px;
-  }
-  .cmpitem.before > .lbl { color: var(--muted); }
-
-  /* poe2db's own gem tooltip markup, restyled to sit next to a game capture */
-  .gemtip {
-    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
-    font-family: FontinRegular, Verdana, sans-serif; text-align: center;
-    min-height: 0; overflow: hidden;
-  }
-  .gemtip .itemHeader {
-    height: 46px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    background: linear-gradient(#1d1d1d, #0c0c0c);
-    border-bottom: 1px solid #2b2b2b;
-  }
-  .gemtip .itemName { color: #1ba29b; font-family: FontinSmallCaps, Verdana, sans-serif;
-                      font-size: 19px; line-height: 1.1; }
-  .gemtip .itemName.typeLine { color: #6e9a97; font-size: 14px; }
-  .gemtip .content { padding: .4em .9em .6em; line-height: 1.26; }
-  .gemtip .property, .gemtip .propertyTag { color: #6e9a97; font-size: 12px; }
-  .gemtip .colourDefault { color: #d6d6d6; }
-  .gemtip .secDescrText, .gemtip .FlavourText {
-    color: #baad85; font-style: italic; font-size: 12px; padding: .2em .5em;
-  }
-  .gemtip .explicitMod, .gemtip .implicitMod, .gemtip .enchantMod {
-    color: var(--mod); font-size: 12px; margin: .08em 0;
-  }
-  .gemtip .separator { height: 8px; margin: 5px 0;
-                       background: url('assets/ui/separator.webp') center no-repeat; }
-  .gemtip .KeywordPopups { text-decoration: underline dotted;
-                           text-underline-offset: .2em; color: inherit; }
-  /* poe2db unique items use the same markup with a different palette */
-  .gemtip .UniquePopup .itemName, .gemtip .uniquePopup .itemName { color: #af6025; }
-  .gemtip .UniquePopup .FlavourText, .gemtip .uniquePopup .FlavourText {
-    color: #af6025; font-style: italic;
-  }
-
-  /* `dense: true` for a tooltip with too many lines to fit at normal size */
-  .gemtip.dense .content { line-height: 1.16; padding: .3em .7em .45em; }
-  .gemtip.dense .property, .gemtip.dense .explicitMod, .gemtip.dense .implicitMod,
-  .gemtip.dense .enchantMod, .gemtip.dense .secDescrText,
-  .gemtip.dense .FlavourText { font-size: 10.5px; }
-  .gemtip.dense .itemHeader { height: 38px; }
-  .gemtip.dense .itemName { font-size: 16px; }
-  .gemtip.dense .separator { height: 6px; margin: 3px 0; }
-  .cmpph {
-    border: 2px dashed #39393a; border-radius: 12px; color: var(--muted);
-    padding: 5vh 3vw; text-align: center; line-height: 1.7;
-    font-size: clamp(13px, 1.9vh, 17px);
-  }
-  .cmpph b { color: var(--ember); font-weight: 600; }
-  .popup .tip {
-    background: rgba(0,0,0,.92); border: 1px solid #2b2b2b;
-    text-align: center; font-family: FontinRegular, Verdana, sans-serif;
-    box-shadow: 0 10px 40px rgba(0,0,0,.8);
-  }
-  .popup .shot {
-    width: 100%; display: block; border: 1px solid #2b2b2b;
-    box-shadow: 0 10px 40px rgba(0,0,0,.8);
-  }
-  /* when a slide's only tooltip is a screenshot, make it big enough to read */
-  .popup.bigshot { width: auto; max-width: 58vw; margin-left: 24px; }
-  .popup.bigshot .shot { width: auto; max-width: 100%; max-height: 82vh; }
-  .popup.bigshot .ver {
-    font-size: 25px; align-self: flex-start;
-    background: rgba(0,0,0,.8); border-radius: 5px; padding: 1px 12px;
-  }
-  .popup .hdr {
-    height: 54px; display: flex; align-items: center; justify-content: center;
-    color: var(--title); font-family: FontinSmallCaps, Verdana, sans-serif;
-    font-size: 23px; line-height: 1;
-    background:
-      url('assets/ui/header-left.webp')   top left  no-repeat,
-      url('assets/ui/header-right.webp')  top right no-repeat,
-      url('assets/ui/header-middle.webp') top center repeat-x;
-    background-size: contain;
-  }
-  .popup .body { padding: .5em 1.1em .8em; line-height: 1.35; }
-  .popup .mod { color: var(--mod); font-size: 15px; margin: .18em 0; }
-  .popup .sep { height: 8px; margin: 6px 0; background: url('assets/ui/separator.webp') center no-repeat; }
-  .popup .icon { position: relative; width: 100px; height: 100px; margin: 2px auto 6px; }
-  .popup .icon.basic { width: 60px; height: 60px; }
-  .popup .icon .frame { position: absolute; inset: 0; background-size: 100% 100%; }
-  .popup .icon.notable .frame { background-image: url('assets/ui/frame-large.webp'); }
-  .popup .icon.basic   .frame { background-image: url('assets/ui/frame-small.webp'); }
-  .popup .icon img { position: absolute; border-radius: 50%; }
-  .popup .icon.notable img { left: 16px; top: 16px; width: 68px; height: 68px; }
-  .popup .icon.basic   img { left: 10px; top: 10px; width: 40px; height: 40px; }
-
-  /* parked reference shot - lives on the last slide until you say where it goes */
-  /* tree screenshot on the left, the slide's own screenshot on the right */
-  #cmp {
-    position: fixed; inset: 0; z-index: 50; display: none;
-    align-items: center; gap: 1.5vw; padding: 2vh 1.5vw; background: var(--page);
-  }
-  #cmp.show { display: flex; }
-  .cmpside { min-width: 0; height: 100%; display: flex; align-items: center; }
-  .cmpside.left {
-    flex: 0 0 50%; flex-direction: column;
-    justify-content: center; align-items: flex-start; gap: 1.4vh;
-  }
-  .cmpnotes { display: none; max-width: 100%; }
-  .cmpside.left.withnotes .cmpnotes { display: block; }
-  .cmpside.left.withnotes .shotbox img { max-height: 54vh; }
-  .cmpnotes ul { margin: 0; padding-left: 1.1em; display: flex;
-                 flex-direction: column; gap: .7vh; }
-  .cmpnotes li { color: var(--ink-2); line-height: 1.45;
-                 font-size: clamp(13px, 1.85vh, 17px); }
-  .cmpnotes li::marker { color: var(--ember); }
-  .cmpnotes li b { color: var(--ink); font-weight: 650; }
-  .cmpside.right { flex: 1 1 0; justify-content: center; }
-  .shotbox { position: relative; display: inline-block; line-height: 0; }
-  .shotbox img { max-width: 100%; max-height: 92vh; display: block; }
-  #cmpNums { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .numdot { fill: #0d0d0b; stroke: #c6a463; stroke-width: 3; }
-  .numtxt {
-    fill: #f6e3bd; font-family: FontinSmallCaps, Verdana, sans-serif;
-    font-size: 25px; font-weight: 600; text-anchor: middle; dominant-baseline: central;
-  }
-  .redring {
-    fill: none; stroke: #ff2d20; stroke-width: 5;
-    filter: drop-shadow(0 0 7px rgba(255,45,32,.95));
-  }
-  .cmpstack {
-    display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 1.4vh; max-height: 94vh; width: 100%;
-  }
-  .cmpstack img {
-    max-width: 100%; min-height: 0; flex: 0 1 auto;
-    object-fit: contain; display: block;
-  }
+  /* an empty panel hung off a node tooltip needs to be smaller */
+  .tipwrap > .cmpslot { padding: 4vh 1vw; }
   .cmpitem {
     display: flex; flex-direction: column; min-height: 0;
     width: 100%; max-width: 620px;
@@ -577,16 +447,16 @@
         'That part is not a big deal. The real question is <b>how do you scale ' +
           'totem damage?</b>',
       ],
+      layout: 'row',
       right: [
-        { label: '0.5 - before', before: true, dense: true,
-          htmlFile: 'assets/reference/spell-totem-0.5.html' },
-        { label: '1.0 - after', img: 'assets/reference/spell-totem-1.0.png' },
+        { label: '0.5 - before', before: true },
+        { label: '1.0 - after' },
       ] },
   ];
 
   // Extra panels shown under a node's own tooltip on its slide.
   const EXTRAS = {
-    "25239": [{ label: 'Reverie', htmlFile: 'assets/reference/reverie-0.5.html' }],
+    "25239": [{ label: 'Reverie' }],      // screenshot to come
   };
 
   // Slide order. A string is one node on a slide; an array puts several on the
@@ -743,12 +613,17 @@
       const own = v
         ? Object.keys(v).map((k, i) => tipHTML(n, v[k] || n.mods, k, i > 0)).join('')
         : tipHTML(n, n.mods, null, false);
-      const extra = (EXTRAS[id] || []).map(e =>
-        '<div class="tipwrap">' +
+      const extra = (EXTRAS[id] || []).map(e => {
+        const inner = e.img
+          ? '<img class="shot" src="' + esc(e.img) + '" alt="">'
+          : e.htmlFile
+            ? '<div class="gemtip' + (e.dense ? ' dense' : '') + '">' +
+              (SNIPPETS[e.htmlFile] || '') + '</div>'
+            : '<div class="cmpslot">screenshot goes here</div>';
+        return '<div class="tipwrap">' +
           (e.label ? '<div class="ver">' + esc(e.label) + '</div>' : '') +
-          '<div class="gemtip' + (e.dense ? ' dense' : '') + '">' +
-            (SNIPPETS[e.htmlFile] || '') + '</div>' +
-        '</div>').join('');
+          inner + '</div>';
+      }).join('');
       const inner = own + extra;
       return multi ? '<div class="col">' + inner + '</div>' : inner;
     }).join('');
@@ -858,14 +733,17 @@
     // path, or { img | html, label } when a panel needs a caption over it.
     const items = c.right ? [].concat(c.right) : [];
     right.innerHTML = items.length
-      ? '<div class="cmpstack">' + items.map(it => {
+      ? '<div class="cmpstack' + (c.layout === 'row' ? ' row' : '') + '">' +
+        items.map(it => {
           if (typeof it === 'string') return '<img src="' + esc(it) + '" alt="">';
           const lbl = it.label
             ? '<div class="lbl">' + esc(it.label) + '</div>' : '';
           const markup = it.htmlFile ? SNIPPETS[it.htmlFile] : it.html;
           const body = markup
             ? '<div class="gemtip' + (it.dense ? ' dense' : '') + '">' + markup + '</div>'
-            : '<img src="' + esc(it.img) + '" alt="">';
+            : it.img
+              ? '<img src="' + esc(it.img) + '" alt="">'
+              : '<div class="cmpslot">screenshot goes here</div>';
           return '<div class="cmpitem' + (it.before ? ' before' : '') + '">' +
                  lbl + body + '</div>';
         }).join('') + '</div>'
