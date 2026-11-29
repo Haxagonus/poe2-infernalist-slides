@@ -16,7 +16,6 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 | Key | Does |
 | --- | --- |
 | left / right arrow, space | previous / next slide |
-| click a node | pin its tooltip open (click again or Esc to release) |
 | G | green-screen background for OBS chroma key |
 | L | laser pointer |
 | Home / End | first / last slide |
@@ -24,8 +23,9 @@ Opens http://localhost:8772/ . Needs the server - the page fetches data/nodes.js
 ## Slides
 
 - Slide 1 - the whole tree, no text.
-- Slides 2-23 - one per node, zoomed in with the rest of the tree dimmed. Ordered left to
-  right across the tree, so the Beidat's nodes and Altered Flesh come first.
+- Slides 2-12 - one per notable, zoomed in with the rest of the tree dimmed and the
+  tooltip always on screen. Ordered left to right across the tree. The 11 small nodes
+  are still drawn on the tree but are not walked.
 
 ## Adding content
 
