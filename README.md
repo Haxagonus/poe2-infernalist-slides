@@ -5,6 +5,9 @@ time. Skeleton only - the slide text is empty until you say what goes on each on
 
 Everything is local (tree art, node icons, popup chrome, Fontin fonts), so it runs offline.
 
+**Live:** https://haxagonus.github.io/poe2-infernalist-slides/ — GitHub Pages, serving
+`main` at the repo root. Pushing to `main` redeploys it in about 40 seconds.
+
 ## Run it
 
     python serve.py
